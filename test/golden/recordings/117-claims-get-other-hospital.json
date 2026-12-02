@@ -1,0 +1,24 @@
+{
+  "id": "117",
+  "name": "claims get other hospital",
+  "as": "hospB",
+  "request": {
+    "method": "GET",
+    "path": "/claims/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 404,
+      "message": "Record not found",
+      "error": "NotFoundError",
+      "path": "/v1/claims/CLM-00001"
+    }
+  },
+  "ms": 8
+}

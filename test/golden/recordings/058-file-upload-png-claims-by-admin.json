@@ -1,0 +1,31 @@
+{
+  "id": "058",
+  "name": "file upload png claims by admin",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "file",
+          "name": "Admin Scan.png",
+          "type": "image/png",
+          "bytes": 221
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "key": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp"
+    }
+  },
+  "ms": 30
+}

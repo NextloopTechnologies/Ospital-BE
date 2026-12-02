@@ -1,0 +1,33 @@
+{
+  "id": "199",
+  "name": "dashboard superadmin",
+  "as": "sa",
+  "request": {
+    "method": "GET",
+    "path": "/dashboard",
+    "query": {
+      "fromDate": "2026-01-01",
+      "toDate": "2030-12-31"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "monthlyClaims": 5,
+      "totalSettlements": 2,
+      "totalPatients": 5,
+      "percentageSettled": "40.00",
+      "percentageEnhancement": "0.00",
+      "percentagePending": "40.00",
+      "threeMonths": 0,
+      "sixMonths": 0,
+      "nineMonths": 0,
+      "oneYear": 0
+    }
+  },
+  "ms": 16
+}

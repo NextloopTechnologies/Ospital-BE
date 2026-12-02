@@ -1,0 +1,42 @@
+{
+  "id": "067",
+  "name": "file bulk upload two",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/file/bulkUpload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "files",
+          "name": "b1.png",
+          "type": "image/png",
+          "bytes": 221
+        },
+        {
+          "field": "files",
+          "name": "b2.pdf",
+          "type": "application/pdf",
+          "bytes": 69
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": [
+      {
+        "key": "claims/b1_dabbfd5f-39a2-4f97-b9fa-edf6760641a9.webp"
+      },
+      {
+        "key": "claims/b2_ad7f603d-e3a5-41a2-90a7-db5bee7331a9.pdf"
+      }
+    ]
+  },
+  "ms": 55
+}

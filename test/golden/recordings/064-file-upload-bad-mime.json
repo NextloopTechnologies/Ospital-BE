@@ -1,0 +1,33 @@
+{
+  "id": "064",
+  "name": "file upload bad mime",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "file",
+          "name": "a.txt",
+          "type": "text/plain",
+          "bytes": 5
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid file type. Only the following types are allowed: image/jpeg,image/png,image/webp,image/jpg,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

@@ -1,0 +1,25 @@
+{
+  "id": "195",
+  "name": "notifications mark missing flag",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/notifications",
+    "query": null,
+    "headers": {},
+    "json": {},
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "markAllRead must be a boolean value"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 8
+}

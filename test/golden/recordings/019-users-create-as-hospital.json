@@ -1,0 +1,28 @@
+{
+  "id": "019",
+  "name": "users create as hospital",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "S",
+      "email": "x5@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "ADMIN"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+      "message": "Access denied: insufficient permission",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "ms": 3
+}

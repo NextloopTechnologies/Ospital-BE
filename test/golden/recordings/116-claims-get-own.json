@@ -1,0 +1,91 @@
+{
+  "id": "116",
+  "name": "claims get own",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/claims/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "refNumber": "CLM-00001",
+      "patientId": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "description": "Knee surgery",
+      "doctorName": "Dr. Mehta",
+      "isPreAuth": true,
+      "insuranceCompany": "Star Health",
+      "tpaName": "Medi Assist",
+      "assignedTo": null,
+      "status": "PENDING",
+      "additionalNotes": null,
+      "dischargeSummary": null,
+      "settlementSummary": null,
+      "settlementAmount": null,
+      "actualQuotedAmount": null,
+      "createdAt": "2026-12-02T05:32:31.410Z",
+      "updatedAt": "2026-12-02T05:32:31.410Z",
+      "totalBill": null,
+      "totalApproval": null,
+      "transactionId": null,
+      "tds": null,
+      "deduction": null,
+      "settlementDate": null,
+      "updatedSettlementDate": null,
+      "dateOfAdmission": "2026-11-20T00:00:00.000Z",
+      "dateOfDischarge": null,
+      "diagnosis": "Osteoarthritis",
+      "provisionalAmount": "150000",
+      "patient": {
+        "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+        "name": "Asha Patel",
+        "hospital": {
+          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "name": "Larisha Hospital",
+          "rateListFileNames": [
+            "hospitals/sample.pdf"
+          ],
+          "rateListUrls": [
+            "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053231Z&X-Amz-Expires=10800&X-Amz-Signature=7ed81108d0fda79cb905dfdec7e2b1ca511f953382213f56b5ad0fb5acc40627&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+          ]
+        }
+      },
+      "assignee": null,
+      "documents": [
+        {
+          "id": "5075a78a-7058-43e2-a63d-c4e3fc673742",
+          "url": "http://localhost:9090/larisha-test/claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053231Z&X-Amz-Expires=10800&X-Amz-Signature=3e48873a8197b7fd4b36f598871e3f0456d630872b0fa9d5b32e75adee45ad25&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "PRE_AUTH",
+          "remark": "pre-auth form",
+          "uploadedBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "enhancementId": null,
+          "queryId": null,
+          "uploadedAt": "2026-12-02T05:32:31.449Z"
+        },
+        {
+          "id": "932bbb43-2b79-4926-b483-7b8a6590465b",
+          "url": "http://localhost:9090/larisha-test/claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053231Z&X-Amz-Expires=10800&X-Amz-Signature=2a2e9b1093e08c15c20d1025a4f4f4721a98ccf17359db6f8a741a38adeabfa5&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "type": "ICP",
+          "remark": null,
+          "uploadedBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "enhancementId": null,
+          "queryId": null,
+          "uploadedAt": "2026-12-02T05:32:31.449Z"
+        }
+      ],
+      "queries": [],
+      "enhancements": []
+    }
+  },
+  "ms": 22
+}

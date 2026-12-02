@@ -1,0 +1,56 @@
+{
+  "id": "173",
+  "name": "comments list admin manager chat",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/comments",
+    "query": {
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "id": "cc94e942-2831-4c82-92f6-53058007fe7c",
+        "text": "Manager reply",
+        "type": "HOSPITAL_NOTE",
+        "insuranceRequestId": null,
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": false,
+        "createdBy": "23f36caf-8cf5-4471-bb0d-647c27f3d241",
+        "createdAt": "2026-12-02T05:32:32.649Z",
+        "creator": {
+          "id": "23f36caf-8cf5-4471-bb0d-647c27f3d241",
+          "name": "Manager A Renamed",
+          "profileUrl": null,
+          "role": "HOSPITAL_MANAGER"
+        }
+      },
+      {
+        "id": "280e1b31-7037-46cc-8490-b17f50eae450",
+        "text": "Manager chat from admin",
+        "type": "HOSPITAL_NOTE",
+        "insuranceRequestId": null,
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": false,
+        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "createdAt": "2026-12-02T05:32:32.633Z",
+        "creator": {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "profileUrl": null,
+          "role": "ADMIN"
+        }
+      }
+    ]
+  },
+  "ms": 8
+}

@@ -1,0 +1,26 @@
+{
+  "id": "069",
+  "name": "file bulk upload none",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/file/bulkUpload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": []
+    }
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Upload atleast 1 or max 6 files!",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

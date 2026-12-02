@@ -1,0 +1,23 @@
+{
+  "id": "045",
+  "name": "users delete as hospital",
+  "as": "hospA",
+  "request": {
+    "method": "DELETE",
+    "path": "/users/587e3bbe-0f47-4f07-b277-c095b0d694bc",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+      "message": "Access denied: insufficient permission",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "ms": 4
+}

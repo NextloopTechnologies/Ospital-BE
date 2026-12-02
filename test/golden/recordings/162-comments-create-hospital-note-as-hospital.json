@@ -1,0 +1,27 @@
+{
+  "id": "162",
+  "name": "comments create hospital note as hospital",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/comments",
+    "query": null,
+    "headers": {},
+    "json": {
+      "text": "x",
+      "type": "HOSPITAL_NOTE",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Role HOSPITAL can't post manager comments",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

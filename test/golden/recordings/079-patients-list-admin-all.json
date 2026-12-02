@@ -1,0 +1,83 @@
+{
+  "id": "079",
+  "name": "patients list admin all",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/patients",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "total": 5,
+      "data": [
+        {
+          "id": "0a69fc3d-d664-471a-9166-4baab6a013a6",
+          "name": "Kiran Rao",
+          "age": 61,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:31.279Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        },
+        {
+          "id": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+          "name": "Meera Shah",
+          "age": 33,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+          "createdAt": "2026-12-02T05:32:31.270Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        },
+        {
+          "id": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+          "name": "Ravi Kumar",
+          "age": 55,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:31.257Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        },
+        {
+          "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+          "name": "Asha Patel",
+          "age": 40,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:31.246Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        },
+        {
+          "id": "c72ba805-b4e0-4c3e-8d6b-71ad7181ddde",
+          "name": "John Doe",
+          "age": 35,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:28.256Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        }
+      ]
+    }
+  },
+  "ms": 11
+}

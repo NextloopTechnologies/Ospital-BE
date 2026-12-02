@@ -1,0 +1,22 @@
+{
+  "id": "048",
+  "name": "users delete unknown",
+  "as": "admin",
+  "request": {
+    "method": "DELETE",
+    "path": "/users/00000000-0000-4000-8000-000000000000",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 500,
+      "message": "Internal server error"
+    }
+  },
+  "ms": 5
+}

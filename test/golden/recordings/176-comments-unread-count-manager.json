@@ -1,0 +1,21 @@
+{
+  "id": "176",
+  "name": "comments unread count manager",
+  "as": "mgrA",
+  "request": {
+    "method": "GET",
+    "path": "/comments/manager_chats_unReadCount",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "count": 1
+    }
+  },
+  "ms": 5
+}

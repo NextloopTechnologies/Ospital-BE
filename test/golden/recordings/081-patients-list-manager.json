@@ -1,0 +1,71 @@
+{
+  "id": "081",
+  "name": "patients list manager",
+  "as": "mgrA",
+  "request": {
+    "method": "GET",
+    "path": "/patients",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "total": 4,
+      "data": [
+        {
+          "id": "0a69fc3d-d664-471a-9166-4baab6a013a6",
+          "name": "Kiran Rao",
+          "age": 61,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:31.279Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        },
+        {
+          "id": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+          "name": "Ravi Kumar",
+          "age": 55,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:31.257Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        },
+        {
+          "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+          "name": "Asha Patel",
+          "age": 40,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:31.246Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        },
+        {
+          "id": "c72ba805-b4e0-4c3e-8d6b-71ad7181ddde",
+          "name": "John Doe",
+          "age": 35,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:28.256Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        }
+      ]
+    }
+  },
+  "ms": 8
+}

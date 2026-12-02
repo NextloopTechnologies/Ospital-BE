@@ -1,0 +1,25 @@
+{
+  "id": "135",
+  "name": "claims update other hospital",
+  "as": "hospB",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": {
+      "description": "x"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid claim ID",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

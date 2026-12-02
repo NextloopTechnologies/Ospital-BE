@@ -1,0 +1,24 @@
+{
+  "id": "119",
+  "name": "claims get unknown",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/claims/CLM-99999",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 404,
+      "message": "Record not found",
+      "error": "NotFoundError",
+      "path": "/v1/claims/CLM-99999"
+    }
+  },
+  "ms": 5
+}

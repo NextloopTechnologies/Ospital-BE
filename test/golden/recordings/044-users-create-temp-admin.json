@@ -1,0 +1,33 @@
+{
+  "id": "044",
+  "name": "users create temp admin",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Temp",
+      "email": "temp@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "ADMIN"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "587e3bbe-0f47-4f07-b277-c095b0d694bc",
+      "name": "Temp",
+      "email": "temp@larisha.test",
+      "address": null,
+      "hospitalName": null,
+      "rateListFileNames": [],
+      "hospital": null,
+      "role": "ADMIN"
+    }
+  },
+  "ms": 79
+}

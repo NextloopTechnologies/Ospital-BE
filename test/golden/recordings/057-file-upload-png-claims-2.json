@@ -1,0 +1,31 @@
+{
+  "id": "057",
+  "name": "file upload png claims 2",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "file",
+          "name": "Scan Two.png",
+          "type": "image/png",
+          "bytes": 221
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "key": "claims/Scan_Two_10511e23-2a6a-49d2-bd7e-6ff1cf42ecc0.webp"
+    }
+  },
+  "ms": 31
+}

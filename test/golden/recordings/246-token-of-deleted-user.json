@@ -1,0 +1,23 @@
+{
+  "id": "246",
+  "name": "token of deleted user",
+  "as": "hospB",
+  "request": {
+    "method": "GET",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json",
+    "body": {
+      "message": "Unauthorized",
+      "error": "Unauthorized",
+      "statusCode": 401
+    }
+  },
+  "ms": 5
+}

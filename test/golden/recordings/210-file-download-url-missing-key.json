@@ -1,0 +1,27 @@
+{
+  "id": "210",
+  "name": "file download url missing key",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/file/download-url",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "key must be shorter than or equal to 512 characters",
+        "key should not be empty",
+        "key must be a string"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 3
+}

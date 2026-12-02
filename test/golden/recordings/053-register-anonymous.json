@@ -1,0 +1,28 @@
+{
+  "id": "053",
+  "name": "register anonymous",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/auth/register",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "reg4@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "name": "Reg Four",
+      "role": "ADMIN"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json",
+    "body": {
+      "message": "No auth token",
+      "error": "Unauthorized",
+      "statusCode": 401
+    }
+  },
+  "ms": 2
+}

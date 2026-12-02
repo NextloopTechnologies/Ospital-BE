@@ -1,0 +1,28 @@
+{
+  "id": "051",
+  "name": "register as hospital",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/auth/register",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "reg2@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "name": "Reg Two",
+      "role": "ADMIN"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+      "message": "Access denied: insufficient permission",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "ms": 3
+}

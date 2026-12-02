@@ -1,0 +1,28 @@
+{
+  "id": "070",
+  "name": "patients create invalid name",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/patients",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "ab",
+      "age": 30
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "name must be longer than or equal to 3 characters"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

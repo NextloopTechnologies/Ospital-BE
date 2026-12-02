@@ -1,0 +1,26 @@
+{
+  "id": "005",
+  "name": "login unknown email",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/auth/login",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "nobody@larisha.test",
+      "password": "{{TEST_PASSWORD}}"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid credentials",
+      "error": "Unauthorized",
+      "statusCode": 401
+    }
+  },
+  "ms": 6
+}

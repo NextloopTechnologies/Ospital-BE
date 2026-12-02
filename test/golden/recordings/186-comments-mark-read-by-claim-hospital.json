@@ -1,0 +1,23 @@
+{
+  "id": "186",
+  "name": "comments mark read by claim hospital",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/comments/mark_read",
+    "query": null,
+    "headers": {},
+    "json": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "updatedCount": 0
+    }
+  },
+  "ms": 6
+}

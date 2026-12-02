@@ -1,0 +1,27 @@
+{
+  "id": "236",
+  "name": "leads list bad sortBy",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/leads",
+    "query": {
+      "sortBy": "phone"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "sortBy must be one of the following values: createdAt, updatedAt, name, hospital, status"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

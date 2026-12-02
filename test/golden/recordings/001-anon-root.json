@@ -1,0 +1,23 @@
+{
+  "id": "001",
+  "name": "anon root",
+  "as": null,
+  "request": {
+    "method": "GET",
+    "path": "",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json",
+    "body": {
+      "message": "No auth token",
+      "error": "Unauthorized",
+      "statusCode": 401
+    }
+  },
+  "ms": 73
+}

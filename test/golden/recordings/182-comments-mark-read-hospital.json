@@ -1,0 +1,21 @@
+{
+  "id": "182",
+  "name": "comments mark read hospital",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/comments/markRead/49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "count": 1
+    }
+  },
+  "ms": 9
+}

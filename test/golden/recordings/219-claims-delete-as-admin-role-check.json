@@ -1,0 +1,23 @@
+{
+  "id": "219",
+  "name": "claims delete as admin role check",
+  "as": "sa",
+  "request": {
+    "method": "DELETE",
+    "path": "/claims/CLM-00002",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Claim not found or not a draft claim!",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 6
+}

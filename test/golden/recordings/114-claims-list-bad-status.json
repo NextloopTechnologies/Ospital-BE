@@ -1,0 +1,27 @@
+{
+  "id": "114",
+  "name": "claims list bad status",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/claims",
+    "query": {
+      "status": "NOPE"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "each value in status must be one of the following values: PENDING, SENT_TO_TPA, DRAFT, QUERIED, APPROVED, DENIED, ENHANCEMENT, DISCHARGED, SETTLED"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

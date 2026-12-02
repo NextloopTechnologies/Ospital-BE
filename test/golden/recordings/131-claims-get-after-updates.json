@@ -1,0 +1,94 @@
+{
+  "id": "131",
+  "name": "claims get after updates",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/claims/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "refNumber": "CLM-00001",
+      "patientId": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "description": "Knee surgery",
+      "doctorName": "Dr. Mehta",
+      "isPreAuth": false,
+      "insuranceCompany": "Star Health",
+      "tpaName": "Medi Assist",
+      "assignedTo": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+      "status": "SETTLED",
+      "additionalNotes": null,
+      "dischargeSummary": null,
+      "settlementSummary": null,
+      "settlementAmount": "120000",
+      "actualQuotedAmount": "150000",
+      "createdAt": "2026-12-02T05:32:31.410Z",
+      "updatedAt": "2026-12-02T05:32:32.051Z",
+      "totalBill": null,
+      "totalApproval": null,
+      "transactionId": null,
+      "tds": null,
+      "deduction": null,
+      "settlementDate": "2026-12-01T00:00:00.000Z",
+      "updatedSettlementDate": "2026-12-02T05:32:32.050Z",
+      "dateOfAdmission": "2026-11-20T00:00:00.000Z",
+      "dateOfDischarge": null,
+      "diagnosis": "Osteoarthritis",
+      "provisionalAmount": "150000",
+      "patient": {
+        "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+        "name": "Asha Patel",
+        "hospital": {
+          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "name": "Larisha Hospital",
+          "rateListFileNames": [
+            "hospitals/sample.pdf"
+          ],
+          "rateListUrls": [
+            "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053232Z&X-Amz-Expires=10800&X-Amz-Signature=751d7e23c53ba4439d7e7d9054512388d21aa7f4d9039b2a01c916733118381a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+          ]
+        }
+      },
+      "assignee": {
+        "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "name": "Admin"
+      },
+      "documents": [
+        {
+          "id": "5075a78a-7058-43e2-a63d-c4e3fc673742",
+          "url": "http://localhost:9090/larisha-test/claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053232Z&X-Amz-Expires=10800&X-Amz-Signature=0d89c8d1da6b8e483c2e51c2057836593ab2275551771847cfe89e3ab2560720&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "PRE_AUTH",
+          "remark": "pre-auth form",
+          "uploadedBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "enhancementId": null,
+          "queryId": null,
+          "uploadedAt": "2026-12-02T05:32:31.449Z"
+        },
+        {
+          "id": "932bbb43-2b79-4926-b483-7b8a6590465b",
+          "url": "http://localhost:9090/larisha-test/claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053232Z&X-Amz-Expires=10800&X-Amz-Signature=76d8940347a84286dee3026c3d6ca05fc22eb9c4a72fc8ccf9950a088355c90a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "type": "ICP",
+          "remark": null,
+          "uploadedBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "enhancementId": null,
+          "queryId": null,
+          "uploadedAt": "2026-12-02T05:32:31.449Z"
+        }
+      ],
+      "queries": [],
+      "enhancements": []
+    }
+  },
+  "ms": 9
+}

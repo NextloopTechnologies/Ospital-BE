@@ -1,0 +1,33 @@
+{
+  "id": "203",
+  "name": "dashboard empty range",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/dashboard",
+    "query": {
+      "fromDate": "2000-01-01",
+      "toDate": "2000-01-02"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "monthlyClaims": 0,
+      "totalSettlements": 0,
+      "totalPatients": 0,
+      "percentageSettled": "0.00",
+      "percentageEnhancement": "0.00",
+      "percentagePending": "0.00",
+      "threeMonths": 0,
+      "sixMonths": 0,
+      "nineMonths": 0,
+      "oneYear": 0
+    }
+  },
+  "ms": 14
+}

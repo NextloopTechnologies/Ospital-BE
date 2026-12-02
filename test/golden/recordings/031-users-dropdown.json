@@ -1,0 +1,45 @@
+{
+  "id": "031",
+  "name": "users dropdown",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/users/dropdown",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "id": "483fad84-8f4e-4bd3-bf88-e63b2848076a",
+        "name": "Admin Two",
+        "role": "ADMIN"
+      },
+      {
+        "id": "23f36caf-8cf5-4471-bb0d-647c27f3d241",
+        "name": "Manager A",
+        "role": "HOSPITAL_MANAGER"
+      },
+      {
+        "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+        "name": "Hospital B",
+        "role": "HOSPITAL"
+      },
+      {
+        "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "name": "Larisha Hospital",
+        "role": "HOSPITAL"
+      },
+      {
+        "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "name": "Admin",
+        "role": "ADMIN"
+      }
+    ]
+  },
+  "ms": 5
+}

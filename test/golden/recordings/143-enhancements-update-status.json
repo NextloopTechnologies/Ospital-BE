@@ -1,0 +1,27 @@
+{
+  "id": "143",
+  "name": "enhancements update status",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/enhancements/8780dbd0-a787-485b-ad26-ee93dda7f549",
+    "query": null,
+    "headers": {},
+    "json": {
+      "status": "APPROVED"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "refNumber": "CLM-00001",
+      "numberofDays": 3,
+      "status": "APPROVED",
+      "notes": "Extra 3 days"
+    }
+  },
+  "ms": 25
+}

@@ -1,0 +1,33 @@
+{
+  "id": "032",
+  "name": "users dropdown filtered",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/users/dropdown",
+    "query": {
+      "role": "HOSPITAL",
+      "search": "hospital"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+        "name": "Hospital B",
+        "role": "HOSPITAL"
+      },
+      {
+        "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "name": "Larisha Hospital",
+        "role": "HOSPITAL"
+      }
+    ]
+  },
+  "ms": 6
+}

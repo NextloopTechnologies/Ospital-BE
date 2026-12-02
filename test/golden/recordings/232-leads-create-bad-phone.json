@@ -1,0 +1,35 @@
+{
+  "id": "232",
+  "name": "leads create bad phone",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/leads",
+    "query": null,
+    "headers": {
+      "x-leads-key": "{{LEADS_KEY}}"
+    },
+    "json": {
+      "name": "Dr. Rao",
+      "hospital": "City Care",
+      "phone": "abc",
+      "email": "rao@example.test",
+      "city": "Pune",
+      "volume": "25 - 100",
+      "message": "Interested in a demo"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "phone must be a valid phone number"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 2
+}

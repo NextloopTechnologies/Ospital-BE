@@ -1,0 +1,25 @@
+{
+  "id": "136",
+  "name": "claims update other hospital patient",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": {
+      "patientId": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid patient ID",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 8
+}

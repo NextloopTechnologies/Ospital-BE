@@ -1,0 +1,34 @@
+{
+  "id": "038",
+  "name": "users patch self",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/users/49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Larisha Hospital",
+      "address": "141 Uptown Hill",
+      "role": "ADMIN"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "name": "Larisha Hospital",
+      "email": "hospital@larisha.test",
+      "address": "141 Uptown Hill",
+      "hospitalName": "Larisha Hospital",
+      "rateListFileNames": [
+        "hospitals/sample.pdf"
+      ],
+      "hospital": null,
+      "role": "HOSPITAL"
+    }
+  },
+  "ms": 10
+}

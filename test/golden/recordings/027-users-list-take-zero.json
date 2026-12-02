@@ -1,0 +1,24 @@
+{
+  "id": "027",
+  "name": "users list take zero",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/users",
+    "query": {
+      "take": 0
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "total": 6,
+      "data": []
+    }
+  },
+  "ms": 7
+}

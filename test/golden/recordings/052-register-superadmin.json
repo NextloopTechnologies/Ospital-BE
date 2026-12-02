@@ -1,0 +1,30 @@
+{
+  "id": "052",
+  "name": "register superadmin",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/auth/register",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "reg3@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "name": "Reg Three",
+      "role": "SUPER_ADMIN"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "SUPERADMIN cannot be created manually"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

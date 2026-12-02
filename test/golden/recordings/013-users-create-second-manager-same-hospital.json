@@ -1,0 +1,29 @@
+{
+  "id": "013",
+  "name": "users create second manager same hospital",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Manager A2",
+      "email": "manager-a2@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "HOSPITAL_MANAGER",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Manager already exists for this hospital",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

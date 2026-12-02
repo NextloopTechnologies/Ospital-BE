@@ -1,0 +1,24 @@
+{
+  "id": "086",
+  "name": "patients get other hospital",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/patients/8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 404,
+      "message": "Record not found",
+      "error": "NotFoundError",
+      "path": "/v1/patients/8d679ff7-0a8f-4c59-b3eb-9b223da8bc60"
+    }
+  },
+  "ms": 5
+}

@@ -1,0 +1,26 @@
+{
+  "id": "074",
+  "name": "patients create admin without hospital",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/patients",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Meera Shah",
+      "age": 33
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "HospitalId is required for ADMIN/SUPER_ADMIN",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

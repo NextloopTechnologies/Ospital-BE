@@ -1,0 +1,23 @@
+{
+  "id": "178",
+  "name": "comments unread count hospital",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/comments/manager_chats_unReadCount",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+      "message": "Access denied: insufficient permission",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "ms": 3
+}

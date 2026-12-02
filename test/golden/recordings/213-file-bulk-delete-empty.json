@@ -1,0 +1,27 @@
+{
+  "id": "213",
+  "name": "file bulk delete empty",
+  "as": "hospA",
+  "request": {
+    "method": "DELETE",
+    "path": "/file/bulkDelete",
+    "query": null,
+    "headers": {},
+    "json": {
+      "fileNames": []
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "At least one file must be provided."
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 7
+}

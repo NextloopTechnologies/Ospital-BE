@@ -1,0 +1,41 @@
+{
+  "id": "153",
+  "name": "queries update resolve",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/queries/24331ed3-07cf-4228-8353-726495c9dd46",
+    "query": null,
+    "headers": {},
+    "json": {
+      "isResolved": true,
+      "resolvedRemarks": "Card attached",
+      "documents": [
+        {
+          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "type": "DISCHARGE_SUMMARY"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "24331ed3-07cf-4228-8353-726495c9dd46",
+      "refNumber": "CLM-00001",
+      "notes": "Need discharge card",
+      "documents": [
+        {
+          "id": "6ba5bb93-0e3c-46cd-a4a3-762569ecdef6",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "enhancementId": null,
+          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "type": "DISCHARGE_SUMMARY"
+        }
+      ]
+    }
+  },
+  "ms": 44
+}

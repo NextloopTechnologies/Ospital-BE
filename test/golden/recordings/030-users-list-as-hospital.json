@@ -1,0 +1,23 @@
+{
+  "id": "030",
+  "name": "users list as hospital",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+      "message": "Access denied: insufficient permission",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "ms": 3
+}

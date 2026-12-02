@@ -1,0 +1,2778 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/v1": {
+      "get": {
+        "operationId": "AppController_getHello",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "App"
+        ]
+      }
+    },
+    "/v1/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User registered successfully"
+          }
+        },
+        "summary": "Register a new user",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Login successful"
+          }
+        },
+        "summary": "Login user and return access token",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/v1/users": {
+      "post": {
+        "operationId": "UsersController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutateUserResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Creates a new user",
+        "tags": [
+          "Users"
+        ]
+      },
+      "get": {
+        "operationId": "UsersController_findAll",
+        "parameters": [
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": -50,
+              "maximum": 50,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "last-uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get paginated list of users",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/v1/users/dropdown": {
+      "get": {
+        "operationId": "UsersController_findDropdown",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "Sam",
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "HOSPITAL",
+              "type": "string",
+              "enum": [
+                "SUPER_ADMIN",
+                "ADMIN",
+                "HOSPITAL_MANAGER",
+                "HOSPITAL"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DropdownUsersResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Dropdown list of users (id & name)",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/v1/users/{id}": {
+      "get": {
+        "operationId": "UsersController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutateUserResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get a User by ID",
+        "tags": [
+          "Users"
+        ]
+      },
+      "patch": {
+        "operationId": "UsersController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutateUserResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Update a User by ID, Refer CreateUserDto; all fields are optional here.",
+        "tags": [
+          "Users"
+        ]
+      },
+      "delete": {
+        "operationId": "UsersController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Delete a User by ID",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/v1/file/upload": {
+      "post": {
+        "operationId": "FileController_uploadFile",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "folder": {
+                    "type": "string",
+                    "enum": [
+                      "profiles",
+                      "claims",
+                      "hospitals"
+                    ],
+                    "example": "profiles"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/S3FileUploadResultDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Upload a single file",
+        "tags": [
+          "File"
+        ]
+      }
+    },
+    "/v1/file/bulkUpload": {
+      "post": {
+        "operationId": "FileController_uploadMultiple",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "files": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "binary"
+                    }
+                  },
+                  "folder": {
+                    "type": "string",
+                    "enum": [
+                      "profiles",
+                      "claims",
+                      "hospitals"
+                    ],
+                    "example": "claims"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/S3FileUploadResultDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Upload multiple files (max 6)",
+        "tags": [
+          "File"
+        ]
+      }
+    },
+    "/v1/file/download-url": {
+      "get": {
+        "operationId": "FileController_getDownloadUrl",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "query",
+            "description": "Stored file key of a claim document",
+            "schema": {
+              "example": "claims/report_674b86d2-4255-458a-aa7b-8e5d40ce9627.pdf",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DownloadUrlResponseDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not a document on a claim the caller can see"
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
+        "tags": [
+          "File"
+        ]
+      }
+    },
+    "/v1/file/bulkDelete": {
+      "delete": {
+        "operationId": "FileController_bulkDelete",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeleteFilesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
+        "tags": [
+          "File"
+        ]
+      }
+    },
+    "/v1/patients": {
+      "post": {
+        "operationId": "PatientsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePatientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Patient created successfully"
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Create a patient",
+        "tags": [
+          "Patients"
+        ]
+      },
+      "get": {
+        "operationId": "PatientsController_findAll",
+        "parameters": [
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": -50,
+              "maximum": 50,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "last-uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "name",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "Sam",
+              "type": "string"
+            }
+          },
+          {
+            "name": "age",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": 24,
+              "type": "number"
+            }
+          },
+          {
+            "name": "hospitalId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "hospital-uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get paginated list of patients",
+        "tags": [
+          "Patients"
+        ]
+      }
+    },
+    "/v1/patients/dropdown": {
+      "get": {
+        "operationId": "PatientsController_findDropdown",
+        "parameters": [
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "john",
+              "type": "string"
+            }
+          },
+          {
+            "name": "hospitalId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Dropdown list of patients (id & name)",
+        "tags": [
+          "Patients"
+        ]
+      }
+    },
+    "/v1/patients/{id}": {
+      "get": {
+        "operationId": "PatientsController_findOne",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get a patient by ID",
+        "tags": [
+          "Patients"
+        ]
+      },
+      "patch": {
+        "operationId": "PatientsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdatePatientDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Update a patient by ID, Refer CreatePatientDto; all fields are optional here.",
+        "tags": [
+          "Patients"
+        ]
+      },
+      "delete": {
+        "operationId": "PatientsController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Delete a patient by ID",
+        "tags": [
+          "Patients"
+        ]
+      }
+    },
+    "/v1/claims": {
+      "post": {
+        "operationId": "InsuranceRequestsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateInsuranceRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutateResponseInsuranceRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Create an insurance request",
+        "tags": [
+          "Claims"
+        ]
+      },
+      "get": {
+        "operationId": "InsuranceRequestsController_findAll",
+        "parameters": [
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": -50,
+              "maximum": 50,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "last-uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "refNumber",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "CLM-00001",
+              "type": "string"
+            }
+          },
+          {
+            "name": "doctorName",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "Dr Sanjay",
+              "type": "string"
+            }
+          },
+          {
+            "name": "insuranceCompany",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "KOTAK",
+              "type": "string"
+            }
+          },
+          {
+            "name": "tpaName",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "RAKSHA TPA",
+              "type": "string"
+            }
+          },
+          {
+            "name": "assigneeName",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "Dr Sanjay",
+              "type": "string"
+            }
+          },
+          {
+            "name": "patientName",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "Andrew M",
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "description": "Filter by multiple claim statuses",
+            "schema": {
+              "example": "status=DRAFT&status=APPROVED OR status=DRAFT,APPROVED",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "SENT_TO_TPA",
+                  "DRAFT",
+                  "QUERIED",
+                  "APPROVED",
+                  "DENIED",
+                  "ENHANCEMENT",
+                  "DISCHARGED",
+                  "SETTLED"
+                ]
+              }
+            }
+          },
+          {
+            "name": "createdFrom",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2025-07-24",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdTo",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2025-07-24",
+              "type": "string"
+            }
+          },
+          {
+            "name": "hospitalName",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "larisha hospital",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Paginated list of insurance requests"
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get all insurance requests (paginated)",
+        "tags": [
+          "Claims"
+        ]
+      }
+    },
+    "/v1/claims/{refNumber}": {
+      "get": {
+        "operationId": "InsuranceRequestsController_findOne",
+        "parameters": [
+          {
+            "name": "refNumber",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "CLM-00001",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Insurance request detail"
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get one insurance request by ref number",
+        "tags": [
+          "Claims"
+        ]
+      },
+      "patch": {
+        "operationId": "InsuranceRequestsController_update",
+        "parameters": [
+          {
+            "name": "refNumber",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateInsuranceRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutateResponseInsuranceRequestDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Update insurance request by ref number, consider Create schema with all fields as optional.",
+        "tags": [
+          "Claims"
+        ]
+      },
+      "delete": {
+        "operationId": "InsuranceRequestsController_remove",
+        "parameters": [
+          {
+            "name": "refNumber",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "example": "CLM-00001",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Delete insurance request by ref number",
+        "tags": [
+          "Claims"
+        ]
+      }
+    },
+    "/v1/claims/assign/{refNumber}": {
+      "patch": {
+        "operationId": "InsuranceRequestsController_assignClaim",
+        "parameters": [
+          {
+            "name": "refNumber",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddAssigneeInsuranceRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Assign claim by ref number and assignee id",
+        "tags": [
+          "Claims"
+        ]
+      }
+    },
+    "/v1/comments": {
+      "post": {
+        "operationId": "CommentsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCommentsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Comment created successfully."
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Create a comment",
+        "tags": [
+          "Comments"
+        ]
+      },
+      "get": {
+        "operationId": "CommentsController_findAll",
+        "parameters": [
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": -50,
+              "maximum": 50,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "last-uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "type",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NOTE",
+                "QUERY",
+                "TPA_REPLY",
+                "SYSTEM",
+                "HOSPITAL_NOTE"
+              ]
+            }
+          },
+          {
+            "name": "insuranceRequestId",
+            "required": false,
+            "in": "query",
+            "description": "Required for claim level comments list",
+            "schema": {
+              "example": "insuranceRequest-uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "hospitalId",
+            "required": false,
+            "in": "query",
+            "description": "Required for manager level comments list",
+            "schema": {
+              "example": "hospital-uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "createdBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "user-uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "role",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "SUPER_ADMIN",
+                "ADMIN",
+                "HOSPITAL_MANAGER",
+                "HOSPITAL"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of filtered comments."
+          },
+          "400": {
+            "description": "Invalid query parameters."
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Find all comments (with filters & pagination)",
+        "tags": [
+          "Comments"
+        ]
+      }
+    },
+    "/v1/comments/markRead/{hospitalId}": {
+      "patch": {
+        "operationId": "CommentsController_markRead",
+        "parameters": [
+          {
+            "name": "hospitalId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Mark all unread comments from a hospital as read",
+        "tags": [
+          "Comments"
+        ]
+      }
+    },
+    "/v1/comments/manager_chats_unReadCount": {
+      "get": {
+        "operationId": "CommentsController_managerChatsUnReadCount",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "count"
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get unread counts on manager chats",
+        "tags": [
+          "Comments"
+        ]
+      }
+    },
+    "/v1/comments/list_manager_comments": {
+      "get": {
+        "operationId": "CommentsController_listHospitalsWithManagerComments",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "List of chats"
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get all active chats",
+        "tags": [
+          "Comments"
+        ]
+      }
+    },
+    "/v1/comments/mark_read": {
+      "patch": {
+        "operationId": "CommentsController_markCommentsAsRead",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Mark comments as read based on user role and claim",
+        "tags": [
+          "Comments"
+        ]
+      }
+    },
+    "/v1/dashboard": {
+      "get": {
+        "operationId": "DashboardController_getDashboard",
+        "parameters": [
+          {
+            "name": "fromDate",
+            "required": true,
+            "in": "query",
+            "description": "Start date (YYYY-MM-DD)",
+            "schema": {
+              "example": "2024-01-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "toDate",
+            "required": true,
+            "in": "query",
+            "description": "End date (YYYY-MM-DD)",
+            "schema": {
+              "example": "2024-01-31",
+              "type": "string"
+            }
+          },
+          {
+            "name": "hospitalUserId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "hospital user uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Dashboard data response"
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get dashboard data based on user role and date range",
+        "tags": [
+          "Dashboard"
+        ]
+      }
+    },
+    "/v1/enhancements": {
+      "post": {
+        "operationId": "EnhancementsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnhancementDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutateEnhancementsResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Create an enhancement",
+        "tags": [
+          "Enhancements"
+        ]
+      }
+    },
+    "/v1/enhancements/{id}": {
+      "patch": {
+        "operationId": "EnhancementsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateEnhancementDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutateEnhancementsResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+        "tags": [
+          "Enhancements"
+        ]
+      }
+    },
+    "/v1/queries": {
+      "post": {
+        "operationId": "QueriesController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateQueryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutateQueryResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Create a Query",
+        "tags": [
+          "Queries"
+        ]
+      }
+    },
+    "/v1/queries/{id}": {
+      "patch": {
+        "operationId": "QueriesController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateQueryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutateQueryResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Update query by uuid, consider Create schema with all fields as optional.",
+        "tags": [
+          "Queries"
+        ]
+      }
+    },
+    "/v1/notifications": {
+      "get": {
+        "operationId": "NotificationsController_findAll",
+        "parameters": [
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": -50,
+              "maximum": 50,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "name",
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "last-uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "isRead",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": true,
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNotificationDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get paginated list of notifications",
+        "tags": [
+          "Notifications"
+        ]
+      },
+      "patch": {
+        "operationId": "NotificationsController_update",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNotificationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResponseNotificationDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Update notification by isRead",
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/v1/leads": {
+      "post": {
+        "operationId": "LeadsController_create",
+        "parameters": [
+          {
+            "name": "x-leads-key",
+            "in": "header",
+            "description": "Shared website key (LEADS_API_KEY)",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Lead stored; admins notified"
+          }
+        },
+        "summary": "Create a lead from the website contact form",
+        "tags": [
+          "Leads"
+        ]
+      },
+      "get": {
+        "operationId": "LeadsController_findAll",
+        "parameters": [
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "example": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": -50,
+              "maximum": 50,
+              "example": 10,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sortBy",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "name",
+              "type": "string",
+              "enum": [
+                "createdAt",
+                "updatedAt",
+                "name",
+                "hospital",
+                "status"
+              ]
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "last-uuid",
+              "type": "string"
+            }
+          },
+          {
+            "name": "sortOrder",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "desc",
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "CONTACTED",
+                "CONVERTED",
+                "CLOSED"
+              ]
+            }
+          },
+          {
+            "name": "search",
+            "required": false,
+            "in": "query",
+            "description": "Matches name, hospital, phone or email",
+            "schema": {
+              "example": "City Care",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Get paginated list of website leads",
+        "tags": [
+          "Leads"
+        ]
+      }
+    },
+    "/v1/leads/{id}": {
+      "patch": {
+        "operationId": "LeadsController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLeadDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "access_token": []
+          }
+        ],
+        "summary": "Update a lead status",
+        "tags": [
+          "Leads"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Larisha APIs",
+    "description": "API documentation for Larisha Healthcare Platform",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "access_token": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http",
+        "name": "Authorization",
+        "in": "header"
+      }
+    },
+    "schemas": {
+      "RegisterDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "john@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "password123"
+          },
+          "name": {
+            "type": "string",
+            "example": "John Doe"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "SUPER_ADMIN",
+              "ADMIN",
+              "HOSPITAL_MANAGER",
+              "HOSPITAL"
+            ],
+            "example": "HOSPITAL"
+          }
+        },
+        "required": [
+          "email",
+          "password",
+          "name",
+          "role"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "john@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "password123"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "CreateUserDto": {
+        "type": "object",
+        "properties": {
+          "hospitalId": {
+            "type": "string",
+            "example": "hospital-user-uuid",
+            "description": "Required if role is HOSPITAL_MANAGER"
+          },
+          "name": {
+            "type": "string",
+            "example": "John Doe"
+          },
+          "email": {
+            "type": "string",
+            "example": "john@example.com"
+          },
+          "password": {
+            "type": "string",
+            "example": "password123"
+          },
+          "hospitalName": {
+            "type": "string",
+            "example": "City Hospital"
+          },
+          "profileFileName": {
+            "type": "string",
+            "example": "profiles/fileName.jpg"
+          },
+          "profileUrl": {
+            "type": "string",
+            "example": "https://files.example.com/profiles/fileName.jpg"
+          },
+          "address": {
+            "type": "string",
+            "example": "City Hospital"
+          },
+          "rateListFileNames": {
+            "example": [
+              "hospitals/sample.pdf",
+              "hospitals/icp.pdf"
+            ],
+            "description": "Required if role is HOSPITAL",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "SUPER_ADMIN",
+              "ADMIN",
+              "HOSPITAL_MANAGER",
+              "HOSPITAL"
+            ],
+            "example": "HOSPITAL"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "password",
+          "role"
+        ]
+      },
+      "MutateUserResponseDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "John Doe"
+          },
+          "email": {
+            "type": "string",
+            "example": "john@example.com"
+          },
+          "hospitalName": {
+            "type": "string",
+            "example": "City Hospital"
+          },
+          "profileUrl": {
+            "type": "string",
+            "example": "https://files.example.com/profiles/fileName.jpg"
+          },
+          "address": {
+            "type": "string",
+            "example": "City Hospital"
+          },
+          "rateListFileNames": {
+            "example": "hospitals/fileName.pdf",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rateListUrls": {
+            "example": "https://files.example.com/hospitals/fileName.pdf",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "SUPER_ADMIN",
+              "ADMIN",
+              "HOSPITAL_MANAGER",
+              "HOSPITAL"
+            ],
+            "example": "HOSPITAL"
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "rateListFileNames",
+          "rateListUrls",
+          "role"
+        ]
+      },
+      "DropdownUsersResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "example": "City Hospital"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ]
+      },
+      "UpdateUserDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "S3FileUploadResultDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "example": "folder/fileName.pdf"
+          },
+          "url": {
+            "type": "string",
+            "example": "https://example.com/folder/fileName.pdf"
+          }
+        },
+        "required": [
+          "key"
+        ]
+      },
+      "DownloadUrlResponseDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Presigned URL that makes the browser save the file (Content-Disposition: attachment)"
+          },
+          "fileName": {
+            "type": "string",
+            "example": "report.pdf",
+            "description": "Name the file is saved under"
+          }
+        },
+        "required": [
+          "url",
+          "fileName"
+        ]
+      },
+      "DeleteFilesDto": {
+        "type": "object",
+        "properties": {
+          "fileNames": {
+            "example": [
+              "profiles/image1.jpg",
+              "claims/report1.pdf"
+            ],
+            "description": "Array of file paths to delete (max 10).",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "fileNames"
+        ]
+      },
+      "CreatePatientDto": {
+        "type": "object",
+        "properties": {
+          "hospitalId": {
+            "type": "string",
+            "example": "hospital-uuid",
+            "description": "Required for ADMIN/SUPERADMIN"
+          },
+          "name": {
+            "type": "string",
+            "example": "John Doe"
+          },
+          "age": {
+            "type": "number",
+            "example": 35
+          },
+          "fileName": {
+            "type": "string",
+            "example": "folder/lab_report.pdf"
+          },
+          "url": {
+            "type": "string",
+            "example": "https://files.example.com/folder/lab_report.pdf"
+          }
+        },
+        "required": [
+          "name",
+          "age"
+        ]
+      },
+      "UpdatePatientDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateDocumentInput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "doc-uuid"
+          },
+          "fileName": {
+            "type": "string",
+            "example": "folder/report.pdf"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "ICP",
+              "CLINIC_PAPER",
+              "PAST_INVESTIGATION",
+              "CURRENT_INVESTIGATION",
+              "DIAGNOSTIC",
+              "ENHANCEMENT_ESTIMATE",
+              "DISCHARGE_SUMMARY",
+              "DISCHARGE_OTHER",
+              "SETTLEMENT_LETTER",
+              "SETTLEMENT_OTHER",
+              "EXCEL_REPORT",
+              "OTHER",
+              "PRE_AUTH"
+            ],
+            "example": "CLINIC_PAPER"
+          },
+          "remark": {
+            "type": "string",
+            "example": "Final Bill..."
+          }
+        },
+        "required": [
+          "fileName",
+          "type"
+        ]
+      },
+      "CreateInsuranceRequestDto": {
+        "type": "object",
+        "properties": {
+          "patientId": {
+            "type": "string",
+            "example": "patient-uuid"
+          },
+          "description": {
+            "type": "string",
+            "example": "Some description..."
+          },
+          "isPreAuth": {
+            "type": "boolean",
+            "example": true
+          },
+          "doctorName": {
+            "type": "string",
+            "example": "Dr. John Smith"
+          },
+          "tpaName": {
+            "type": "string",
+            "example": "RAKSHA_TPA"
+          },
+          "insuranceCompany": {
+            "type": "string",
+            "example": "KOTAK"
+          },
+          "assignedTo": {
+            "type": "string",
+            "example": "assigned-to-uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "SENT_TO_TPA",
+              "DRAFT",
+              "QUERIED",
+              "APPROVED",
+              "DENIED",
+              "ENHANCEMENT",
+              "DISCHARGED",
+              "SETTLED"
+            ],
+            "example": "SENT_TO_TPA"
+          },
+          "additionalNotes": {
+            "type": "string",
+            "example": "Some notes..."
+          },
+          "dischargeSummary": {
+            "type": "string",
+            "example": "Discharge summary..."
+          },
+          "settlementSummary": {
+            "type": "string",
+            "example": "Settlement summary..."
+          },
+          "settlementAmount": {
+            "type": "string",
+            "example": "85000.50",
+            "description": " or 85000 no comma separated like 8,500"
+          },
+          "actualQuotedAmount": {
+            "type": "string",
+            "example": "85000.50",
+            "description": " or 85000 no comma separated like 8,500"
+          },
+          "totalBill": {
+            "type": "string",
+            "example": "100000",
+            "description": "Total bill amount"
+          },
+          "totalApproval": {
+            "type": "string",
+            "example": "80000",
+            "description": "Total approved amount"
+          },
+          "transactionId": {
+            "type": "string",
+            "example": "txn-123456789",
+            "description": "Transaction ID"
+          },
+          "tds": {
+            "type": "string",
+            "example": "500",
+            "description": "Tax Deducted at Source (TDS)"
+          },
+          "deduction": {
+            "type": "string",
+            "example": "2000",
+            "description": "Deduction amount"
+          },
+          "settlementDate": {
+            "type": "string",
+            "example": "2023-10-01",
+            "description": "Settlement date"
+          },
+          "updatedSettlementDate": {
+            "type": "string",
+            "example": "2023-10-02",
+            "description": "Date when the settlement was last updated"
+          },
+          "dateOfAdmission": {
+            "type": "string",
+            "example": "2023-10-01",
+            "description": "Date of patient admission (manually selected)"
+          },
+          "dateOfDischarge": {
+            "type": "string",
+            "example": "2023-10-10",
+            "description": "Date of patient discharge (manually selected via discharge modal)"
+          },
+          "diagnosis": {
+            "type": "string",
+            "example": "Acute Appendicitis",
+            "description": "Diagnosis details"
+          },
+          "provisionalAmount": {
+            "type": "string",
+            "example": "50000",
+            "description": "Provisional amount (no comma separated)"
+          },
+          "isBasicClaimUpdate": {
+            "type": "boolean",
+            "example": true,
+            "description": "this is needed when unassigned claim needs a basic update when triggered from pencil edit icon on DRAFT and PENDING status"
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateDocumentInput"
+            }
+          }
+        },
+        "required": [
+          "patientId",
+          "doctorName",
+          "tpaName",
+          "insuranceCompany",
+          "assignedTo",
+          "documents"
+        ]
+      },
+      "MutateResponseInsuranceRequestDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "insurance-uuid"
+          },
+          "refNumber": {
+            "type": "string",
+            "example": "CML-00001"
+          },
+          "doctorName": {
+            "type": "string",
+            "example": "John Doe"
+          },
+          "tpaName": {
+            "type": "string",
+            "example": "RAKSHA_TPA"
+          },
+          "insuranceCompany": {
+            "type": "string",
+            "example": "KOTAK"
+          }
+        },
+        "required": [
+          "id",
+          "refNumber",
+          "doctorName",
+          "tpaName",
+          "insuranceCompany"
+        ]
+      },
+      "AddAssigneeInsuranceRequestDto": {
+        "type": "object",
+        "properties": {
+          "assignedTo": {
+            "type": "string",
+            "example": "assignee-uuid"
+          }
+        },
+        "required": [
+          "assignedTo"
+        ]
+      },
+      "UpdateInsuranceRequestDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateCommentsDto": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "example": "sample comment text..."
+          },
+          "type": {
+            "type": "string",
+            "example": "QUERY",
+            "enum": [
+              "NOTE",
+              "QUERY",
+              "TPA_REPLY",
+              "SYSTEM",
+              "HOSPITAL_NOTE"
+            ],
+            "description": "SYSTEM is excluded from API-created comments"
+          },
+          "insuranceRequestId": {
+            "type": "string",
+            "example": "insuranceRequest-uuid",
+            "description": "Required for claim based commenttypes NOTE, TPA_REPLY, QUERY"
+          },
+          "hospitalId": {
+            "type": "string",
+            "example": "hospital-uuid",
+            "description": "Required for manager level comments"
+          },
+          "fileUrl": {
+            "type": "string",
+            "example": "https://example.com/folder/fileName.pdf"
+          }
+        },
+        "required": [
+          "text",
+          "type"
+        ]
+      },
+      "CreateEnhancementDto": {
+        "type": "object",
+        "properties": {
+          "insuranceRequestId": {
+            "type": "string",
+            "example": "claim-uuid"
+          },
+          "numberOfDays": {
+            "type": "number",
+            "example": 4
+          },
+          "doctorName": {
+            "type": "string",
+            "example": "Dr. John Smith"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Some notes..."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "SENT_TO_TPA",
+              "DRAFT",
+              "QUERIED",
+              "APPROVED",
+              "DENIED",
+              "ENHANCEMENT",
+              "DISCHARGED",
+              "SETTLED"
+            ],
+            "example": "SENT_TO_TPA",
+            "description": "PENDING is by default and does not need to add as a status in payload."
+          },
+          "dischargeSummary": {
+            "type": "string",
+            "example": "Discharge summary..."
+          },
+          "settlementSummary": {
+            "type": "string",
+            "example": "Settlement summary..."
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateDocumentInput"
+            }
+          }
+        },
+        "required": [
+          "insuranceRequestId",
+          "numberOfDays",
+          "documents"
+        ]
+      },
+      "MutateEnhancementsResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "enhancement-uuid"
+          },
+          "refNumber": {
+            "type": "string",
+            "example": "CLM-00004"
+          },
+          "numberofDays": {
+            "type": "number",
+            "example": "insurance-uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "SENT_TO_TPA",
+              "DRAFT",
+              "QUERIED",
+              "APPROVED",
+              "DENIED",
+              "ENHANCEMENT",
+              "DISCHARGED",
+              "SETTLED"
+            ],
+            "example": "SENT_TO_TPA"
+          },
+          "notes": {
+            "type": "string",
+            "example": "some descp of notes"
+          }
+        },
+        "required": [
+          "id",
+          "refNumber",
+          "numberofDays"
+        ]
+      },
+      "UpdateEnhancementDto": {
+        "type": "object",
+        "properties": {}
+      },
+      "CreateQueryDto": {
+        "type": "object",
+        "properties": {
+          "insuranceRequestId": {
+            "type": "string",
+            "example": "claim-uuid"
+          },
+          "enhancementId": {
+            "type": "string",
+            "example": "enhancment-uuid",
+            "description": "required when creating enhancement queries."
+          },
+          "notes": {
+            "type": "string",
+            "example": "Some notes..."
+          },
+          "resolvedRemarks": {
+            "type": "string",
+            "example": "Resolved remarks notes..."
+          },
+          "isResolved": {
+            "type": "boolean",
+            "example": true
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateDocumentInput"
+            }
+          }
+        },
+        "required": [
+          "insuranceRequestId",
+          "documents"
+        ]
+      },
+      "MutateQueryResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "query-uuid"
+          },
+          "refNumber": {
+            "type": "string",
+            "example": "CLM-00004"
+          },
+          "enhancementId": {
+            "type": "string",
+            "example": "enhancement-uuid"
+          },
+          "notes": {
+            "type": "string",
+            "example": "some descp of notes"
+          }
+        },
+        "required": [
+          "id",
+          "refNumber"
+        ]
+      },
+      "UpdateQueryDto": {
+        "type": "object",
+        "properties": {
+          "insuranceRequestId": {
+            "type": "string",
+            "example": "claim-uuid"
+          },
+          "enhancementId": {
+            "type": "string",
+            "example": "enhancment-uuid",
+            "description": "required when creating enhancement queries."
+          },
+          "notes": {
+            "type": "string",
+            "example": "Some notes..."
+          },
+          "resolvedRemarks": {
+            "type": "string",
+            "example": "Resolved remarks notes..."
+          },
+          "isResolved": {
+            "type": "boolean",
+            "example": true
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateDocumentInput"
+            }
+          }
+        }
+      },
+      "ResponseNotificationDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "notification-uuid"
+          },
+          "userId": {
+            "type": "string",
+            "example": "user-uuid"
+          },
+          "message": {
+            "type": "string",
+            "example": "message...."
+          },
+          "isRead": {
+            "type": "boolean",
+            "example": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string",
+            "example": "2025-07-31T14:43:15.761Z"
+          }
+        },
+        "required": [
+          "id",
+          "userId",
+          "message",
+          "isRead",
+          "createdAt"
+        ]
+      },
+      "UpdateNotificationDto": {
+        "type": "object",
+        "properties": {
+          "markAllRead": {
+            "type": "boolean",
+            "example": true
+          },
+          "batchRead": {
+            "example": [
+              "notif-uuid-1",
+              "notif-uuid-2"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "markAllRead"
+        ]
+      },
+      "CreateLeadDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Dr. Asha Verma"
+          },
+          "hospital": {
+            "type": "string",
+            "example": "City Care Hospital"
+          },
+          "phone": {
+            "type": "string",
+            "example": "+91 98765 43210"
+          },
+          "email": {
+            "type": "string",
+            "example": "desk@citycare.in"
+          },
+          "city": {
+            "type": "string",
+            "example": "Indore"
+          },
+          "volume": {
+            "type": "string",
+            "example": "25 – 100",
+            "description": "Cashless admissions per month"
+          },
+          "message": {
+            "type": "string",
+            "example": "Queries take days to close."
+          }
+        },
+        "required": [
+          "name",
+          "hospital",
+          "phone"
+        ]
+      },
+      "UpdateLeadDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "NEW",
+              "CONTACTED",
+              "CONVERTED",
+              "CLOSED"
+            ],
+            "example": "CONTACTED"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      }
+    }
+  }
+}

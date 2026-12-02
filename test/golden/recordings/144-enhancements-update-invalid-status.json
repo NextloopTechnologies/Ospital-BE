@@ -1,0 +1,27 @@
+{
+  "id": "144",
+  "name": "enhancements update invalid status",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/enhancements/8780dbd0-a787-485b-ad26-ee93dda7f549",
+    "query": null,
+    "headers": {},
+    "json": {
+      "status": "SETTLED"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "SENT_TO_TPA,QUERIED,APPROVED,DENIED are allowed!"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

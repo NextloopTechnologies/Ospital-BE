@@ -1,0 +1,28 @@
+{
+  "id": "233",
+  "name": "leads create minimal trimmed",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/leads",
+    "query": null,
+    "headers": {
+      "x-leads-key": "{{LEADS_KEY}}"
+    },
+    "json": {
+      "name": "  Ann  ",
+      "hospital": " Metro ",
+      "phone": "9876543210",
+      "email": ""
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "b1d5844d-395f-4f50-8cc0-88ae2635f097"
+    }
+  },
+  "ms": 11
+}

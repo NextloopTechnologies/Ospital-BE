@@ -1,0 +1,31 @@
+{
+  "id": "059",
+  "name": "file upload png hospital B",
+  "as": "hospB",
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "file",
+          "name": "B Scan.png",
+          "type": "image/png",
+          "bytes": 221
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "key": "claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp"
+    }
+  },
+  "ms": 41
+}

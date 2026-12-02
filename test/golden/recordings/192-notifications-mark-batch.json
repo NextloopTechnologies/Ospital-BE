@@ -1,0 +1,27 @@
+{
+  "id": "192",
+  "name": "notifications mark batch",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/notifications",
+    "query": null,
+    "headers": {},
+    "json": {
+      "markAllRead": false,
+      "batchRead": [
+        "4e7c06a4-0b48-4795-a51c-4f34186a84a3",
+        "caca75e8-8953-4385-80c5-12d7834c2ba6"
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "count": 2
+    }
+  },
+  "ms": 12
+}

@@ -1,0 +1,24 @@
+{
+  "id": "207",
+  "name": "file download url admin",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/file/download-url",
+    "query": {
+      "key": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "url": "http://localhost:9090/larisha-test/claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053233Z&X-Amz-Expires=300&X-Amz-Signature=c7241f4dde9bc0b5be4fbf797f3fed13ea96eb85613a27713ea0f222d7c8fc91&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22Scan_One.webp%22%3B%20filename%2A%3DUTF-8%27%27Scan_One.webp&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+      "fileName": "Scan_One.webp"
+    }
+  },
+  "ms": 8
+}

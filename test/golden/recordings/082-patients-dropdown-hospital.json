@@ -1,0 +1,48 @@
+{
+  "id": "082",
+  "name": "patients dropdown hospital",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/patients/dropdown",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "id": "0a69fc3d-d664-471a-9166-4baab6a013a6",
+        "name": "Kiran Rao",
+        "hospital": {
+          "name": "Larisha Hospital"
+        }
+      },
+      {
+        "id": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+        "name": "Ravi Kumar",
+        "hospital": {
+          "name": "Larisha Hospital"
+        }
+      },
+      {
+        "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+        "name": "Asha Patel",
+        "hospital": {
+          "name": "Larisha Hospital"
+        }
+      },
+      {
+        "id": "c72ba805-b4e0-4c3e-8d6b-71ad7181ddde",
+        "name": "John Doe",
+        "hospital": {
+          "name": "Larisha Hospital"
+        }
+      }
+    ]
+  },
+  "ms": 6
+}

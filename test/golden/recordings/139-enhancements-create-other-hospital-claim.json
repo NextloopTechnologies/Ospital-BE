@@ -1,0 +1,32 @@
+{
+  "id": "139",
+  "name": "enhancements create other hospital claim",
+  "as": "hospB",
+  "request": {
+    "method": "POST",
+    "path": "/enhancements",
+    "query": null,
+    "headers": {},
+    "json": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "numberOfDays": 1,
+      "documents": [
+        {
+          "fileName": "claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid claim ID",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 6
+}

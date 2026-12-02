@@ -1,0 +1,29 @@
+{
+  "id": "097",
+  "name": "claims create empty documents",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": {
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "patientId": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+      "documents": []
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Failed to create documents!",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 33
+}

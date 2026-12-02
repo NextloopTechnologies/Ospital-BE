@@ -1,0 +1,69 @@
+{
+  "id": "068",
+  "name": "file bulk upload seven",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/file/bulkUpload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "files",
+          "name": "m0.png",
+          "type": "image/png",
+          "bytes": 221
+        },
+        {
+          "field": "files",
+          "name": "m1.png",
+          "type": "image/png",
+          "bytes": 221
+        },
+        {
+          "field": "files",
+          "name": "m2.png",
+          "type": "image/png",
+          "bytes": 221
+        },
+        {
+          "field": "files",
+          "name": "m3.png",
+          "type": "image/png",
+          "bytes": 221
+        },
+        {
+          "field": "files",
+          "name": "m4.png",
+          "type": "image/png",
+          "bytes": 221
+        },
+        {
+          "field": "files",
+          "name": "m5.png",
+          "type": "image/png",
+          "bytes": 221
+        },
+        {
+          "field": "files",
+          "name": "m6.png",
+          "type": "image/png",
+          "bytes": 221
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Too many files",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 9
+}

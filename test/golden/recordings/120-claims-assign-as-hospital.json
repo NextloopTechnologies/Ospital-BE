@@ -1,0 +1,25 @@
+{
+  "id": "120",
+  "name": "claims assign as hospital",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/assign/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": {
+      "assignedTo": "f28f96cb-4c13-4264-9366-ce98b4ae4d06"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+      "message": "Access denied: insufficient permission",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "ms": 3
+}

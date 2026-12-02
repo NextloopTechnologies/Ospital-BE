@@ -1,0 +1,42 @@
+{
+  "id": "133",
+  "name": "claims update existing document",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": {
+      "documents": [
+        {
+          "id": "5075a78a-7058-43e2-a63d-c4e3fc673742",
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "CLINIC_PAPER",
+          "remark": "edited"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "refNumber": "CLM-00001",
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "documents": [
+        {
+          "id": "5075a78a-7058-43e2-a63d-c4e3fc673742",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "CLINIC_PAPER"
+        }
+      ]
+    }
+  },
+  "ms": 28
+}

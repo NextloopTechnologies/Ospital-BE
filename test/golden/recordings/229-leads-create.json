@@ -1,0 +1,31 @@
+{
+  "id": "229",
+  "name": "leads create",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/leads",
+    "query": null,
+    "headers": {
+      "x-leads-key": "{{LEADS_KEY}}"
+    },
+    "json": {
+      "name": "Dr. Rao",
+      "hospital": "City Care",
+      "phone": "+91 98765 43210",
+      "email": "rao@example.test",
+      "city": "Pune",
+      "volume": "25 - 100",
+      "message": "Interested in a demo"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "b8a393ad-4e30-4b4b-8d92-cc659dfb4220"
+    }
+  },
+  "ms": 13
+}

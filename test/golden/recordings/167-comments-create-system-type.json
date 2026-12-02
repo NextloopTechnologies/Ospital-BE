@@ -1,0 +1,30 @@
+{
+  "id": "167",
+  "name": "comments create system type",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/comments",
+    "query": null,
+    "headers": {},
+    "json": {
+      "text": "x",
+      "type": "SYSTEM",
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "SYSTEM comments cannot be created manually"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

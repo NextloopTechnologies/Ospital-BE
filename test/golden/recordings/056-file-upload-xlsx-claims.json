@@ -1,0 +1,31 @@
+{
+  "id": "056",
+  "name": "file upload xlsx claims",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "file",
+          "name": "report.xlsx",
+          "type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "bytes": 27
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "key": "claims/report_50e15bce-ef2b-44f8-bba5-3d545275dd7f.xlsx"
+    }
+  },
+  "ms": 32
+}

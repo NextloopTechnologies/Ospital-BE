@@ -1,0 +1,42 @@
+{
+  "id": "201",
+  "name": "dashboard hospital",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/dashboard",
+    "query": {
+      "fromDate": "2026-01-01",
+      "toDate": "2030-12-31"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "activeClaims": 2,
+      "totalPatients": 4,
+      "averageSettlementPercentage": "80.00",
+      "percentageSettled": "25.00",
+      "percentageEnhancement": "0.00",
+      "percentagePending": "50.00",
+      "totalClaims": 4,
+      "claimsByTPA": [
+        {
+          "name": "Medi Assist",
+          "count": 4
+        }
+      ],
+      "claimsByInsuranceCompany": [
+        {
+          "name": "Star Health",
+          "count": 4
+        }
+      ]
+    }
+  },
+  "ms": 17
+}

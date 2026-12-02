@@ -1,0 +1,29 @@
+{
+  "id": "125",
+  "name": "claims update basic",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/CLM-00002",
+    "query": null,
+    "headers": {},
+    "json": {
+      "isBasicClaimUpdate": true,
+      "description": "Updated draft",
+      "status": "PENDING"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "fc2e89e4-96a6-4d5d-bef6-56e5097ce2e3",
+      "refNumber": "CLM-00002",
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health"
+    }
+  },
+  "ms": 24
+}

@@ -1,0 +1,38 @@
+{
+  "id": "078",
+  "name": "patients list filters",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/patients",
+    "query": {
+      "name": "asha",
+      "age": 40
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "total": 1,
+      "data": [
+        {
+          "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+          "name": "Asha Patel",
+          "age": 40,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:31.246Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        }
+      ]
+    }
+  },
+  "ms": 10
+}

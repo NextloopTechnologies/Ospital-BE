@@ -1,0 +1,30 @@
+{
+  "id": "098",
+  "name": "claims create missing fields",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": {
+      "patientId": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "doctorName must be a string",
+        "tpaName must be a string",
+        "insuranceCompany must be a string",
+        "documents must be an array"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

@@ -1,0 +1,31 @@
+{
+  "id": "021",
+  "name": "login hospB",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/auth/login",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "hospital-b@larisha.test",
+      "password": "{{TEST_PASSWORD}}"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "user": {
+        "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+        "name": "Hospital B",
+        "email": "hospital-b@larisha.test",
+        "role": "HOSPITAL",
+        "hospitalId": null
+      },
+      "access_token": "{{ACCESS_TOKEN}}"
+    }
+  },
+  "ms": 59
+}

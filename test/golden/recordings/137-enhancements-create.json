@@ -1,0 +1,45 @@
+{
+  "id": "137",
+  "name": "enhancements create",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/enhancements",
+    "query": null,
+    "headers": {},
+    "json": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "numberOfDays": 3,
+      "doctorName": "Dr. Mehta",
+      "notes": "Extra 3 days",
+      "documents": [
+        {
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "ENHANCEMENT_ESTIMATE"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "refNumber": "CLM-00001",
+      "numberofDays": 3,
+      "status": "PENDING",
+      "notes": "Extra 3 days",
+      "documents": [
+        {
+          "id": "bc8d9343-f3f1-4b39-a9b8-a193b983657a",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "ENHANCEMENT_ESTIMATE"
+        }
+      ]
+    }
+  },
+  "ms": 45
+}

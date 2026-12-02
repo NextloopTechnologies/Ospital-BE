@@ -1,0 +1,32 @@
+{
+  "id": "150",
+  "name": "queries create resolved on create",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/queries",
+    "query": null,
+    "headers": {},
+    "json": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "isResolved": true,
+      "documents": [
+        {
+          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Resolved details can't be added on create!",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 3
+}

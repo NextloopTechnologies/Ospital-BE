@@ -1,0 +1,31 @@
+{
+  "id": "007",
+  "name": "login sa",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/auth/login",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "superadmin@larisha.test",
+      "password": "{{TEST_PASSWORD}}"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "user": {
+        "id": "53e238cb-149e-4082-9734-9374402dce25",
+        "name": "Super Admin",
+        "email": "superadmin@larisha.test",
+        "role": "SUPER_ADMIN",
+        "hospitalId": null
+      },
+      "access_token": "{{ACCESS_TOKEN}}"
+    }
+  },
+  "ms": 71
+}
