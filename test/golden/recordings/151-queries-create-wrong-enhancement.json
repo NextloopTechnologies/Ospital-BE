@@ -1,0 +1,32 @@
+{
+  "id": "151",
+  "name": "queries create wrong enhancement",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/queries",
+    "query": null,
+    "headers": {},
+    "json": {
+      "insuranceRequestId": "1acbc7cc-5571-4017-b612-20cad64bb058",
+      "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "documents": [
+        {
+          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid enhancement ID",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 7
+}

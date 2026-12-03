@@ -1,0 +1,23 @@
+{
+  "id": "002",
+  "name": "anon claims",
+  "as": null,
+  "request": {
+    "method": "GET",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json",
+    "body": {
+      "message": "No auth token",
+      "error": "Unauthorized",
+      "statusCode": 401
+    }
+  },
+  "ms": 7
+}

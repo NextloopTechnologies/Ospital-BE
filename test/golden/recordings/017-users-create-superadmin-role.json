@@ -1,0 +1,30 @@
+{
+  "id": "017",
+  "name": "users create superadmin role",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "S",
+      "email": "x3@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "SUPER_ADMIN"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "SUPERADMIN cannot be created manually"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 3
+}

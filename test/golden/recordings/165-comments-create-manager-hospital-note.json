@@ -1,0 +1,33 @@
+{
+  "id": "165",
+  "name": "comments create manager hospital note",
+  "as": "mgrA",
+  "request": {
+    "method": "POST",
+    "path": "/comments",
+    "query": null,
+    "headers": {},
+    "json": {
+      "text": "Manager reply",
+      "type": "HOSPITAL_NOTE",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "cc94e942-2831-4c82-92f6-53058007fe7c",
+      "text": "Manager reply",
+      "type": "HOSPITAL_NOTE",
+      "insuranceRequestId": null,
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "fileUrl": null,
+      "isRead": false,
+      "createdBy": "23f36caf-8cf5-4471-bb0d-647c27f3d241",
+      "createdAt": "2026-12-02T05:32:32.649Z"
+    }
+  },
+  "ms": 11
+}

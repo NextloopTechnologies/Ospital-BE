@@ -1,0 +1,31 @@
+{
+  "id": "231",
+  "name": "leads create no key",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/leads",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Dr. Rao",
+      "hospital": "City Care",
+      "phone": "+91 98765 43210",
+      "email": "rao@example.test",
+      "city": "Pune",
+      "volume": "25 - 100",
+      "message": "Interested in a demo"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid leads key",
+      "error": "Unauthorized",
+      "statusCode": 401
+    }
+  },
+  "ms": 2
+}

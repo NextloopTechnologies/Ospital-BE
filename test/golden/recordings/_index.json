@@ -1,0 +1,1974 @@
+{
+  "base": "http://localhost:8000/v1",
+  "recorded": 246,
+  "calls": [
+    {
+      "id": "001",
+      "name": "anon root",
+      "as": null,
+      "method": "GET",
+      "path": "",
+      "status": 401
+    },
+    {
+      "id": "002",
+      "name": "anon claims",
+      "as": null,
+      "method": "GET",
+      "path": "/claims",
+      "status": 401
+    },
+    {
+      "id": "003",
+      "name": "login empty body",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 400
+    },
+    {
+      "id": "004",
+      "name": "login wrong password",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401
+    },
+    {
+      "id": "005",
+      "name": "login unknown email",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401
+    },
+    {
+      "id": "006",
+      "name": "login unknown field",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 400
+    },
+    {
+      "id": "007",
+      "name": "login sa",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 201
+    },
+    {
+      "id": "008",
+      "name": "login admin",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 201
+    },
+    {
+      "id": "009",
+      "name": "login hospA",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 201
+    },
+    {
+      "id": "010",
+      "name": "root with token",
+      "as": "admin",
+      "method": "GET",
+      "path": "",
+      "status": 200
+    },
+    {
+      "id": "011",
+      "name": "users create hospital B",
+      "as": "admin",
+      "method": "POST",
+      "path": "/users",
+      "status": 201
+    },
+    {
+      "id": "012",
+      "name": "users create manager A",
+      "as": "admin",
+      "method": "POST",
+      "path": "/users",
+      "status": 201
+    },
+    {
+      "id": "013",
+      "name": "users create second manager same hospital",
+      "as": "admin",
+      "method": "POST",
+      "path": "/users",
+      "status": 400
+    },
+    {
+      "id": "014",
+      "name": "users create duplicate email",
+      "as": "admin",
+      "method": "POST",
+      "path": "/users",
+      "status": 400
+    },
+    {
+      "id": "015",
+      "name": "users create hospital without rate list",
+      "as": "admin",
+      "method": "POST",
+      "path": "/users",
+      "status": 400
+    },
+    {
+      "id": "016",
+      "name": "users create manager without hospital",
+      "as": "admin",
+      "method": "POST",
+      "path": "/users",
+      "status": 400
+    },
+    {
+      "id": "017",
+      "name": "users create superadmin role",
+      "as": "admin",
+      "method": "POST",
+      "path": "/users",
+      "status": 400
+    },
+    {
+      "id": "018",
+      "name": "users create short password",
+      "as": "admin",
+      "method": "POST",
+      "path": "/users",
+      "status": 400
+    },
+    {
+      "id": "019",
+      "name": "users create as hospital",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/users",
+      "status": 403
+    },
+    {
+      "id": "020",
+      "name": "users create admin",
+      "as": "sa",
+      "method": "POST",
+      "path": "/users",
+      "status": 201
+    },
+    {
+      "id": "021",
+      "name": "login hospB",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 201
+    },
+    {
+      "id": "022",
+      "name": "login mgrA",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 201
+    },
+    {
+      "id": "023",
+      "name": "users list admin",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users",
+      "status": 200
+    },
+    {
+      "id": "024",
+      "name": "users list filters",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users",
+      "status": 200
+    },
+    {
+      "id": "025",
+      "name": "users list paging",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users",
+      "status": 200
+    },
+    {
+      "id": "026",
+      "name": "users list take too large",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users",
+      "status": 400
+    },
+    {
+      "id": "027",
+      "name": "users list take zero",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users",
+      "status": 200
+    },
+    {
+      "id": "028",
+      "name": "users list negative take",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users",
+      "status": 200
+    },
+    {
+      "id": "029",
+      "name": "users list bad sortBy",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users",
+      "status": 500
+    },
+    {
+      "id": "030",
+      "name": "users list as hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/users",
+      "status": 403
+    },
+    {
+      "id": "031",
+      "name": "users dropdown",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users/dropdown",
+      "status": 200
+    },
+    {
+      "id": "032",
+      "name": "users dropdown filtered",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users/dropdown",
+      "status": 200
+    },
+    {
+      "id": "033",
+      "name": "users dropdown as hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/users/dropdown",
+      "status": 403
+    },
+    {
+      "id": "034",
+      "name": "users get hospital",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users/49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "status": 200
+    },
+    {
+      "id": "035",
+      "name": "users get self as hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/users/49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "status": 200
+    },
+    {
+      "id": "036",
+      "name": "users get other hospital as hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/users/1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+      "status": 200
+    },
+    {
+      "id": "037",
+      "name": "users get unknown",
+      "as": "admin",
+      "method": "GET",
+      "path": "/users/00000000-0000-4000-8000-000000000000",
+      "status": 404
+    },
+    {
+      "id": "038",
+      "name": "users patch self",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/users/49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "status": 200
+    },
+    {
+      "id": "039",
+      "name": "users patch other as hospital",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/users/1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+      "status": 403
+    },
+    {
+      "id": "040",
+      "name": "users patch hospital by admin",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/users/1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+      "status": 200
+    },
+    {
+      "id": "041",
+      "name": "users patch superadmin",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/users/53e238cb-149e-4082-9734-9374402dce25",
+      "status": 400
+    },
+    {
+      "id": "042",
+      "name": "users patch manager self",
+      "as": "mgrA",
+      "method": "PATCH",
+      "path": "/users/23f36caf-8cf5-4471-bb0d-647c27f3d241",
+      "status": 200
+    },
+    {
+      "id": "043",
+      "name": "users patch unknown",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/users/00000000-0000-4000-8000-000000000000",
+      "status": 404
+    },
+    {
+      "id": "044",
+      "name": "users create temp admin",
+      "as": "admin",
+      "method": "POST",
+      "path": "/users",
+      "status": 201
+    },
+    {
+      "id": "045",
+      "name": "users delete as hospital",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/users/587e3bbe-0f47-4f07-b277-c095b0d694bc",
+      "status": 403
+    },
+    {
+      "id": "046",
+      "name": "users delete temp",
+      "as": "admin",
+      "method": "DELETE",
+      "path": "/users/587e3bbe-0f47-4f07-b277-c095b0d694bc",
+      "status": 200
+    },
+    {
+      "id": "047",
+      "name": "users delete superadmin",
+      "as": "admin",
+      "method": "DELETE",
+      "path": "/users/53e238cb-149e-4082-9734-9374402dce25",
+      "status": 400
+    },
+    {
+      "id": "048",
+      "name": "users delete unknown",
+      "as": "admin",
+      "method": "DELETE",
+      "path": "/users/00000000-0000-4000-8000-000000000000",
+      "status": 500
+    },
+    {
+      "id": "049",
+      "name": "register as admin",
+      "as": "admin",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "id": "050",
+      "name": "register duplicate",
+      "as": "admin",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 400
+    },
+    {
+      "id": "051",
+      "name": "register as hospital",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 403
+    },
+    {
+      "id": "052",
+      "name": "register superadmin",
+      "as": "admin",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 400
+    },
+    {
+      "id": "053",
+      "name": "register anonymous",
+      "as": null,
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 401
+    },
+    {
+      "id": "054",
+      "name": "file upload png claims",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 201
+    },
+    {
+      "id": "055",
+      "name": "file upload pdf claims",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 201
+    },
+    {
+      "id": "056",
+      "name": "file upload xlsx claims",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 201
+    },
+    {
+      "id": "057",
+      "name": "file upload png claims 2",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 201
+    },
+    {
+      "id": "058",
+      "name": "file upload png claims by admin",
+      "as": "admin",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 201
+    },
+    {
+      "id": "059",
+      "name": "file upload png hospital B",
+      "as": "hospB",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 201
+    },
+    {
+      "id": "060",
+      "name": "file upload profile",
+      "as": "admin",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 201
+    },
+    {
+      "id": "061",
+      "name": "file upload hospitals folder",
+      "as": "admin",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 201
+    },
+    {
+      "id": "062",
+      "name": "file upload bad folder",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 400
+    },
+    {
+      "id": "063",
+      "name": "file upload no file",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 400
+    },
+    {
+      "id": "064",
+      "name": "file upload bad mime",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 400
+    },
+    {
+      "id": "065",
+      "name": "file upload too large",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 413
+    },
+    {
+      "id": "066",
+      "name": "file upload anonymous",
+      "as": null,
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 401
+    },
+    {
+      "id": "067",
+      "name": "file bulk upload two",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/bulkUpload",
+      "status": 201
+    },
+    {
+      "id": "068",
+      "name": "file bulk upload seven",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/bulkUpload",
+      "status": 400
+    },
+    {
+      "id": "069",
+      "name": "file bulk upload none",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/bulkUpload",
+      "status": 400
+    },
+    {
+      "id": "070",
+      "name": "patients create invalid name",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/patients",
+      "status": 400
+    },
+    {
+      "id": "071",
+      "name": "patients create invalid age",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/patients",
+      "status": 400
+    },
+    {
+      "id": "072",
+      "name": "patients create hospital A",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/patients",
+      "status": 201
+    },
+    {
+      "id": "073",
+      "name": "patients create hospital A second",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/patients",
+      "status": 201
+    },
+    {
+      "id": "074",
+      "name": "patients create admin without hospital",
+      "as": "admin",
+      "method": "POST",
+      "path": "/patients",
+      "status": 400
+    },
+    {
+      "id": "075",
+      "name": "patients create admin for hospital B",
+      "as": "admin",
+      "method": "POST",
+      "path": "/patients",
+      "status": 201
+    },
+    {
+      "id": "076",
+      "name": "patients create manager",
+      "as": "mgrA",
+      "method": "POST",
+      "path": "/patients",
+      "status": 201
+    },
+    {
+      "id": "077",
+      "name": "patients list hospital A",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/patients",
+      "status": 200
+    },
+    {
+      "id": "078",
+      "name": "patients list filters",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/patients",
+      "status": 200
+    },
+    {
+      "id": "079",
+      "name": "patients list admin all",
+      "as": "admin",
+      "method": "GET",
+      "path": "/patients",
+      "status": 200
+    },
+    {
+      "id": "080",
+      "name": "patients list admin hospital B",
+      "as": "admin",
+      "method": "GET",
+      "path": "/patients",
+      "status": 200
+    },
+    {
+      "id": "081",
+      "name": "patients list manager",
+      "as": "mgrA",
+      "method": "GET",
+      "path": "/patients",
+      "status": 200
+    },
+    {
+      "id": "082",
+      "name": "patients dropdown hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/patients/dropdown",
+      "status": 200
+    },
+    {
+      "id": "083",
+      "name": "patients dropdown search",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/patients/dropdown",
+      "status": 200
+    },
+    {
+      "id": "084",
+      "name": "patients dropdown admin hospital",
+      "as": "admin",
+      "method": "GET",
+      "path": "/patients/dropdown",
+      "status": 200
+    },
+    {
+      "id": "085",
+      "name": "patients get own",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/patients/ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "status": 200
+    },
+    {
+      "id": "086",
+      "name": "patients get other hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/patients/8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "status": 404
+    },
+    {
+      "id": "087",
+      "name": "patients get admin",
+      "as": "admin",
+      "method": "GET",
+      "path": "/patients/8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "status": 200
+    },
+    {
+      "id": "088",
+      "name": "patients patch own",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/patients/ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "status": 200
+    },
+    {
+      "id": "089",
+      "name": "patients patch other hospital",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/patients/8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "status": 404
+    },
+    {
+      "id": "090",
+      "name": "patients patch as admin",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/patients/8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "status": 200
+    },
+    {
+      "id": "091",
+      "name": "patients list seed hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/patients",
+      "status": 200
+    },
+    {
+      "id": "092",
+      "name": "claims create",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 201
+    },
+    {
+      "id": "093",
+      "name": "claims create draft",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 201
+    },
+    {
+      "id": "094",
+      "name": "claims create settled by admin",
+      "as": "admin",
+      "method": "POST",
+      "path": "/claims",
+      "status": 201
+    },
+    {
+      "id": "095",
+      "name": "claims create draft for delete rule",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 201
+    },
+    {
+      "id": "096",
+      "name": "claims create other hospital patient",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 400
+    },
+    {
+      "id": "097",
+      "name": "claims create empty documents",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 400
+    },
+    {
+      "id": "098",
+      "name": "claims create missing fields",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 400
+    },
+    {
+      "id": "099",
+      "name": "claims create bad document type",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 400
+    },
+    {
+      "id": "100",
+      "name": "claims create date only",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 500
+    },
+    {
+      "id": "101",
+      "name": "claims create bad date",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 400
+    },
+    {
+      "id": "102",
+      "name": "claims list after failed create",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "103",
+      "name": "claims list hospital A",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "104",
+      "name": "claims list hospital B",
+      "as": "hospB",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "105",
+      "name": "claims list manager A",
+      "as": "mgrA",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "106",
+      "name": "claims list status filter",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "107",
+      "name": "claims list status csv",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "108",
+      "name": "claims list status repeated",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "109",
+      "name": "claims list or filters",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "110",
+      "name": "claims list text filters",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "111",
+      "name": "claims list ref filter",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "112",
+      "name": "claims list dates",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "113",
+      "name": "claims list sorted paged",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "114",
+      "name": "claims list bad status",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 400
+    },
+    {
+      "id": "115",
+      "name": "claims list bad sortBy",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 500
+    },
+    {
+      "id": "116",
+      "name": "claims get own",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/claims/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "117",
+      "name": "claims get other hospital",
+      "as": "hospB",
+      "method": "GET",
+      "path": "/claims/CLM-00001",
+      "status": 404
+    },
+    {
+      "id": "118",
+      "name": "claims get admin",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims/CLM-00003",
+      "status": 200
+    },
+    {
+      "id": "119",
+      "name": "claims get unknown",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims/CLM-99999",
+      "status": 404
+    },
+    {
+      "id": "120",
+      "name": "claims assign as hospital",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/claims/assign/CLM-00001",
+      "status": 403
+    },
+    {
+      "id": "121",
+      "name": "claims assign unknown assignee",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/claims/assign/CLM-00001",
+      "status": 404
+    },
+    {
+      "id": "122",
+      "name": "claims assign missing body",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/claims/assign/CLM-00001",
+      "status": 400
+    },
+    {
+      "id": "123",
+      "name": "claims assign",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/claims/assign/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "124",
+      "name": "claims update unassigned",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/claims/CLM-00002",
+      "status": 400
+    },
+    {
+      "id": "125",
+      "name": "claims update basic",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/claims/CLM-00002",
+      "status": 200
+    },
+    {
+      "id": "126",
+      "name": "claims update status",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "127",
+      "name": "claims update preauth flag",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "128",
+      "name": "claims update settled",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "129",
+      "name": "claims update settled with date",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "130",
+      "name": "claims update date only",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 500
+    },
+    {
+      "id": "131",
+      "name": "claims get after updates",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/claims/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "132",
+      "name": "claims update add document",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "133",
+      "name": "claims update existing document",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "134",
+      "name": "claims update foreign document id",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 400
+    },
+    {
+      "id": "135",
+      "name": "claims update other hospital",
+      "as": "hospB",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 400
+    },
+    {
+      "id": "136",
+      "name": "claims update other hospital patient",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/claims/CLM-00001",
+      "status": 400
+    },
+    {
+      "id": "137",
+      "name": "enhancements create",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/enhancements",
+      "status": 201
+    },
+    {
+      "id": "138",
+      "name": "enhancements create with status",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/enhancements",
+      "status": 400
+    },
+    {
+      "id": "139",
+      "name": "enhancements create other hospital claim",
+      "as": "hospB",
+      "method": "POST",
+      "path": "/enhancements",
+      "status": 400
+    },
+    {
+      "id": "140",
+      "name": "enhancements create empty documents",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/enhancements",
+      "status": 400
+    },
+    {
+      "id": "141",
+      "name": "enhancements create bad days",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/enhancements",
+      "status": 400
+    },
+    {
+      "id": "142",
+      "name": "enhancements create on draft claim",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/enhancements",
+      "status": 500
+    },
+    {
+      "id": "143",
+      "name": "enhancements update status",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/enhancements/8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "status": 200
+    },
+    {
+      "id": "144",
+      "name": "enhancements update invalid status",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/enhancements/8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "status": 400
+    },
+    {
+      "id": "145",
+      "name": "enhancements update documents",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/enhancements/8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "status": 200
+    },
+    {
+      "id": "146",
+      "name": "enhancements update other hospital",
+      "as": "hospB",
+      "method": "PATCH",
+      "path": "/enhancements/8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "status": 400
+    },
+    {
+      "id": "147",
+      "name": "enhancements update unknown",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/enhancements/00000000-0000-4000-8000-000000000000",
+      "status": 400
+    },
+    {
+      "id": "148",
+      "name": "queries create",
+      "as": "admin",
+      "method": "POST",
+      "path": "/queries",
+      "status": 201
+    },
+    {
+      "id": "149",
+      "name": "queries create for enhancement",
+      "as": "admin",
+      "method": "POST",
+      "path": "/queries",
+      "status": 201
+    },
+    {
+      "id": "150",
+      "name": "queries create resolved on create",
+      "as": "admin",
+      "method": "POST",
+      "path": "/queries",
+      "status": 400
+    },
+    {
+      "id": "151",
+      "name": "queries create wrong enhancement",
+      "as": "admin",
+      "method": "POST",
+      "path": "/queries",
+      "status": 400
+    },
+    {
+      "id": "152",
+      "name": "queries create other hospital",
+      "as": "hospB",
+      "method": "POST",
+      "path": "/queries",
+      "status": 400
+    },
+    {
+      "id": "153",
+      "name": "queries update resolve",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/queries/24331ed3-07cf-4228-8353-726495c9dd46",
+      "status": 200
+    },
+    {
+      "id": "154",
+      "name": "queries update enhancement query",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/queries/f4cee303-11a5-4543-8ea1-3f11e006e8f4",
+      "status": 200
+    },
+    {
+      "id": "155",
+      "name": "queries update other hospital",
+      "as": "hospB",
+      "method": "PATCH",
+      "path": "/queries/24331ed3-07cf-4228-8353-726495c9dd46",
+      "status": 400
+    },
+    {
+      "id": "156",
+      "name": "claims get with enhancements and queries",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/claims/CLM-00001",
+      "status": 200
+    },
+    {
+      "id": "157",
+      "name": "claims delete draft with enhancement",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/claims/CLM-00004",
+      "status": 500
+    },
+    {
+      "id": "158",
+      "name": "comments create note",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/comments",
+      "status": 201
+    },
+    {
+      "id": "159",
+      "name": "comments create query",
+      "as": "admin",
+      "method": "POST",
+      "path": "/comments",
+      "status": 201
+    },
+    {
+      "id": "160",
+      "name": "comments create tpa reply",
+      "as": "admin",
+      "method": "POST",
+      "path": "/comments",
+      "status": 201
+    },
+    {
+      "id": "161",
+      "name": "comments create admin without hospital",
+      "as": "admin",
+      "method": "POST",
+      "path": "/comments",
+      "status": 400
+    },
+    {
+      "id": "162",
+      "name": "comments create hospital note as hospital",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/comments",
+      "status": 400
+    },
+    {
+      "id": "163",
+      "name": "comments create hospital note as admin",
+      "as": "admin",
+      "method": "POST",
+      "path": "/comments",
+      "status": 201
+    },
+    {
+      "id": "164",
+      "name": "comments create hospital note as manager",
+      "as": "mgrA",
+      "method": "POST",
+      "path": "/comments",
+      "status": 400
+    },
+    {
+      "id": "165",
+      "name": "comments create manager hospital note",
+      "as": "mgrA",
+      "method": "POST",
+      "path": "/comments",
+      "status": 201
+    },
+    {
+      "id": "166",
+      "name": "comments create hospital note with claim",
+      "as": "admin",
+      "method": "POST",
+      "path": "/comments",
+      "status": 400
+    },
+    {
+      "id": "167",
+      "name": "comments create system type",
+      "as": "admin",
+      "method": "POST",
+      "path": "/comments",
+      "status": 400
+    },
+    {
+      "id": "168",
+      "name": "comments create unknown claim",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/comments",
+      "status": 400
+    },
+    {
+      "id": "169",
+      "name": "comments list hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/comments",
+      "status": 200
+    },
+    {
+      "id": "170",
+      "name": "comments list hospital without claim",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/comments",
+      "status": 400
+    },
+    {
+      "id": "171",
+      "name": "comments list hospital with hospital id",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/comments",
+      "status": 400
+    },
+    {
+      "id": "172",
+      "name": "comments list admin claim",
+      "as": "admin",
+      "method": "GET",
+      "path": "/comments",
+      "status": 200
+    },
+    {
+      "id": "173",
+      "name": "comments list admin manager chat",
+      "as": "admin",
+      "method": "GET",
+      "path": "/comments",
+      "status": 200
+    },
+    {
+      "id": "174",
+      "name": "comments list paged",
+      "as": "admin",
+      "method": "GET",
+      "path": "/comments",
+      "status": 200
+    },
+    {
+      "id": "175",
+      "name": "comments list by type",
+      "as": "admin",
+      "method": "GET",
+      "path": "/comments",
+      "status": 200
+    },
+    {
+      "id": "176",
+      "name": "comments unread count manager",
+      "as": "mgrA",
+      "method": "GET",
+      "path": "/comments/manager_chats_unReadCount",
+      "status": 200
+    },
+    {
+      "id": "177",
+      "name": "comments unread count admin",
+      "as": "admin",
+      "method": "GET",
+      "path": "/comments/manager_chats_unReadCount",
+      "status": 200
+    },
+    {
+      "id": "178",
+      "name": "comments unread count hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/comments/manager_chats_unReadCount",
+      "status": 403
+    },
+    {
+      "id": "179",
+      "name": "comments list manager chats",
+      "as": "admin",
+      "method": "GET",
+      "path": "/comments/list_manager_comments",
+      "status": 200
+    },
+    {
+      "id": "180",
+      "name": "comments list manager chats as hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/comments/list_manager_comments",
+      "status": 403
+    },
+    {
+      "id": "181",
+      "name": "comments list as manager marks read",
+      "as": "mgrA",
+      "method": "GET",
+      "path": "/comments",
+      "status": 200
+    },
+    {
+      "id": "182",
+      "name": "comments mark read hospital",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/comments/markRead/49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "status": 200
+    },
+    {
+      "id": "183",
+      "name": "comments mark read unknown hospital",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/comments/markRead/00000000-0000-4000-8000-000000000000",
+      "status": 400
+    },
+    {
+      "id": "184",
+      "name": "comments mark read as hospital",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/comments/markRead/49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "status": 403
+    },
+    {
+      "id": "185",
+      "name": "comments mark read by claim admin",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/comments/mark_read",
+      "status": 200
+    },
+    {
+      "id": "186",
+      "name": "comments mark read by claim hospital",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/comments/mark_read",
+      "status": 200
+    },
+    {
+      "id": "187",
+      "name": "comments mark read by claim missing",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/comments/mark_read",
+      "status": 400
+    },
+    {
+      "id": "188",
+      "name": "notifications list admin",
+      "as": "admin",
+      "method": "GET",
+      "path": "/notifications",
+      "status": 200
+    },
+    {
+      "id": "189",
+      "name": "notifications list unread",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/notifications",
+      "status": 200
+    },
+    {
+      "id": "190",
+      "name": "notifications list sorted paged",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/notifications",
+      "status": 200
+    },
+    {
+      "id": "191",
+      "name": "notifications list bad isRead",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/notifications",
+      "status": 400
+    },
+    {
+      "id": "192",
+      "name": "notifications mark batch",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/notifications",
+      "status": 200
+    },
+    {
+      "id": "193",
+      "name": "notifications mark batch empty",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/notifications",
+      "status": 400
+    },
+    {
+      "id": "194",
+      "name": "notifications mark batch bad id",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/notifications",
+      "status": 400
+    },
+    {
+      "id": "195",
+      "name": "notifications mark missing flag",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/notifications",
+      "status": 400
+    },
+    {
+      "id": "196",
+      "name": "notifications mark all",
+      "as": "hospA",
+      "method": "PATCH",
+      "path": "/notifications",
+      "status": 200
+    },
+    {
+      "id": "197",
+      "name": "notifications list after read",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/notifications",
+      "status": 200
+    },
+    {
+      "id": "198",
+      "name": "dashboard admin",
+      "as": "admin",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200
+    },
+    {
+      "id": "199",
+      "name": "dashboard superadmin",
+      "as": "sa",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200
+    },
+    {
+      "id": "200",
+      "name": "dashboard admin hospital filter",
+      "as": "admin",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200
+    },
+    {
+      "id": "201",
+      "name": "dashboard hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200
+    },
+    {
+      "id": "202",
+      "name": "dashboard manager",
+      "as": "mgrA",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200
+    },
+    {
+      "id": "203",
+      "name": "dashboard empty range",
+      "as": "admin",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 200
+    },
+    {
+      "id": "204",
+      "name": "dashboard missing dates",
+      "as": "admin",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 400
+    },
+    {
+      "id": "205",
+      "name": "dashboard invalid date",
+      "as": "admin",
+      "method": "GET",
+      "path": "/dashboard",
+      "status": 400
+    },
+    {
+      "id": "206",
+      "name": "file download url own",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/file/download-url",
+      "status": 200
+    },
+    {
+      "id": "207",
+      "name": "file download url admin",
+      "as": "admin",
+      "method": "GET",
+      "path": "/file/download-url",
+      "status": 200
+    },
+    {
+      "id": "208",
+      "name": "file download url other hospital",
+      "as": "hospB",
+      "method": "GET",
+      "path": "/file/download-url",
+      "status": 404
+    },
+    {
+      "id": "209",
+      "name": "file download url unknown",
+      "as": "admin",
+      "method": "GET",
+      "path": "/file/download-url",
+      "status": 404
+    },
+    {
+      "id": "210",
+      "name": "file download url missing key",
+      "as": "admin",
+      "method": "GET",
+      "path": "/file/download-url",
+      "status": 400
+    },
+    {
+      "id": "211",
+      "name": "file bulk delete other hospital",
+      "as": "hospB",
+      "method": "DELETE",
+      "path": "/file/bulkDelete",
+      "status": 403
+    },
+    {
+      "id": "212",
+      "name": "file bulk delete duplicates",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/file/bulkDelete",
+      "status": 400
+    },
+    {
+      "id": "213",
+      "name": "file bulk delete empty",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/file/bulkDelete",
+      "status": 400
+    },
+    {
+      "id": "214",
+      "name": "file bulk delete eleven",
+      "as": "admin",
+      "method": "DELETE",
+      "path": "/file/bulkDelete",
+      "status": 400
+    },
+    {
+      "id": "215",
+      "name": "file bulk delete own",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/file/bulkDelete",
+      "status": 200
+    },
+    {
+      "id": "216",
+      "name": "file bulk delete as admin",
+      "as": "admin",
+      "method": "DELETE",
+      "path": "/file/bulkDelete",
+      "status": 200
+    },
+    {
+      "id": "217",
+      "name": "claims delete not draft",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/claims/CLM-00001",
+      "status": 400
+    },
+    {
+      "id": "218",
+      "name": "claims delete other hospital",
+      "as": "hospB",
+      "method": "DELETE",
+      "path": "/claims/CLM-00002",
+      "status": 400
+    },
+    {
+      "id": "219",
+      "name": "claims delete as admin role check",
+      "as": "sa",
+      "method": "DELETE",
+      "path": "/claims/CLM-00002",
+      "status": 400
+    },
+    {
+      "id": "220",
+      "name": "patients create for delete",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/patients",
+      "status": 201
+    },
+    {
+      "id": "221",
+      "name": "patients delete fresh patient",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/patients/401e5b59-f8a2-4368-8af1-73cd4e8f47ef",
+      "status": 200
+    },
+    {
+      "id": "222",
+      "name": "file upload for delete claim",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/file/upload",
+      "status": 201
+    },
+    {
+      "id": "223",
+      "name": "patients create for draft delete",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/patients",
+      "status": 201
+    },
+    {
+      "id": "224",
+      "name": "claims create draft without children",
+      "as": "hospA",
+      "method": "POST",
+      "path": "/claims",
+      "status": 201
+    },
+    {
+      "id": "225",
+      "name": "claims delete draft without children",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/claims/CLM-00006",
+      "status": 200
+    },
+    {
+      "id": "226",
+      "name": "patients delete with claims",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/patients/ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "status": 400
+    },
+    {
+      "id": "227",
+      "name": "patients delete without claims",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/patients/dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+      "status": 400
+    },
+    {
+      "id": "228",
+      "name": "patients delete other hospital",
+      "as": "hospA",
+      "method": "DELETE",
+      "path": "/patients/8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "status": 400
+    },
+    {
+      "id": "229",
+      "name": "leads create",
+      "as": null,
+      "method": "POST",
+      "path": "/leads",
+      "status": 201
+    },
+    {
+      "id": "230",
+      "name": "leads create wrong key",
+      "as": null,
+      "method": "POST",
+      "path": "/leads",
+      "status": 401
+    },
+    {
+      "id": "231",
+      "name": "leads create no key",
+      "as": null,
+      "method": "POST",
+      "path": "/leads",
+      "status": 401
+    },
+    {
+      "id": "232",
+      "name": "leads create bad phone",
+      "as": null,
+      "method": "POST",
+      "path": "/leads",
+      "status": 400
+    },
+    {
+      "id": "233",
+      "name": "leads create minimal trimmed",
+      "as": null,
+      "method": "POST",
+      "path": "/leads",
+      "status": 201
+    },
+    {
+      "id": "234",
+      "name": "leads list",
+      "as": "admin",
+      "method": "GET",
+      "path": "/leads",
+      "status": 200
+    },
+    {
+      "id": "235",
+      "name": "leads list filtered",
+      "as": "admin",
+      "method": "GET",
+      "path": "/leads",
+      "status": 200
+    },
+    {
+      "id": "236",
+      "name": "leads list bad sortBy",
+      "as": "admin",
+      "method": "GET",
+      "path": "/leads",
+      "status": 400
+    },
+    {
+      "id": "237",
+      "name": "leads list as hospital",
+      "as": "hospA",
+      "method": "GET",
+      "path": "/leads",
+      "status": 403
+    },
+    {
+      "id": "238",
+      "name": "leads update",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/leads/b8a393ad-4e30-4b4b-8d92-cc659dfb4220",
+      "status": 200
+    },
+    {
+      "id": "239",
+      "name": "leads update bad status",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/leads/b8a393ad-4e30-4b4b-8d92-cc659dfb4220",
+      "status": 400
+    },
+    {
+      "id": "240",
+      "name": "leads update bad id",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/leads/abc",
+      "status": 400
+    },
+    {
+      "id": "241",
+      "name": "leads update unknown id",
+      "as": "admin",
+      "method": "PATCH",
+      "path": "/leads/00000000-0000-4000-8000-000000000000",
+      "status": 404
+    },
+    {
+      "id": "242",
+      "name": "notifications after lead",
+      "as": "admin",
+      "method": "GET",
+      "path": "/notifications",
+      "status": 200
+    },
+    {
+      "id": "243",
+      "name": "users delete hospital with data",
+      "as": "admin",
+      "method": "DELETE",
+      "path": "/users/1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+      "status": 200
+    },
+    {
+      "id": "244",
+      "name": "claims list after hospital delete",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims",
+      "status": 200
+    },
+    {
+      "id": "245",
+      "name": "claims get after hospital delete",
+      "as": "admin",
+      "method": "GET",
+      "path": "/claims/CLM-00003",
+      "status": 200
+    },
+    {
+      "id": "246",
+      "name": "token of deleted user",
+      "as": "hospB",
+      "method": "GET",
+      "path": "/claims",
+      "status": 401
+    }
+  ]
+}

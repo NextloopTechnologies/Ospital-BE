@@ -1,0 +1,79 @@
+{
+  "id": "118",
+  "name": "claims get admin",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/claims/CLM-00003",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "1acbc7cc-5571-4017-b612-20cad64bb058",
+      "refNumber": "CLM-00003",
+      "patientId": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "description": null,
+      "doctorName": "Dr. Mehta",
+      "isPreAuth": false,
+      "insuranceCompany": "Star Health",
+      "tpaName": "Medi Assist",
+      "assignedTo": null,
+      "status": "SETTLED",
+      "additionalNotes": null,
+      "dischargeSummary": null,
+      "settlementSummary": null,
+      "settlementAmount": "85000.50",
+      "actualQuotedAmount": "100000",
+      "createdAt": "2026-12-02T05:32:31.517Z",
+      "updatedAt": "2026-12-02T05:32:31.517Z",
+      "totalBill": "100000",
+      "totalApproval": null,
+      "transactionId": null,
+      "tds": null,
+      "deduction": null,
+      "settlementDate": "2026-12-02T05:32:31.515Z",
+      "updatedSettlementDate": "2026-12-02T05:32:31.515Z",
+      "dateOfAdmission": null,
+      "dateOfDischarge": null,
+      "diagnosis": null,
+      "provisionalAmount": null,
+      "patient": {
+        "id": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+        "name": "Meera S Shah",
+        "hospital": {
+          "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+          "name": "Hospital B",
+          "rateListFileNames": [
+            "hospitals/rates-b.pdf"
+          ],
+          "rateListUrls": [
+            "http://localhost:9090/larisha-test/hospitals/rates-b.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053231Z&X-Amz-Expires=10800&X-Amz-Signature=dd6256b14d2465a36457815d1de7a8ecde185e872c292dc682b9b8aed3c0117f&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+          ]
+        }
+      },
+      "assignee": null,
+      "documents": [
+        {
+          "id": "c3a14b75-9e30-4425-af9d-99ae2d339bdb",
+          "url": "http://localhost:9090/larisha-test/claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053231Z&X-Amz-Expires=10800&X-Amz-Signature=1f86ea626b165ca844489cec174858e7de44df36ae619f8bf82756e50fab275f&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+          "fileName": "claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp",
+          "type": "SETTLEMENT_LETTER",
+          "remark": null,
+          "uploadedBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "insuranceRequestId": "1acbc7cc-5571-4017-b612-20cad64bb058",
+          "enhancementId": null,
+          "queryId": null,
+          "uploadedAt": "2026-12-02T05:32:31.535Z"
+        }
+      ],
+      "queries": [],
+      "enhancements": []
+    }
+  },
+  "ms": 10
+}

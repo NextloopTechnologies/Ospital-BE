@@ -1,0 +1,23 @@
+{
+  "id": "170",
+  "name": "comments list hospital without claim",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/comments",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "insuranceRequestId/claim uuid is required in query param for Role HOSPITAL",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

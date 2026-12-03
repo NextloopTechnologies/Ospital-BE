@@ -1,0 +1,25 @@
+{
+  "id": "146",
+  "name": "enhancements update other hospital",
+  "as": "hospB",
+  "request": {
+    "method": "PATCH",
+    "path": "/enhancements/8780dbd0-a787-485b-ad26-ee93dda7f549",
+    "query": null,
+    "headers": {},
+    "json": {
+      "notes": "x"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid enhancement ID",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

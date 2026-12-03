@@ -1,0 +1,35 @@
+{
+  "id": "040",
+  "name": "users patch hospital by admin",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/users/1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+    "query": null,
+    "headers": {},
+    "json": {
+      "hospitalName": "Hospital B Pvt",
+      "rateListFileNames": [
+        "hospitals/rates-b.pdf"
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+      "name": "Hospital B",
+      "email": "hospital-b@larisha.test",
+      "address": "2 B Street",
+      "hospitalName": "Hospital B Pvt",
+      "rateListFileNames": [
+        "hospitals/rates-b.pdf"
+      ],
+      "hospital": null,
+      "role": "HOSPITAL"
+    }
+  },
+  "ms": 10
+}

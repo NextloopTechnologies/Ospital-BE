@@ -1,0 +1,25 @@
+{
+  "id": "240",
+  "name": "leads update bad id",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/leads/abc",
+    "query": null,
+    "headers": {},
+    "json": {
+      "status": "CLOSED"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Validation failed (uuid is expected)",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

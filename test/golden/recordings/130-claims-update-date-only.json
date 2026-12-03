@@ -1,0 +1,25 @@
+{
+  "id": "130",
+  "name": "claims update date only",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": {
+      "status": "SETTLED",
+      "settlementDate": "2026-12-01"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 500,
+      "message": "Internal server error"
+    }
+  },
+  "ms": 11
+}

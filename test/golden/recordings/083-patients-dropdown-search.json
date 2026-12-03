@@ -1,0 +1,29 @@
+{
+  "id": "083",
+  "name": "patients dropdown search",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/patients/dropdown",
+    "query": {
+      "search": "ravi"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "id": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+        "name": "Ravi Kumar",
+        "hospital": {
+          "name": "Larisha Hospital"
+        }
+      }
+    ]
+  },
+  "ms": 5
+}

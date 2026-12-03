@@ -1,0 +1,43 @@
+{
+  "id": "149",
+  "name": "queries create for enhancement",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/queries",
+    "query": null,
+    "headers": {},
+    "json": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "notes": "Why 3 days",
+      "documents": [
+        {
+          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "f4cee303-11a5-4543-8ea1-3f11e006e8f4",
+      "refNumber": "CLM-00001",
+      "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "notes": "Why 3 days",
+      "documents": [
+        {
+          "id": "821af332-b2aa-4659-ba5e-134990456427",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "type": "OTHER"
+        }
+      ]
+    }
+  },
+  "ms": 43
+}

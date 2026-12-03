@@ -1,0 +1,25 @@
+{
+  "id": "209",
+  "name": "file download url unknown",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/file/download-url",
+    "query": {
+      "key": "claims/none.png"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "message": "Document not found",
+      "error": "Not Found",
+      "statusCode": 404
+    }
+  },
+  "ms": 5
+}

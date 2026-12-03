@@ -1,0 +1,33 @@
+{
+  "id": "014",
+  "name": "users create duplicate email",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Hospital B",
+      "email": "hospital-b@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "HOSPITAL",
+      "hospitalName": "Hospital B",
+      "address": "2 B Street",
+      "rateListFileNames": [
+        "hospitals/sample.pdf"
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Email already in use",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 6
+}

@@ -1,0 +1,31 @@
+{
+  "id": "008",
+  "name": "login admin",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/auth/login",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "admin@larisha.test",
+      "password": "{{TEST_PASSWORD}}"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "user": {
+        "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "name": "Admin",
+        "email": "admin@larisha.test",
+        "role": "ADMIN",
+        "hospitalId": null
+      },
+      "access_token": "{{ACCESS_TOKEN}}"
+    }
+  },
+  "ms": 65
+}

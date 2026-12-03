@@ -1,0 +1,31 @@
+{
+  "id": "179",
+  "name": "comments list manager chats",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/comments/list_manager_comments",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "id": "cc94e942-2831-4c82-92f6-53058007fe7c",
+        "text": "Manager reply",
+        "type": "HOSPITAL_NOTE",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "createdAt": "2026-12-02T05:32:32.649Z",
+        "hospitalName": "Larisha Hospital",
+        "creatorName": "Manager A Renamed",
+        "profileUrl": null,
+        "unreadCount": 2
+      }
+    ]
+  },
+  "ms": 6
+}

@@ -1,0 +1,31 @@
+{
+  "id": "022",
+  "name": "login mgrA",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/auth/login",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "manager-a@larisha.test",
+      "password": "{{TEST_PASSWORD}}"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "user": {
+        "id": "23f36caf-8cf5-4471-bb0d-647c27f3d241",
+        "name": "Manager A",
+        "email": "manager-a@larisha.test",
+        "role": "HOSPITAL_MANAGER",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+      },
+      "access_token": "{{ACCESS_TOKEN}}"
+    }
+  },
+  "ms": 61
+}

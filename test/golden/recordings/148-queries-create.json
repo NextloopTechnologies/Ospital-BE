@@ -1,0 +1,41 @@
+{
+  "id": "148",
+  "name": "queries create",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/queries",
+    "query": null,
+    "headers": {},
+    "json": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "notes": "Need discharge card",
+      "documents": [
+        {
+          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "24331ed3-07cf-4228-8353-726495c9dd46",
+      "refNumber": "CLM-00001",
+      "notes": "Need discharge card",
+      "documents": [
+        {
+          "id": "ad144803-1909-40c1-967c-d49c84228eab",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "enhancementId": null,
+          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "type": "OTHER"
+        }
+      ]
+    }
+  },
+  "ms": 39
+}

@@ -1,0 +1,30 @@
+{
+  "id": "073",
+  "name": "patients create hospital A second",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/patients",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Ravi Kumar",
+      "age": 55
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+      "name": "Ravi Kumar",
+      "age": 55,
+      "url": null,
+      "fileName": null,
+      "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "createdAt": "2026-12-02T05:32:31.257Z"
+    }
+  },
+  "ms": 8
+}

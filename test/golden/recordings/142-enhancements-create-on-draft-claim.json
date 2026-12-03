@@ -1,0 +1,31 @@
+{
+  "id": "142",
+  "name": "enhancements create on draft claim",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/enhancements",
+    "query": null,
+    "headers": {},
+    "json": {
+      "insuranceRequestId": "23e01159-0c92-46c9-ae3a-21d8f4227859",
+      "numberOfDays": 2,
+      "documents": [
+        {
+          "fileName": "claims/Scan_Two_10511e23-2a6a-49d2-bd7e-6ff1cf42ecc0.webp",
+          "type": "ENHANCEMENT_ESTIMATE"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 500,
+      "message": "Internal server error"
+    }
+  },
+  "ms": 22
+}

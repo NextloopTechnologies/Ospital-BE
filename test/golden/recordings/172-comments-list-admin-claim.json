@@ -1,0 +1,192 @@
+{
+  "id": "172",
+  "name": "comments list admin claim",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/comments",
+    "query": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "id": "9e83d5f6-dbc0-462e-9939-e2d752a327a8",
+        "text": "TPA replied",
+        "type": "TPA_REPLY",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": false,
+        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "createdAt": "2026-12-02T05:32:32.611Z",
+        "creator": {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "profileUrl": null,
+          "role": "ADMIN"
+        }
+      },
+      {
+        "id": "ee133a03-8a36-4a72-be5e-69f84138e35d",
+        "text": "TPA asked for report",
+        "type": "QUERY",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": false,
+        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "createdAt": "2026-12-02T05:32:32.599Z",
+        "creator": {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "profileUrl": null,
+          "role": "ADMIN"
+        }
+      },
+      {
+        "id": "bd36fc86-858c-40b0-b103-9fd40f22e5e5",
+        "text": "Please review",
+        "type": "NOTE",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": false,
+        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "createdAt": "2026-12-02T05:32:32.588Z",
+        "creator": {
+          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "name": "Larisha Hospital",
+          "profileUrl": null,
+          "role": "HOSPITAL"
+        }
+      },
+      {
+        "id": "9732907b-c2e0-46cc-be4a-4aeb005a2657",
+        "text": "Larisha Hospital has marked enhancement query as resolved for claim CLM-00001",
+        "type": "SYSTEM",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": true,
+        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "createdAt": "2026-12-02T05:32:32.531Z",
+        "creator": {
+          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "name": "Larisha Hospital",
+          "profileUrl": null,
+          "role": "HOSPITAL"
+        }
+      },
+      {
+        "id": "dab299fa-8ac9-418a-89e7-da22c42a5c94",
+        "text": "Larisha Hospital added 1 document(s) for CLM-00001's query.",
+        "type": "SYSTEM",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": true,
+        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "createdAt": "2026-12-02T05:32:32.501Z",
+        "creator": {
+          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "name": "Larisha Hospital",
+          "profileUrl": null,
+          "role": "HOSPITAL"
+        }
+      },
+      {
+        "id": "33f6fa05-a11f-498f-b05a-2fd41da4a47e",
+        "text": "Larisha Hospital has marked query as resolved for claim CLM-00001",
+        "type": "SYSTEM",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": true,
+        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "createdAt": "2026-12-02T05:32:32.487Z",
+        "creator": {
+          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "name": "Larisha Hospital",
+          "profileUrl": null,
+          "role": "HOSPITAL"
+        }
+      },
+      {
+        "id": "6b3c62ff-5893-43ab-8f56-9f9a844b9527",
+        "text": "Admin uploaded 1 document(s) for CLM-00001's enhancement query.",
+        "type": "SYSTEM",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": true,
+        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "createdAt": "2026-12-02T05:32:32.434Z",
+        "creator": {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "profileUrl": null,
+          "role": "ADMIN"
+        }
+      },
+      {
+        "id": "39008df7-fbe7-4c81-8e8d-efc790831723",
+        "text": "Admin created enhancement query for claim CLM-00001",
+        "type": "SYSTEM",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": true,
+        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "createdAt": "2026-12-02T05:32:32.419Z",
+        "creator": {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "profileUrl": null,
+          "role": "ADMIN"
+        }
+      },
+      {
+        "id": "d802689c-8569-4bd4-a696-9914f02485fe",
+        "text": "Admin uploaded 1 document(s) for CLM-00001's query.",
+        "type": "SYSTEM",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": true,
+        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "createdAt": "2026-12-02T05:32:32.390Z",
+        "creator": {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "profileUrl": null,
+          "role": "ADMIN"
+        }
+      },
+      {
+        "id": "db13ed57-2473-4d46-af6b-2e8ad431b9d7",
+        "text": "Admin created query for claim CLM-00001",
+        "type": "SYSTEM",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": true,
+        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "createdAt": "2026-12-02T05:32:32.375Z",
+        "creator": {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "profileUrl": null,
+          "role": "ADMIN"
+        }
+      }
+    ]
+  },
+  "ms": 8
+}

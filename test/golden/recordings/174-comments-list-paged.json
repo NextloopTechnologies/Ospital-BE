@@ -1,0 +1,57 @@
+{
+  "id": "174",
+  "name": "comments list paged",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/comments",
+    "query": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "take": 2
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": [
+      {
+        "id": "9e83d5f6-dbc0-462e-9939-e2d752a327a8",
+        "text": "TPA replied",
+        "type": "TPA_REPLY",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": false,
+        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "createdAt": "2026-12-02T05:32:32.611Z",
+        "creator": {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "profileUrl": null,
+          "role": "ADMIN"
+        }
+      },
+      {
+        "id": "ee133a03-8a36-4a72-be5e-69f84138e35d",
+        "text": "TPA asked for report",
+        "type": "QUERY",
+        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "fileUrl": null,
+        "isRead": false,
+        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "createdAt": "2026-12-02T05:32:32.599Z",
+        "creator": {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "profileUrl": null,
+          "role": "ADMIN"
+        }
+      }
+    ]
+  },
+  "ms": 6
+}

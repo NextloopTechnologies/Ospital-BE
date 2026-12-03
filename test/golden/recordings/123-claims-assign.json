@@ -1,0 +1,25 @@
+{
+  "id": "123",
+  "name": "claims assign",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/assign/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": {
+      "assignedTo": "f28f96cb-4c13-4264-9366-ce98b4ae4d06"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "refNumber": "CLM-00001",
+      "assignedTo": "f28f96cb-4c13-4264-9366-ce98b4ae4d06"
+    }
+  },
+  "ms": 22
+}

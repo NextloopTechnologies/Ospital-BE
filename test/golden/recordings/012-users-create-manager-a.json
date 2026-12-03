@@ -1,0 +1,37 @@
+{
+  "id": "012",
+  "name": "users create manager A",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Manager A",
+      "email": "manager-a@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "HOSPITAL_MANAGER",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "23f36caf-8cf5-4471-bb0d-647c27f3d241",
+      "name": "Manager A",
+      "email": "manager-a@larisha.test",
+      "address": null,
+      "hospitalName": null,
+      "rateListFileNames": [],
+      "hospital": {
+        "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "name": "Larisha Hospital"
+      },
+      "role": "HOSPITAL_MANAGER"
+    }
+  },
+  "ms": 72
+}

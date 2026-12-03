@@ -1,0 +1,28 @@
+{
+  "id": "050",
+  "name": "register duplicate",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/auth/register",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "reg1@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "name": "Reg One",
+      "role": "ADMIN"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Email already in use",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 6
+}

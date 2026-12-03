@@ -1,0 +1,37 @@
+{
+  "id": "080",
+  "name": "patients list admin hospital B",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/patients",
+    "query": {
+      "hospitalId": "1bd43077-4215-4867-a47b-f8fbdb38f0a3"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "total": 1,
+      "data": [
+        {
+          "id": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+          "name": "Meera Shah",
+          "age": 33,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+          "createdAt": "2026-12-02T05:32:31.270Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        }
+      ]
+    }
+  },
+  "ms": 9
+}

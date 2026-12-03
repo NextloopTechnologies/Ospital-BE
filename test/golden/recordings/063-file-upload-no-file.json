@@ -1,0 +1,26 @@
+{
+  "id": "063",
+  "name": "file upload no file",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": []
+    }
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "File ['file'] is required!",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

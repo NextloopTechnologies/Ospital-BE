@@ -1,0 +1,25 @@
+{
+  "id": "039",
+  "name": "users patch other as hospital",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/users/1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Hacked"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+      "message": "You can only update your own profile",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "ms": 4
+}

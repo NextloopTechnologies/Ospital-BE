@@ -1,0 +1,27 @@
+{
+  "id": "211",
+  "name": "file bulk delete other hospital",
+  "as": "hospB",
+  "request": {
+    "method": "DELETE",
+    "path": "/file/bulkDelete",
+    "query": null,
+    "headers": {},
+    "json": {
+      "fileNames": [
+        "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf"
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+      "message": "Not allowed to delete file: claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "ms": 26
+}

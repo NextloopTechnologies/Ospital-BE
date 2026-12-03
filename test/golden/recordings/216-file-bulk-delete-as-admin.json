@@ -1,0 +1,34 @@
+{
+  "id": "216",
+  "name": "file bulk delete as admin",
+  "as": "admin",
+  "request": {
+    "method": "DELETE",
+    "path": "/file/bulkDelete",
+    "query": null,
+    "headers": {},
+    "json": {
+      "fileNames": [
+        "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp"
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "$metadata": {
+        "httpStatusCode": 200,
+        "attempts": 1,
+        "totalRetryDelay": 0
+      },
+      "Deleted": [
+        {
+          "Key": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp"
+        }
+      ]
+    }
+  },
+  "ms": 16
+}

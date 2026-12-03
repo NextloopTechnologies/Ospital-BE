@@ -1,0 +1,30 @@
+{
+  "id": "016",
+  "name": "users create manager without hospital",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "M",
+      "email": "x2@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "HOSPITAL_MANAGER"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "hospitalId must be provided if role is HOSPITAL_MANAGER"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

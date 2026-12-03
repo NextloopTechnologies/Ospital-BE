@@ -1,0 +1,27 @@
+{
+  "id": "191",
+  "name": "notifications list bad isRead",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/notifications",
+    "query": {
+      "isRead": "maybe"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "isRead must be a boolean string"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 3
+}

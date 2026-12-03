@@ -1,0 +1,37 @@
+{
+  "id": "091",
+  "name": "patients list seed hospital",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/patients",
+    "query": {
+      "name": "John"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "total": 1,
+      "data": [
+        {
+          "id": "c72ba805-b4e0-4c3e-8d6b-71ad7181ddde",
+          "name": "John Doe",
+          "age": 35,
+          "url": null,
+          "fileName": null,
+          "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "createdAt": "2026-12-02T05:32:28.256Z",
+          "claimCount": 0,
+          "singleClaimRefNumber": null,
+          "isClaimStatusDraft": false
+        }
+      ]
+    }
+  },
+  "ms": 7
+}

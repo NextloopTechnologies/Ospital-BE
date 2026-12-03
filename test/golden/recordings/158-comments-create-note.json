@@ -1,0 +1,33 @@
+{
+  "id": "158",
+  "name": "comments create note",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/comments",
+    "query": null,
+    "headers": {},
+    "json": {
+      "text": "Please review",
+      "type": "NOTE",
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "bd36fc86-858c-40b0-b103-9fd40f22e5e5",
+      "text": "Please review",
+      "type": "NOTE",
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "fileUrl": null,
+      "isRead": false,
+      "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "createdAt": "2026-12-02T05:32:32.588Z"
+    }
+  },
+  "ms": 11
+}

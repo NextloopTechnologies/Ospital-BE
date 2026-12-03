@@ -1,0 +1,29 @@
+{
+  "id": "205",
+  "name": "dashboard invalid date",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/dashboard",
+    "query": {
+      "fromDate": "x",
+      "toDate": "y"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "fromDate must be a Date instance",
+        "toDate must be a Date instance"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

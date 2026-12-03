@@ -1,0 +1,23 @@
+{
+  "id": "033",
+  "name": "users dropdown as hospital",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/users/dropdown",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 403,
+    "contentType": "application/json",
+    "body": {
+      "message": "Access denied: insufficient permission",
+      "error": "Forbidden",
+      "statusCode": 403
+    }
+  },
+  "ms": 4
+}

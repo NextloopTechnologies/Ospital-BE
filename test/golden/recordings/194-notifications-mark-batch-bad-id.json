@@ -1,0 +1,30 @@
+{
+  "id": "194",
+  "name": "notifications mark batch bad id",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/notifications",
+    "query": null,
+    "headers": {},
+    "json": {
+      "markAllRead": false,
+      "batchRead": [
+        "abc"
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "each value in batchRead must be a UUID"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 7
+}

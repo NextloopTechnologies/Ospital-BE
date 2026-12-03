@@ -1,0 +1,31 @@
+{
+  "id": "061",
+  "name": "file upload hospitals folder",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "hospitals",
+      "files": [
+        {
+          "field": "file",
+          "name": "rates.pdf",
+          "type": "application/pdf",
+          "bytes": 69
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "key": "hospitals/rates_a5721282-e8fa-41ff-8a26-f419cf677c82.pdf"
+    }
+  },
+  "ms": 21
+}

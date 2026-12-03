@@ -1,0 +1,25 @@
+{
+  "id": "124",
+  "name": "claims update unassigned",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/CLM-00002",
+    "query": null,
+    "headers": {},
+    "json": {
+      "description": "x"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Assign User first!",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 6
+}

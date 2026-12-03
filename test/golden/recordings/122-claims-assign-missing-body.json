@@ -1,0 +1,25 @@
+{
+  "id": "122",
+  "name": "claims assign missing body",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/assign/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": {},
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "assignedTo must be a string"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 3
+}

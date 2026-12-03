@@ -1,0 +1,30 @@
+{
+  "id": "212",
+  "name": "file bulk delete duplicates",
+  "as": "hospA",
+  "request": {
+    "method": "DELETE",
+    "path": "/file/bulkDelete",
+    "query": null,
+    "headers": {},
+    "json": {
+      "fileNames": [
+        "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+        "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf"
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "Duplicate file names are not allowed."
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

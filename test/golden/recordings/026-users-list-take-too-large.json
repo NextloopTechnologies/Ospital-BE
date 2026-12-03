@@ -1,0 +1,27 @@
+{
+  "id": "026",
+  "name": "users list take too large",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/users",
+    "query": {
+      "take": 51
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "take must not be greater than 50"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

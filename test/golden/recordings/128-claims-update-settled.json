@@ -1,0 +1,29 @@
+{
+  "id": "128",
+  "name": "claims update settled",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": {
+      "status": "SETTLED",
+      "settlementAmount": "120000",
+      "actualQuotedAmount": "150000"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "refNumber": "CLM-00001",
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health"
+    }
+  },
+  "ms": 27
+}

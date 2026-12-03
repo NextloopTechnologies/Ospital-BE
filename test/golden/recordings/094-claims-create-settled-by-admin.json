@@ -1,0 +1,48 @@
+{
+  "id": "094",
+  "name": "claims create settled by admin",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": {
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "patientId": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "status": "SETTLED",
+      "settlementAmount": "85000.50",
+      "actualQuotedAmount": "100000",
+      "totalBill": "100000",
+      "documents": [
+        {
+          "fileName": "claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp",
+          "type": "SETTLEMENT_LETTER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "1acbc7cc-5571-4017-b612-20cad64bb058",
+      "refNumber": "CLM-00003",
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "documents": [
+        {
+          "id": "c3a14b75-9e30-4425-af9d-99ae2d339bdb",
+          "insuranceRequestId": "1acbc7cc-5571-4017-b612-20cad64bb058",
+          "fileName": "claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp",
+          "type": "SETTLEMENT_LETTER"
+        }
+      ]
+    }
+  },
+  "ms": 44
+}

@@ -1,0 +1,25 @@
+{
+  "id": "041",
+  "name": "users patch superadmin",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/users/53e238cb-149e-4082-9734-9374402dce25",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Nope"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "SUPERADMIN role can't be modified!",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 7
+}

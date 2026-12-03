@@ -1,0 +1,47 @@
+{
+  "id": "028",
+  "name": "users list negative take",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/users",
+    "query": {
+      "take": -2
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "total": 6,
+      "data": [
+        {
+          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "name": "Admin",
+          "email": "admin@larisha.test",
+          "address": null,
+          "hospitalName": null,
+          "rateListFileNames": [],
+          "hospital": null,
+          "role": "ADMIN",
+          "rateListUrls": []
+        },
+        {
+          "id": "53e238cb-149e-4082-9734-9374402dce25",
+          "name": "Super Admin",
+          "email": "superadmin@larisha.test",
+          "address": null,
+          "hospitalName": null,
+          "rateListFileNames": [],
+          "hospital": null,
+          "role": "SUPER_ADMIN",
+          "rateListUrls": []
+        }
+      ]
+    }
+  },
+  "ms": 10
+}

@@ -1,0 +1,23 @@
+{
+  "id": "196",
+  "name": "notifications mark all",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/notifications",
+    "query": null,
+    "headers": {},
+    "json": {
+      "markAllRead": true
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "count": 27
+    }
+  },
+  "ms": 11
+}

@@ -1,0 +1,34 @@
+{
+  "id": "100",
+  "name": "claims create date only",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": {
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "patientId": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+      "dateOfAdmission": "2026-11-20",
+      "documents": [
+        {
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 500,
+      "message": "Internal server error"
+    }
+  },
+  "ms": 10
+}

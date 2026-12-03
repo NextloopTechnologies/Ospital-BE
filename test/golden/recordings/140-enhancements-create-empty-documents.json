@@ -1,0 +1,27 @@
+{
+  "id": "140",
+  "name": "enhancements create empty documents",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/enhancements",
+    "query": null,
+    "headers": {},
+    "json": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "numberOfDays": 1,
+      "documents": []
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Failed to create documents!",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 25
+}

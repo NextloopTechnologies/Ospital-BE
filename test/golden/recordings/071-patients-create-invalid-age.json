@@ -1,0 +1,28 @@
+{
+  "id": "071",
+  "name": "patients create invalid age",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/patients",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Asha Patel",
+      "age": "old"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "age must be an integer number"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

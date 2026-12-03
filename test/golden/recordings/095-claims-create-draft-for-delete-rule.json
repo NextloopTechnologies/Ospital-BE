@@ -1,0 +1,45 @@
+{
+  "id": "095",
+  "name": "claims create draft for delete rule",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": {
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "patientId": "0a69fc3d-d664-471a-9166-4baab6a013a6",
+      "status": "DRAFT",
+      "documents": [
+        {
+          "fileName": "claims/Scan_Two_10511e23-2a6a-49d2-bd7e-6ff1cf42ecc0.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "23e01159-0c92-46c9-ae3a-21d8f4227859",
+      "refNumber": "CLM-00004",
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "documents": [
+        {
+          "id": "a32b496c-1c4d-459c-b358-95d0dc78bd5e",
+          "insuranceRequestId": "23e01159-0c92-46c9-ae3a-21d8f4227859",
+          "fileName": "claims/Scan_Two_10511e23-2a6a-49d2-bd7e-6ff1cf42ecc0.webp",
+          "type": "OTHER"
+        }
+      ]
+    }
+  },
+  "ms": 42
+}

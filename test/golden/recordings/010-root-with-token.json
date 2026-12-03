@@ -1,0 +1,19 @@
+{
+  "id": "010",
+  "name": "root with token",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "text/html",
+    "body": "Hello World!"
+  },
+  "ms": 8
+}

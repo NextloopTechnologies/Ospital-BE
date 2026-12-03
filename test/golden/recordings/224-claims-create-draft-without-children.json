@@ -1,0 +1,45 @@
+{
+  "id": "224",
+  "name": "claims create draft without children",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": {
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "patientId": "68d1b56e-cbb0-4a99-be3d-9704a9123c3e",
+      "status": "DRAFT",
+      "documents": [
+        {
+          "fileName": "claims/d_dadada7c-ca23-4280-af95-8071b01c5f37.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "b9567295-01cd-41e8-9079-b6313e95257e",
+      "refNumber": "CLM-00006",
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "documents": [
+        {
+          "id": "301bb586-bd0f-4ec1-9da2-3f94a728dfbf",
+          "insuranceRequestId": "b9567295-01cd-41e8-9079-b6313e95257e",
+          "fileName": "claims/d_dadada7c-ca23-4280-af95-8071b01c5f37.webp",
+          "type": "OTHER"
+        }
+      ]
+    }
+  },
+  "ms": 53
+}

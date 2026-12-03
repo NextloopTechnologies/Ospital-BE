@@ -1,0 +1,26 @@
+{
+  "id": "171",
+  "name": "comments list hospital with hospital id",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/comments",
+    "query": {
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Role HOSPITAL can only access claim comments",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

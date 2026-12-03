@@ -1,0 +1,40 @@
+{
+  "id": "011",
+  "name": "users create hospital B",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Hospital B",
+      "email": "hospital-b@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "HOSPITAL",
+      "hospitalName": "Hospital B",
+      "address": "2 B Street",
+      "rateListFileNames": [
+        "hospitals/sample.pdf"
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+      "name": "Hospital B",
+      "email": "hospital-b@larisha.test",
+      "address": "2 B Street",
+      "hospitalName": "Hospital B",
+      "rateListFileNames": [
+        "hospitals/sample.pdf"
+      ],
+      "hospital": null,
+      "role": "HOSPITAL"
+    }
+  },
+  "ms": 101
+}

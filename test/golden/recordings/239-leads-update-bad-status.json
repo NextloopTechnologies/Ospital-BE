@@ -1,0 +1,27 @@
+{
+  "id": "239",
+  "name": "leads update bad status",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/leads/b8a393ad-4e30-4b4b-8d92-cc659dfb4220",
+    "query": null,
+    "headers": {},
+    "json": {
+      "status": "LOST"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "status must be one of the following values: NEW, CONTACTED, CONVERTED, CLOSED"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 5
+}

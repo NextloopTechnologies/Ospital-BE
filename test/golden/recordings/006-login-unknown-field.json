@@ -1,0 +1,29 @@
+{
+  "id": "006",
+  "name": "login unknown field",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/auth/login",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "admin@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "extra": 1
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "property extra should not exist"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

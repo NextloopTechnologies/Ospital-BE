@@ -1,0 +1,27 @@
+{
+  "id": "161",
+  "name": "comments create admin without hospital",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/comments",
+    "query": null,
+    "headers": {},
+    "json": {
+      "text": "x",
+      "type": "NOTE",
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Hospital Id is required",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

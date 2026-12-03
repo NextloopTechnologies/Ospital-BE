@@ -1,0 +1,33 @@
+{
+  "id": "065",
+  "name": "file upload too large",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "file",
+          "name": "big.pdf",
+          "type": "application/pdf",
+          "bytes": 10485762
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 413,
+    "contentType": "application/json",
+    "body": {
+      "message": "File too large",
+      "error": "Payload Too Large",
+      "statusCode": 413
+    }
+  },
+  "ms": 43
+}

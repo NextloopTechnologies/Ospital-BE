@@ -1,0 +1,33 @@
+{
+  "id": "163",
+  "name": "comments create hospital note as admin",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/comments",
+    "query": null,
+    "headers": {},
+    "json": {
+      "text": "Manager chat from admin",
+      "type": "HOSPITAL_NOTE",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "280e1b31-7037-46cc-8490-b17f50eae450",
+      "text": "Manager chat from admin",
+      "type": "HOSPITAL_NOTE",
+      "insuranceRequestId": null,
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "fileUrl": null,
+      "isRead": false,
+      "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+      "createdAt": "2026-12-02T05:32:32.633Z"
+    }
+  },
+  "ms": 10
+}

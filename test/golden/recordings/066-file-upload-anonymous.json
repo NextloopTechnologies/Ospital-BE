@@ -1,0 +1,33 @@
+{
+  "id": "066",
+  "name": "file upload anonymous",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "file",
+          "name": "a.png",
+          "type": "image/png",
+          "bytes": 221
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 401,
+    "contentType": "application/json",
+    "body": {
+      "message": "No auth token",
+      "error": "Unauthorized",
+      "statusCode": 401
+    }
+  },
+  "ms": 1
+}

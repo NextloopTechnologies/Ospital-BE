@@ -1,0 +1,31 @@
+{
+  "id": "222",
+  "name": "file upload for delete claim",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/file/upload",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": {
+      "folder": "claims",
+      "files": [
+        {
+          "field": "file",
+          "name": "d.png",
+          "type": "image/png",
+          "bytes": 221
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "key": "claims/d_dadada7c-ca23-4280-af95-8071b01c5f37.webp"
+    }
+  },
+  "ms": 16
+}

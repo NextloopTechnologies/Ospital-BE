@@ -1,0 +1,42 @@
+{
+  "id": "235",
+  "name": "leads list filtered",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/leads",
+    "query": {
+      "status": "NEW",
+      "search": "city",
+      "sortBy": "name",
+      "sortOrder": "asc"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "total": 1,
+      "data": [
+        {
+          "id": "b8a393ad-4e30-4b4b-8d92-cc659dfb4220",
+          "name": "Dr. Rao",
+          "hospital": "City Care",
+          "phone": "+91 98765 43210",
+          "email": "rao@example.test",
+          "city": "Pune",
+          "volume": "25 - 100",
+          "message": "Interested in a demo",
+          "source": "website",
+          "status": "NEW",
+          "createdAt": "2026-12-02T05:32:33.356Z",
+          "updatedAt": "2026-12-02T05:32:33.356Z"
+        }
+      ]
+    }
+  },
+  "ms": 9
+}

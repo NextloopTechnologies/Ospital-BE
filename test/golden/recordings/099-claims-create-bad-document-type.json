@@ -1,0 +1,36 @@
+{
+  "id": "099",
+  "name": "claims create bad document type",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": {
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "patientId": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+      "documents": [
+        {
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "BAD"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "documents.0.type must be one of the following values: ICP, CLINIC_PAPER, PAST_INVESTIGATION, CURRENT_INVESTIGATION, DIAGNOSTIC, ENHANCEMENT_ESTIMATE, DISCHARGE_SUMMARY, DISCHARGE_OTHER, SETTLEMENT_LETTER, SETTLEMENT_OTHER, EXCEL_REPORT, OTHER, PRE_AUTH"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

@@ -1,0 +1,34 @@
+{
+  "id": "160",
+  "name": "comments create tpa reply",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/comments",
+    "query": null,
+    "headers": {},
+    "json": {
+      "text": "TPA replied",
+      "type": "TPA_REPLY",
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "9e83d5f6-dbc0-462e-9939-e2d752a327a8",
+      "text": "TPA replied",
+      "type": "TPA_REPLY",
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "fileUrl": null,
+      "isRead": false,
+      "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+      "createdAt": "2026-12-02T05:32:32.611Z"
+    }
+  },
+  "ms": 12
+}

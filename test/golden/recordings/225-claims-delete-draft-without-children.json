@@ -1,0 +1,48 @@
+{
+  "id": "225",
+  "name": "claims delete draft without children",
+  "as": "hospA",
+  "request": {
+    "method": "DELETE",
+    "path": "/claims/CLM-00006",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "b9567295-01cd-41e8-9079-b6313e95257e",
+      "refNumber": "CLM-00006",
+      "patientId": "68d1b56e-cbb0-4a99-be3d-9704a9123c3e",
+      "description": null,
+      "doctorName": "Dr. Mehta",
+      "isPreAuth": false,
+      "insuranceCompany": "Star Health",
+      "tpaName": "Medi Assist",
+      "assignedTo": null,
+      "status": "DRAFT",
+      "additionalNotes": null,
+      "dischargeSummary": null,
+      "settlementSummary": null,
+      "settlementAmount": null,
+      "actualQuotedAmount": null,
+      "createdAt": "2026-12-02T05:32:33.254Z",
+      "updatedAt": "2026-12-02T05:32:33.254Z",
+      "totalBill": null,
+      "totalApproval": null,
+      "transactionId": null,
+      "tds": null,
+      "deduction": null,
+      "settlementDate": null,
+      "updatedSettlementDate": null,
+      "dateOfAdmission": null,
+      "dateOfDischarge": null,
+      "diagnosis": null,
+      "provisionalAmount": null
+    }
+  },
+  "ms": 28
+}

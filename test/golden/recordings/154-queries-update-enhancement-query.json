@@ -1,0 +1,26 @@
+{
+  "id": "154",
+  "name": "queries update enhancement query",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/queries/f4cee303-11a5-4543-8ea1-3f11e006e8f4",
+    "query": null,
+    "headers": {},
+    "json": {
+      "isResolved": true
+    },
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "f4cee303-11a5-4543-8ea1-3f11e006e8f4",
+      "refNumber": "CLM-00001",
+      "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "notes": "Why 3 days"
+    }
+  },
+  "ms": 25
+}

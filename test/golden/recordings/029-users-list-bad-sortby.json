@@ -1,0 +1,24 @@
+{
+  "id": "029",
+  "name": "users list bad sortBy",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/users",
+    "query": {
+      "sortBy": "nope"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 500,
+      "message": "Internal server error"
+    }
+  },
+  "ms": 10
+}

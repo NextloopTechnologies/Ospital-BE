@@ -1,0 +1,28 @@
+{
+  "id": "243",
+  "name": "users delete hospital with data",
+  "as": "admin",
+  "request": {
+    "method": "DELETE",
+    "path": "/users/1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+      "name": "Hospital B",
+      "email": "hospital-b@larisha.test",
+      "profileFileName": null,
+      "rateListFileNames": [
+        "hospitals/rates-b.pdf"
+      ],
+      "role": "HOSPITAL"
+    }
+  },
+  "ms": 19
+}

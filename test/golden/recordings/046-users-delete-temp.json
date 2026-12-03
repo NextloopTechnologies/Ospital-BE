@@ -1,0 +1,26 @@
+{
+  "id": "046",
+  "name": "users delete temp",
+  "as": "admin",
+  "request": {
+    "method": "DELETE",
+    "path": "/users/587e3bbe-0f47-4f07-b277-c095b0d694bc",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "587e3bbe-0f47-4f07-b277-c095b0d694bc",
+      "name": "Temp",
+      "email": "temp@larisha.test",
+      "profileFileName": null,
+      "rateListFileNames": [],
+      "role": "ADMIN"
+    }
+  },
+  "ms": 11
+}

@@ -1,0 +1,23 @@
+{
+  "id": "228",
+  "name": "patients delete other hospital",
+  "as": "hospA",
+  "request": {
+    "method": "DELETE",
+    "path": "/patients/8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Cannot delete patient with existing claims",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 7
+}

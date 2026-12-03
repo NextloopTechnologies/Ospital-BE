@@ -1,0 +1,24 @@
+{
+  "id": "157",
+  "name": "claims delete draft with enhancement",
+  "as": "hospA",
+  "request": {
+    "method": "DELETE",
+    "path": "/claims/CLM-00004",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 500,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 500,
+      "message": "Internal server error",
+      "error": "\nInvalid `this.prisma.insuranceRequest.delete()` invocation in\nD:\\workspace\\nextloop\\projects\\OSpital\\codebase\\Ospital-BE\\dist\\src\\insurance-requests\\insurance-requests.service.js:459:48\n\n  456     throw new common_1.BadRequestException(\"Claim not found or not a draft claim!\");\n  457 const [delDocuments, delInsuranceRequest] = await this.prisma.$transaction([\n  458     this.prisma.document.deleteMany({ where: { insuranceRequestId: isStatusClaimDraft.id } }),\n→ 459     this.prisma.insuranceRequest.delete(\nForeign key constraint violated on the constraint: `Enhancement_insuranceRequestId_fkey`",
+      "path": "/v1/claims/CLM-00004"
+    }
+  },
+  "ms": 12
+}

@@ -1,0 +1,31 @@
+{
+  "id": "009",
+  "name": "login hospA",
+  "as": null,
+  "request": {
+    "method": "POST",
+    "path": "/auth/login",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "hospital@larisha.test",
+      "password": "{{TEST_PASSWORD}}"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "user": {
+        "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "name": "Larisha Hospital",
+        "email": "hospital@larisha.test",
+        "role": "HOSPITAL",
+        "hospitalId": null
+      },
+      "access_token": "{{ACCESS_TOKEN}}"
+    }
+  },
+  "ms": 79
+}

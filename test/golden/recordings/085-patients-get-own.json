@@ -1,0 +1,27 @@
+{
+  "id": "085",
+  "name": "patients get own",
+  "as": "hospA",
+  "request": {
+    "method": "GET",
+    "path": "/patients/ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 200,
+    "contentType": "application/json",
+    "body": {
+      "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "name": "Asha Patel",
+      "age": 40,
+      "url": null,
+      "fileName": null,
+      "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "createdAt": "2026-12-02T05:32:31.246Z"
+    }
+  },
+  "ms": 5
+}

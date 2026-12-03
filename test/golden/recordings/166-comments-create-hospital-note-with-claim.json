@@ -1,0 +1,28 @@
+{
+  "id": "166",
+  "name": "comments create hospital note with claim",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/comments",
+    "query": null,
+    "headers": {},
+    "json": {
+      "text": "x",
+      "type": "HOSPITAL_NOTE",
+      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "HOSPITAL_NOTE with insuranceRequestId both can't be used at same time.",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

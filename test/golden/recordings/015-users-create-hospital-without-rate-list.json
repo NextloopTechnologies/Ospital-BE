@@ -1,0 +1,33 @@
+{
+  "id": "015",
+  "name": "users create hospital without rate list",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Hospital B",
+      "email": "x1@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "HOSPITAL",
+      "hospitalName": "Hospital B",
+      "address": "2 B Street"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "Each file name must be a string",
+        "rateListFileNames must be an array"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

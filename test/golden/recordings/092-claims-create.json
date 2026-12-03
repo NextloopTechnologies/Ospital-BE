@@ -1,0 +1,60 @@
+{
+  "id": "092",
+  "name": "claims create",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": {
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "patientId": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "isPreAuth": true,
+      "description": "Knee surgery",
+      "diagnosis": "Osteoarthritis",
+      "dateOfAdmission": "2026-11-20T00:00:00.000Z",
+      "provisionalAmount": "150000",
+      "documents": [
+        {
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "PRE_AUTH",
+          "remark": "pre-auth form"
+        },
+        {
+          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "type": "ICP"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "refNumber": "CLM-00001",
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "documents": [
+        {
+          "id": "5075a78a-7058-43e2-a63d-c4e3fc673742",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "PRE_AUTH"
+        },
+        {
+          "id": "932bbb43-2b79-4926-b483-7b8a6590465b",
+          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "type": "ICP"
+        }
+      ]
+    }
+  },
+  "ms": 66
+}

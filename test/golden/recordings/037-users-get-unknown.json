@@ -1,0 +1,24 @@
+{
+  "id": "037",
+  "name": "users get unknown",
+  "as": "admin",
+  "request": {
+    "method": "GET",
+    "path": "/users/00000000-0000-4000-8000-000000000000",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "statusCode": 404,
+      "message": "Record not found",
+      "error": "NotFoundError",
+      "path": "/v1/users/00000000-0000-4000-8000-000000000000"
+    }
+  },
+  "ms": 5
+}

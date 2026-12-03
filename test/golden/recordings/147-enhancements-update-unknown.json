@@ -1,0 +1,25 @@
+{
+  "id": "147",
+  "name": "enhancements update unknown",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/enhancements/00000000-0000-4000-8000-000000000000",
+    "query": null,
+    "headers": {},
+    "json": {
+      "notes": "x"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid enhancement ID",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 4
+}

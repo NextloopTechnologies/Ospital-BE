@@ -1,0 +1,31 @@
+{
+  "id": "134",
+  "name": "claims update foreign document id",
+  "as": "hospA",
+  "request": {
+    "method": "PATCH",
+    "path": "/claims/CLM-00001",
+    "query": null,
+    "headers": {},
+    "json": {
+      "documents": [
+        {
+          "id": "00000000-0000-4000-8000-000000000000",
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid document ID: 00000000-0000-4000-8000-000000000000",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 11
+}

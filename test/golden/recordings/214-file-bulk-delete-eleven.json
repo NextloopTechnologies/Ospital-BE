@@ -1,0 +1,39 @@
+{
+  "id": "214",
+  "name": "file bulk delete eleven",
+  "as": "admin",
+  "request": {
+    "method": "DELETE",
+    "path": "/file/bulkDelete",
+    "query": null,
+    "headers": {},
+    "json": {
+      "fileNames": [
+        "claims/x0.png",
+        "claims/x1.png",
+        "claims/x2.png",
+        "claims/x3.png",
+        "claims/x4.png",
+        "claims/x5.png",
+        "claims/x6.png",
+        "claims/x7.png",
+        "claims/x8.png",
+        "claims/x9.png",
+        "claims/x10.png"
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "You can delete a maximum of 10 files at once."
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 6
+}

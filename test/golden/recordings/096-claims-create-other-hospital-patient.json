@@ -1,0 +1,34 @@
+{
+  "id": "096",
+  "name": "claims create other hospital patient",
+  "as": "hospA",
+  "request": {
+    "method": "POST",
+    "path": "/claims",
+    "query": null,
+    "headers": {},
+    "json": {
+      "doctorName": "Dr. Mehta",
+      "tpaName": "Medi Assist",
+      "insuranceCompany": "Star Health",
+      "patientId": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "documents": [
+        {
+          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "type": "OTHER"
+        }
+      ]
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Invalid patient ID",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 8
+}

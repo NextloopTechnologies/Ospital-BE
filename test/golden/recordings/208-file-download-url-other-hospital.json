@@ -1,0 +1,25 @@
+{
+  "id": "208",
+  "name": "file download url other hospital",
+  "as": "hospB",
+  "request": {
+    "method": "GET",
+    "path": "/file/download-url",
+    "query": {
+      "key": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp"
+    },
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 404,
+    "contentType": "application/json",
+    "body": {
+      "message": "Document not found",
+      "error": "Not Found",
+      "statusCode": 404
+    }
+  },
+  "ms": 5
+}

@@ -1,0 +1,32 @@
+{
+  "id": "049",
+  "name": "register as admin",
+  "as": "admin",
+  "request": {
+    "method": "POST",
+    "path": "/auth/register",
+    "query": null,
+    "headers": {},
+    "json": {
+      "email": "reg1@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "name": "Reg One",
+      "role": "ADMIN"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "user": {
+        "id": "6bbcfed4-b582-4fc5-b695-1cc17ff029fc",
+        "name": "Reg One",
+        "email": "reg1@larisha.test",
+        "role": "ADMIN"
+      },
+      "access_token": "{{ACCESS_TOKEN}}"
+    }
+  },
+  "ms": 72
+}

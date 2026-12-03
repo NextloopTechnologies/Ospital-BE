@@ -1,0 +1,28 @@
+{
+  "id": "193",
+  "name": "notifications mark batch empty",
+  "as": "admin",
+  "request": {
+    "method": "PATCH",
+    "path": "/notifications",
+    "query": null,
+    "headers": {},
+    "json": {
+      "markAllRead": false,
+      "batchRead": []
+    },
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": [
+        "batchRead should not be empty"
+      ],
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 8
+}

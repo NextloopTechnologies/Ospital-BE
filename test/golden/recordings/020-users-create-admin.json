@@ -1,0 +1,34 @@
+{
+  "id": "020",
+  "name": "users create admin",
+  "as": "sa",
+  "request": {
+    "method": "POST",
+    "path": "/users",
+    "query": null,
+    "headers": {},
+    "json": {
+      "name": "Admin Two",
+      "email": "admin2@larisha.test",
+      "password": "{{TEST_PASSWORD}}",
+      "role": "ADMIN",
+      "address": "1 Admin Road"
+    },
+    "form": null
+  },
+  "response": {
+    "status": 201,
+    "contentType": "application/json",
+    "body": {
+      "id": "483fad84-8f4e-4bd3-bf88-e63b2848076a",
+      "name": "Admin Two",
+      "email": "admin2@larisha.test",
+      "address": "1 Admin Road",
+      "hospitalName": null,
+      "rateListFileNames": [],
+      "hospital": null,
+      "role": "ADMIN"
+    }
+  },
+  "ms": 66
+}

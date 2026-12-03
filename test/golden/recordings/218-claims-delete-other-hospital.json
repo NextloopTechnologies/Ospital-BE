@@ -1,0 +1,23 @@
+{
+  "id": "218",
+  "name": "claims delete other hospital",
+  "as": "hospB",
+  "request": {
+    "method": "DELETE",
+    "path": "/claims/CLM-00002",
+    "query": null,
+    "headers": {},
+    "json": null,
+    "form": null
+  },
+  "response": {
+    "status": 400,
+    "contentType": "application/json",
+    "body": {
+      "message": "Claim not found or not a draft claim!",
+      "error": "Bad Request",
+      "statusCode": 400
+    }
+  },
+  "ms": 7
+}
