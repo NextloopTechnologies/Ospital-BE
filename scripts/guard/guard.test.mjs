@@ -4,6 +4,7 @@ import { describe, it, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, mkdirSync, writeFileSync, cpSync, rmSync, readFileSync, appendFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -120,6 +121,47 @@ describe("repo-hygiene", () => {
     } finally {
       r.cleanup();
     }
+  });
+});
+
+describe("allowed binaries", () => {
+  const sha = (text) => createHash("sha256").update(text).digest("hex");
+  const pin = (repo, path, text) =>
+    repo.write("scripts/guard/guard.config.json", JSON.stringify({ allowedBinaries: { [path]: sha(text) } }));
+
+  it("accepts an allow-listed file whose hash matches", () => {
+    const r = makeRepo();
+    try {
+      r.write("backend/gradlew.bat", "@echo off\n");
+      pin(r, "backend/gradlew.bat", "@echo off\n");
+      r.commit("wrapper");
+      assert.equal(r.run("repo-hygiene.mjs").code, 0);
+    } finally { r.cleanup(); }
+  });
+
+  it("fails when an allow-listed file is changed", () => {
+    const r = makeRepo();
+    try {
+      r.write("backend/gradlew.bat", "@echo off\nrem changed\n");
+      pin(r, "backend/gradlew.bat", "@echo off\n");
+      r.commit("tampered");
+      const res = r.run("repo-hygiene.mjs");
+      assert.notEqual(res.code, 0);
+      assert.match(res.out, /pinned SHA-256/);
+    } finally { r.cleanup(); }
+  });
+
+  it("still fails on a batch file in another path", () => {
+    const r = makeRepo();
+    try {
+      r.write("backend/gradlew.bat", "@echo off\n");
+      r.write("backend/other.bat", "@echo off\n");
+      pin(r, "backend/gradlew.bat", "@echo off\n");
+      r.commit("two");
+      const res = r.run("repo-hygiene.mjs");
+      assert.notEqual(res.code, 0);
+      assert.match(res.out, /other.bat: executable/);
+    } finally { r.cleanup(); }
   });
 });
 

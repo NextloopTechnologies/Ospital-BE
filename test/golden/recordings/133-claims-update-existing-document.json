@@ -10,8 +10,8 @@
     "json": {
       "documents": [
         {
-          "id": "5075a78a-7058-43e2-a63d-c4e3fc673742",
-          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "id": "722d5532-10ed-404c-85f5-de903fde9dcd",
+          "fileName": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp",
           "type": "CLINIC_PAPER",
           "remark": "edited"
         }
@@ -23,20 +23,20 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "id": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
       "refNumber": "CLM-00001",
       "doctorName": "Dr. Mehta",
       "tpaName": "Medi Assist",
       "insuranceCompany": "Star Health",
       "documents": [
         {
-          "id": "5075a78a-7058-43e2-a63d-c4e3fc673742",
-          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "id": "722d5532-10ed-404c-85f5-de903fde9dcd",
+          "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+          "fileName": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp",
           "type": "CLINIC_PAPER"
         }
       ]
     }
   },
-  "ms": 28
+  "ms": 31
 }

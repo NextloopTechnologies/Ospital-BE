@@ -4,7 +4,7 @@
   "as": "hospA",
   "request": {
     "method": "PATCH",
-    "path": "/users/1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+    "path": "/users/b446255a-13f3-42ac-a65c-9c20cad893e4",
     "query": null,
     "headers": {},
     "json": {

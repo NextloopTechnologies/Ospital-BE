@@ -17,14 +17,14 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "id": "401e5b59-f8a2-4368-8af1-73cd4e8f47ef",
+      "id": "d1ab3670-b505-460f-8c5a-e55b9a5c6d53",
       "name": "Delete Me",
       "age": 20,
       "url": null,
       "fileName": null,
-      "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-      "createdAt": "2026-12-02T05:32:33.198Z"
+      "hospitalUserId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+      "createdAt": "2026-12-03T15:40:42.009Z"
     }
   },
-  "ms": 13
+  "ms": 8
 }

@@ -2,3 +2,15 @@
 *.sh text eol=lf
 *.js text eol=lf
 *.ts text eol=lf
+# Java service: fixed line endings so Flyway files, scripts and CI behave the same on Windows, Linux and macOS
+backend/gradlew text eol=lf
+backend/gradlew.bat -text
+*.jar binary
+*.java text eol=lf
+*.kts text eol=lf
+*.sql text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.properties text eol=lf
+*.mjs text eol=lf
+*.md text eol=lf

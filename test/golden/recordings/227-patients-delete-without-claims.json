@@ -4,7 +4,7 @@
   "as": "hospA",
   "request": {
     "method": "DELETE",
-    "path": "/patients/dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+    "path": "/patients/ff832b7d-6263-4ec1-9b67-325d1c5dc04a",
     "query": null,
     "headers": {},
     "json": null,
@@ -19,5 +19,5 @@
       "statusCode": 400
     }
   },
-  "ms": 7
+  "ms": 5
 }

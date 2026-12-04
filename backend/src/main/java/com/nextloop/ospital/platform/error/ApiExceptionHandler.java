@@ -1,0 +1,141 @@
+package com.nextloop.ospital.platform.error;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolationException;
+import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.validation.BindException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
+import tools.jackson.databind.exc.InvalidFormatException;
+import tools.jackson.databind.exc.UnrecognizedPropertyException;
+
+/**
+ * Maps every failure to the NestJS PoC error body. Unhandled errors return a generic 500 and never
+ * the internal message (decision Q8).
+ */
+@RestControllerAdvice
+class ApiExceptionHandler {
+  private static final Logger log = LoggerFactory.getLogger(ApiExceptionHandler.class);
+
+  @ExceptionHandler(ApiException.class)
+  ResponseEntity<ErrorBody> apiException(ApiException e) {
+    return body(e.status(), e.getMessage(), null);
+  }
+
+  @ExceptionHandler(RecordNotFoundException.class)
+  ResponseEntity<ErrorBody> notFound(RecordNotFoundException e, HttpServletRequest request) {
+    return ResponseEntity.status(HttpStatus.NOT_FOUND)
+        .body(new ErrorBody(404, e.getMessage(), "NotFoundError", request.getRequestURI()));
+  }
+
+  @ExceptionHandler(MethodArgumentNotValidException.class)
+  ResponseEntity<ErrorBody> invalidBody(MethodArgumentNotValidException e) {
+    return body(HttpStatus.BAD_REQUEST, fieldMessages(e), null);
+  }
+
+  @ExceptionHandler(BindException.class)
+  ResponseEntity<ErrorBody> invalidQuery(BindException e) {
+    return body(HttpStatus.BAD_REQUEST, fieldMessages(e), null);
+  }
+
+  @ExceptionHandler(HandlerMethodValidationException.class)
+  ResponseEntity<ErrorBody> invalidParameter(HandlerMethodValidationException e) {
+    List<String> messages =
+        e.getParameterValidationResults().stream()
+            .flatMap(r -> r.getResolvableErrors().stream())
+            .map(err -> err.getDefaultMessage())
+            .toList();
+    return body(HttpStatus.BAD_REQUEST, messages, null);
+  }
+
+  @ExceptionHandler(ConstraintViolationException.class)
+  ResponseEntity<ErrorBody> constraint(ConstraintViolationException e) {
+    return body(
+        HttpStatus.BAD_REQUEST,
+        e.getConstraintViolations().stream().map(v -> v.getMessage()).sorted().toList(),
+        null);
+  }
+
+  @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+  ResponseEntity<ErrorBody> typeMismatch(MethodArgumentTypeMismatchException e) {
+    boolean uuid = e.getRequiredType() == java.util.UUID.class;
+    String message =
+        uuid
+            ? "Validation failed (uuid is expected)"
+            : "Validation failed (" + e.getName() + " has an invalid value)";
+    return body(HttpStatus.BAD_REQUEST, message, null);
+  }
+
+  @ExceptionHandler(HttpMessageNotReadableException.class)
+  ResponseEntity<ErrorBody> unreadable(HttpMessageNotReadableException e) {
+    Throwable cause = e.getCause();
+    if (cause instanceof UnrecognizedPropertyException unknown) {
+      return body(
+          HttpStatus.BAD_REQUEST,
+          List.of("property " + unknown.getPropertyName() + " should not exist"),
+          null);
+    }
+    if (cause instanceof InvalidFormatException invalid
+        && invalid.getTargetType() != null
+        && invalid.getTargetType().isEnum()
+        && !invalid.getPath().isEmpty()) {
+      String field = invalid.getPath().get(invalid.getPath().size() - 1).getPropertyName();
+      String values =
+          java.util.Arrays.stream(invalid.getTargetType().getEnumConstants())
+              .map(Object::toString)
+              .collect(java.util.stream.Collectors.joining(", "));
+      return body(
+          HttpStatus.BAD_REQUEST,
+          List.of(field + " must be one of the following values: " + values),
+          null);
+    }
+    return body(HttpStatus.BAD_REQUEST, "Bad Request", null);
+  }
+
+  @ExceptionHandler(AccessDeniedException.class)
+  ResponseEntity<ErrorBody> denied(AccessDeniedException e) {
+    return body(HttpStatus.FORBIDDEN, "Access denied: insufficient permission", null);
+  }
+
+  @ExceptionHandler(NoResourceFoundException.class)
+  ResponseEntity<ErrorBody> noResource(NoResourceFoundException e) {
+    return body(
+        HttpStatus.NOT_FOUND, "Cannot " + e.getHttpMethod() + " /" + e.getResourcePath(), null);
+  }
+
+  @ExceptionHandler(Exception.class)
+  ResponseEntity<ErrorBody> unexpected(Exception e) {
+    log.error("Unhandled error", e);
+    return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+        .body(new ErrorBody(500, "Internal server error", null, null));
+  }
+
+  private static List<String> fieldMessages(BindException e) {
+    return e.getBindingResult().getAllErrors().stream()
+        .map(
+            err -> {
+              if (err instanceof FieldError f && f.isBindingFailure()) {
+                return f.getField() + " must be a valid value";
+              }
+              return err.getDefaultMessage();
+            })
+        .sorted()
+        .toList();
+  }
+
+  private static ResponseEntity<ErrorBody> body(HttpStatus status, Object message, String path) {
+    return ResponseEntity.status(status)
+        .body(new ErrorBody(status.value(), message, status.getReasonPhrase(), path));
+  }
+}

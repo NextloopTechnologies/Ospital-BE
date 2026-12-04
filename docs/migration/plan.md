@@ -61,6 +61,16 @@ Port notes:
 - Use AI to translate service code, but write tests from the inventory's behaviour notes, not from the new code.
 - Spend the most inventory time on `insurance-requests.service.ts`.
 
+### Stage 2 progress (3 Dec 2026)
+- Done: walking skeleton in `backend/` (Gradle Kotlin DSL, version catalog, Boot 4.2.0, Modulith 2.2.0, Flyway, JPA, Security, springdoc, MapStruct, Spotless, Jib). One endpoint `GET /v1/system/info` and `/actuator/health`. `./gradlew build` passes with Modulith verify, ArchUnit and Testcontainers tests. Jib image builds. Results are in ADR-014 section 9.
+- Location: the Java project is in `backend/` while the NestJS PoC stays in the repository root. When the PoC is retired, move `backend/` up one level in its own PR.
+- Data rules between modules: ADR-017.
+- Done (3 Dec, second pass): PoC error body (`ApiExceptionHandler`, 401 and 403 handlers), request-id filter, Jackson settings (UTC three-digit timestamps, unknown properties rejected), paging helper with the PoC's skip/take rules, and the `leads` reference module (create with shared key, list with filters and paging, status update, `LeadReceived` event, Flyway V2). 14 tests pass. Rules are in `docs/api-conventions.md`. CI workflow `.github/workflows/backend-ci.yml` (build and tests on Java 25, Spectral).
+- Done (3 Dec, third pass): leads golden replay (13 recorded calls, no differences), packages split into web/service/persistence/intake (ADR-018), platform split into sub-packages as an OPEN shared kernel, module walkthrough (`docs/architecture/module-walkthrough.md`), module checklist, `backend/compose.yaml` for local Postgres. The packaged jar starts and answers health and system info with no AWS settings.
+- IaC and AWS: no AWS account or deployment exists yet, so Terraform, ECR push and the "deploys to three environments" goal move to the stage in which AWS exists (ADR-019, proposed). Nothing in the code or CI needs AWS.
+- Done (4 Dec, closing pass): ADR-019 accepted (no IaC until AWS exists); ADR-020 (proposed: GitHub Actions for pull requests, CodePipeline + CodeBuild + CodeDeploy for releases, as in the migration guide); `docs/standards.md`; pre-commit hook now runs the NestJS tests only when NestJS code changes and runs the Spotless check when `backend/` changes.
+- **Stage 2 status: complete for everything that does not need AWS.** The service builds, passes 16 tests, runs from the jar and as a Jib image, and CI is defined. Moved to the stage in which AWS exists: ECR push, CodeDeploy release workflow, Terraform, deployment to dev/staging/prod (ADR-019, ADR-020). Husky itself stays until the NestJS code is retired.
+
 ## 5. Boilerplate, standards, documentation, scalability
 
 **Boilerplate.** Gradle Kotlin DSL with a version catalog; Spring Boot Web, Validation, Actuator, Security, Data JPA, Flyway, MapStruct, springdoc, Modulith, Testcontainers, ArchUnit. One health endpoint deploying through CI first. `leads` is the reference module (controller, DTOs, service, repository, guard, event, migration, integration test). New modules copy it plus a checklist in `docs/modules/_template.md`.

@@ -14,9 +14,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "1acbc7cc-5571-4017-b612-20cad64bb058",
+      "id": "8af9af24-3977-4d30-a725-788039f4d310",
       "refNumber": "CLM-00003",
-      "patientId": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "patientId": "94b724d4-b20d-4ff9-8b90-9d4da973fe19",
       "description": null,
       "doctorName": "Dr. Mehta",
       "isPreAuth": false,
@@ -29,42 +29,42 @@
       "settlementSummary": null,
       "settlementAmount": "85000.50",
       "actualQuotedAmount": "100000",
-      "createdAt": "2026-12-02T05:32:31.517Z",
-      "updatedAt": "2026-12-02T05:32:31.517Z",
+      "createdAt": "2026-12-03T15:40:40.301Z",
+      "updatedAt": "2026-12-03T15:40:40.301Z",
       "totalBill": "100000",
       "totalApproval": null,
       "transactionId": null,
       "tds": null,
       "deduction": null,
-      "settlementDate": "2026-12-02T05:32:31.515Z",
-      "updatedSettlementDate": "2026-12-02T05:32:31.515Z",
+      "settlementDate": "2026-12-03T15:40:40.300Z",
+      "updatedSettlementDate": "2026-12-03T15:40:40.300Z",
       "dateOfAdmission": null,
       "dateOfDischarge": null,
       "diagnosis": null,
       "provisionalAmount": null,
       "patient": {
-        "id": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+        "id": "94b724d4-b20d-4ff9-8b90-9d4da973fe19",
         "name": "Meera S Shah",
         "hospital": null
       },
       "assignee": null,
       "documents": [
         {
-          "id": "c3a14b75-9e30-4425-af9d-99ae2d339bdb",
-          "url": "http://localhost:9090/larisha-test/claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053233Z&X-Amz-Expires=10800&X-Amz-Signature=42c83923a4a4180bfe1f218bae4b279c3bc0e876553d82466831578b391424c4&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-          "fileName": "claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp",
+          "id": "03a8a648-33fc-458e-8275-4511de6fc113",
+          "url": "http://localhost:9090/larisha-test/claims/B_Scan_e5446457-6cbd-4651-9430-952bd680f13c.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154042Z&X-Amz-Expires=10800&X-Amz-Signature=1464b73d4a8e34c2facb138c16260d4af367e02cdefef9439baf3df741881050&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+          "fileName": "claims/B_Scan_e5446457-6cbd-4651-9430-952bd680f13c.webp",
           "type": "SETTLEMENT_LETTER",
           "remark": null,
-          "uploadedBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-          "insuranceRequestId": "1acbc7cc-5571-4017-b612-20cad64bb058",
+          "uploadedBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+          "insuranceRequestId": "8af9af24-3977-4d30-a725-788039f4d310",
           "enhancementId": null,
           "queryId": null,
-          "uploadedAt": "2026-12-02T05:32:31.535Z"
+          "uploadedAt": "2026-12-03T15:40:40.319Z"
         }
       ],
       "queries": [],
       "enhancements": []
     }
   },
-  "ms": 12
+  "ms": 8
 }

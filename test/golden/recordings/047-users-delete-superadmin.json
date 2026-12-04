@@ -4,7 +4,7 @@
   "as": "admin",
   "request": {
     "method": "DELETE",
-    "path": "/users/53e238cb-149e-4082-9734-9374402dce25",
+    "path": "/users/1dd64ef5-8568-462a-88a1-283f7a0a9c44",
     "query": null,
     "headers": {},
     "json": null,
@@ -19,5 +19,5 @@
       "statusCode": 400
     }
   },
-  "ms": 6
+  "ms": 4
 }

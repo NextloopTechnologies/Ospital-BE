@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: ospital-api
+  config:
+    import: "optional:file:./.env[.properties]"
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ospital}
+    username: ${DATABASE_USERNAME:ospital}
+    password: ${DATABASE_PASSWORD:ospital}
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    create-schemas: true
+    schemas: platform,leads
+    default-schema: platform
+
+server:
+  port: ${PORT:8000}
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  api-docs:
+    path: /openapi.json
+  swagger-ui:
+    path: /api-docs
+
+hms:
+  leads:
+    api-key: ${LEADS_API_KEY:}

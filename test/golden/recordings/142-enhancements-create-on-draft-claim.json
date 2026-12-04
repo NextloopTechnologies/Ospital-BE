@@ -8,11 +8,11 @@
     "query": null,
     "headers": {},
     "json": {
-      "insuranceRequestId": "23e01159-0c92-46c9-ae3a-21d8f4227859",
+      "insuranceRequestId": "86e51948-1991-43b4-870e-eb7dbd927af7",
       "numberOfDays": 2,
       "documents": [
         {
-          "fileName": "claims/Scan_Two_10511e23-2a6a-49d2-bd7e-6ff1cf42ecc0.webp",
+          "fileName": "claims/Scan_Two_ef7fb4b2-2007-414b-8cd5-81ab7afbb2ce.webp",
           "type": "ENHANCEMENT_ESTIMATE"
         }
       ]
@@ -27,5 +27,5 @@
       "message": "Internal server error"
     }
   },
-  "ms": 22
+  "ms": 27
 }

@@ -20,6 +20,7 @@ export function loadConfig() {
     allowedPrepareScripts: [],
     allowedRegistryHosts: ["registry.npmjs.org"],
     eolOnlyChangeLimit: 5,
+    allowedBinaries: {},
   };
   return existsSync(file) ? { ...defaults, ...JSON.parse(readFileSync(file, "utf8")) } : defaults;
 }

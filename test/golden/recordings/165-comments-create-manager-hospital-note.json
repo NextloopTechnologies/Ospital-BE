@@ -10,7 +10,7 @@
     "json": {
       "text": "Manager reply",
       "type": "HOSPITAL_NOTE",
-      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+      "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e"
     },
     "form": null
   },
@@ -18,16 +18,16 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "id": "cc94e942-2831-4c82-92f6-53058007fe7c",
+      "id": "faed5d39-c442-450f-bb41-844ebceab9e8",
       "text": "Manager reply",
       "type": "HOSPITAL_NOTE",
       "insuranceRequestId": null,
-      "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
       "fileUrl": null,
       "isRead": false,
-      "createdBy": "23f36caf-8cf5-4471-bb0d-647c27f3d241",
-      "createdAt": "2026-12-02T05:32:32.649Z"
+      "createdBy": "069813cc-b750-4c9d-a5a7-2c896e4cad97",
+      "createdAt": "2026-12-03T15:40:41.453Z"
     }
   },
-  "ms": 11
+  "ms": 8
 }

@@ -8,7 +8,7 @@ In NestJS you copy `.env.sample` to `.env` and the app reads `process.env`. In S
 
 1. Settings live in `src/main/resources/application.yml` as **defaults**, written like `url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/ospital}` (the part after `:` is the default).
 2. Real values come from **environment variables** (OS, Docker, CI, AWS). Spring also maps any variable by name: `HMS_STORAGE_S3_BUCKET` sets the property `hms.storage.s3.bucket` ("relaxed binding").
-3. For laptops, a **`.env` file** in the project root is imported at startup (`spring.config.import: optional:file:./.env[.properties]`). It is git-ignored, and `.env.sample` is committed. The `[.properties]` suffix tells Spring to read the extension-less file as `KEY=value` lines.
+3. For laptops, a **`.env` file in the folder the app is started from** (`backend/`, not the repository root) is imported at startup (`spring.config.import: optional:file:./.env[.properties]`). It is git-ignored, and `.env.sample` is committed. The `[.properties]` suffix tells Spring to read the extension-less file as `KEY=value` lines.
 4. A **profile** (`SPRING_PROFILES_ACTIVE=local|dev|staging|prod`) selects extra files such as `application-prod.yml`. This replaces `NODE_ENV`.
 5. Typed **properties classes** (`@ConfigurationProperties` records with Bean Validation) read the values once. If a required value is missing or invalid the application refuses to start and says which one, as `EnvSchema` does today.
 
@@ -24,7 +24,7 @@ Precedence, highest first: command-line arguments, OS environment variables, `.e
 | Start the database and fake AWS | `docker compose up -d` (see `docs/architecture/docker-and-hosting.md`) |
 | Run | `./gradlew bootRun` |
 
-Gradle's `bootRun` and the IDE both start the app from the project folder, so `./.env` is found. In IntelliJ, no plugin is needed for the `.env` import; environment variables set in a run configuration also work and win over the file.
+Gradle's `bootRun` starts the app from `backend/`, so `backend/.env` is found (copy `backend/.env.sample`). The repository-root `.env` belongs to the NestJS PoC and is not read; its `DATABASE_URL` is a Prisma URL and would break the Java service. In an IDE, set the working directory to `backend/`. In IntelliJ, no plugin is needed for the `.env` import; environment variables set in a run configuration also work and win over the file.
 
 ## 3. Where values come from per environment
 

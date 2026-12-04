@@ -4,7 +4,7 @@
   "as": "admin",
   "request": {
     "method": "PATCH",
-    "path": "/enhancements/8780dbd0-a787-485b-ad26-ee93dda7f549",
+    "path": "/enhancements/ca345c1e-4672-4433-9838-b7fe06f3b1ee",
     "query": null,
     "headers": {},
     "json": {
@@ -16,12 +16,12 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "id": "ca345c1e-4672-4433-9838-b7fe06f3b1ee",
       "refNumber": "CLM-00001",
       "numberofDays": 3,
       "status": "APPROVED",
       "notes": "Extra 3 days"
     }
   },
-  "ms": 25
+  "ms": 43
 }

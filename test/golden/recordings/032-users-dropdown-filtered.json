@@ -18,16 +18,16 @@
     "contentType": "application/json",
     "body": [
       {
-        "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+        "id": "b446255a-13f3-42ac-a65c-9c20cad893e4",
         "name": "Hospital B",
         "role": "HOSPITAL"
       },
       {
-        "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "name": "Larisha Hospital",
         "role": "HOSPITAL"
       }
     ]
   },
-  "ms": 6
+  "ms": 5
 }
