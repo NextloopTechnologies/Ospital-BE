@@ -8,11 +8,11 @@
     "query": null,
     "headers": {},
     "json": {
-      "insuranceRequestId": "1acbc7cc-5571-4017-b612-20cad64bb058",
-      "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "insuranceRequestId": "8af9af24-3977-4d30-a725-788039f4d310",
+      "enhancementId": "ca345c1e-4672-4433-9838-b7fe06f3b1ee",
       "documents": [
         {
-          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "fileName": "claims/Admin_Scan_088d032d-5d1f-4825-a47a-cc56900af5ff.webp",
           "type": "OTHER"
         }
       ]
@@ -28,5 +28,5 @@
       "statusCode": 400
     }
   },
-  "ms": 7
+  "ms": 6
 }

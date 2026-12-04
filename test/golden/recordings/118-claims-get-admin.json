@@ -14,9 +14,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "1acbc7cc-5571-4017-b612-20cad64bb058",
+      "id": "8af9af24-3977-4d30-a725-788039f4d310",
       "refNumber": "CLM-00003",
-      "patientId": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "patientId": "94b724d4-b20d-4ff9-8b90-9d4da973fe19",
       "description": null,
       "doctorName": "Dr. Mehta",
       "isPreAuth": false,
@@ -29,51 +29,51 @@
       "settlementSummary": null,
       "settlementAmount": "85000.50",
       "actualQuotedAmount": "100000",
-      "createdAt": "2026-12-02T05:32:31.517Z",
-      "updatedAt": "2026-12-02T05:32:31.517Z",
+      "createdAt": "2026-12-03T15:40:40.301Z",
+      "updatedAt": "2026-12-03T15:40:40.301Z",
       "totalBill": "100000",
       "totalApproval": null,
       "transactionId": null,
       "tds": null,
       "deduction": null,
-      "settlementDate": "2026-12-02T05:32:31.515Z",
-      "updatedSettlementDate": "2026-12-02T05:32:31.515Z",
+      "settlementDate": "2026-12-03T15:40:40.300Z",
+      "updatedSettlementDate": "2026-12-03T15:40:40.300Z",
       "dateOfAdmission": null,
       "dateOfDischarge": null,
       "diagnosis": null,
       "provisionalAmount": null,
       "patient": {
-        "id": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+        "id": "94b724d4-b20d-4ff9-8b90-9d4da973fe19",
         "name": "Meera S Shah",
         "hospital": {
-          "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+          "id": "b446255a-13f3-42ac-a65c-9c20cad893e4",
           "name": "Hospital B",
           "rateListFileNames": [
             "hospitals/rates-b.pdf"
           ],
           "rateListUrls": [
-            "http://localhost:9090/larisha-test/hospitals/rates-b.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053231Z&X-Amz-Expires=10800&X-Amz-Signature=dd6256b14d2465a36457815d1de7a8ecde185e872c292dc682b9b8aed3c0117f&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+            "http://localhost:9090/larisha-test/hospitals/rates-b.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154040Z&X-Amz-Expires=10800&X-Amz-Signature=34d448a185745457dd9f6681c05257de64d07f0a82a29fbc2e873d7c956beda0&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
           ]
         }
       },
       "assignee": null,
       "documents": [
         {
-          "id": "c3a14b75-9e30-4425-af9d-99ae2d339bdb",
-          "url": "http://localhost:9090/larisha-test/claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053231Z&X-Amz-Expires=10800&X-Amz-Signature=1f86ea626b165ca844489cec174858e7de44df36ae619f8bf82756e50fab275f&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-          "fileName": "claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp",
+          "id": "03a8a648-33fc-458e-8275-4511de6fc113",
+          "url": "http://localhost:9090/larisha-test/claims/B_Scan_e5446457-6cbd-4651-9430-952bd680f13c.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154040Z&X-Amz-Expires=10800&X-Amz-Signature=1eeae7991d21889e13f1ef386e6f50bd019578adc16e2b9e8dfddf116f0a9792&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+          "fileName": "claims/B_Scan_e5446457-6cbd-4651-9430-952bd680f13c.webp",
           "type": "SETTLEMENT_LETTER",
           "remark": null,
-          "uploadedBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-          "insuranceRequestId": "1acbc7cc-5571-4017-b612-20cad64bb058",
+          "uploadedBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+          "insuranceRequestId": "8af9af24-3977-4d30-a725-788039f4d310",
           "enhancementId": null,
           "queryId": null,
-          "uploadedAt": "2026-12-02T05:32:31.535Z"
+          "uploadedAt": "2026-12-03T15:40:40.319Z"
         }
       ],
       "queries": [],
       "enhancements": []
     }
   },
-  "ms": 10
+  "ms": 12
 }

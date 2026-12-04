@@ -1,0 +1,50 @@
+name: Backend CI
+
+on:
+  pull_request:
+    paths: ["backend/**", "contracts/**", ".github/workflows/backend-ci.yml"]
+  push:
+    branches: [staging, master]
+    paths: ["backend/**", "contracts/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backend-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test (Java 25)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v4
+      # Docker is preinstalled on the runner; Testcontainers starts Postgres.
+      - name: Build (compile, Spotless check, tests)
+        run: ./gradlew build --no-daemon
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-test-report
+          path: backend/build/reports/tests/test
+
+  contract:
+    name: Lint OpenAPI contract
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Spectral
+        run: npx --yes @stoplight/spectral-cli@6.17.1 lint contracts/openapi.yaml --ruleset contracts/.spectral.yaml --fail-severity error

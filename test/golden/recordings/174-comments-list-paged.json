@@ -6,7 +6,7 @@
     "method": "GET",
     "path": "/comments",
     "query": {
-      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
       "take": 2
     },
     "headers": {},
@@ -18,34 +18,34 @@
     "contentType": "application/json",
     "body": [
       {
-        "id": "9e83d5f6-dbc0-462e-9939-e2d752a327a8",
+        "id": "3163fc7b-2919-4f70-9cfc-2021b85b9efa",
         "text": "TPA replied",
         "type": "TPA_REPLY",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": false,
-        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-        "createdAt": "2026-12-02T05:32:32.611Z",
+        "createdBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+        "createdAt": "2026-12-03T15:40:41.413Z",
         "creator": {
-          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
           "name": "Admin",
           "profileUrl": null,
           "role": "ADMIN"
         }
       },
       {
-        "id": "ee133a03-8a36-4a72-be5e-69f84138e35d",
+        "id": "1f2d0200-c208-47b2-8761-025d75817610",
         "text": "TPA asked for report",
         "type": "QUERY",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": false,
-        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-        "createdAt": "2026-12-02T05:32:32.599Z",
+        "createdBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+        "createdAt": "2026-12-03T15:40:41.401Z",
         "creator": {
-          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
           "name": "Admin",
           "profileUrl": null,
           "role": "ADMIN"
@@ -53,5 +53,5 @@
       }
     ]
   },
-  "ms": 6
+  "ms": 5
 }

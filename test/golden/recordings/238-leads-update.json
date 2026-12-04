@@ -4,7 +4,7 @@
   "as": "admin",
   "request": {
     "method": "PATCH",
-    "path": "/leads/b8a393ad-4e30-4b4b-8d92-cc659dfb4220",
+    "path": "/leads/f5ba158c-d909-48fe-b5fb-d5507331aa1c",
     "query": null,
     "headers": {},
     "json": {
@@ -16,7 +16,7 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "b8a393ad-4e30-4b4b-8d92-cc659dfb4220",
+      "id": "f5ba158c-d909-48fe-b5fb-d5507331aa1c",
       "name": "Dr. Rao",
       "hospital": "City Care",
       "phone": "+91 98765 43210",
@@ -26,9 +26,9 @@
       "message": "Interested in a demo",
       "source": "website",
       "status": "CONTACTED",
-      "createdAt": "2026-12-02T05:32:33.356Z",
-      "updatedAt": "2026-12-02T05:32:33.424Z"
+      "createdAt": "2026-12-03T15:40:42.151Z",
+      "updatedAt": "2026-12-03T15:40:42.204Z"
     }
   },
-  "ms": 8
+  "ms": 6
 }

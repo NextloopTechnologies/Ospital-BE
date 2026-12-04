@@ -14,9 +14,9 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "b9567295-01cd-41e8-9079-b6313e95257e",
+      "id": "ab0352d1-7ee2-4c01-a1b6-f345e9560edc",
       "refNumber": "CLM-00006",
-      "patientId": "68d1b56e-cbb0-4a99-be3d-9704a9123c3e",
+      "patientId": "d0a26e27-fda2-4649-82aa-5d0ee9400c33",
       "description": null,
       "doctorName": "Dr. Mehta",
       "isPreAuth": false,
@@ -29,8 +29,8 @@
       "settlementSummary": null,
       "settlementAmount": null,
       "actualQuotedAmount": null,
-      "createdAt": "2026-12-02T05:32:33.254Z",
-      "updatedAt": "2026-12-02T05:32:33.254Z",
+      "createdAt": "2026-12-03T15:40:42.065Z",
+      "updatedAt": "2026-12-03T15:40:42.065Z",
       "totalBill": null,
       "totalApproval": null,
       "transactionId": null,
@@ -44,5 +44,5 @@
       "provisionalAmount": null
     }
   },
-  "ms": 28
+  "ms": 19
 }

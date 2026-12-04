@@ -17,9 +17,9 @@
       "total": 5,
       "data": [
         {
-          "id": "c805aaaf-2837-4a9f-bbb5-ed3255ddcce6",
+          "id": "52d7fdec-cf11-415c-af1c-bfd2bc8e9899",
           "refNumber": "CLM-00005",
-          "patientId": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+          "patientId": "ff832b7d-6263-4ec1-9b67-325d1c5dc04a",
           "description": null,
           "doctorName": "Dr. Mehta",
           "isPreAuth": false,
@@ -32,8 +32,8 @@
           "settlementSummary": null,
           "settlementAmount": null,
           "actualQuotedAmount": null,
-          "createdAt": "2026-12-02T05:32:31.618Z",
-          "updatedAt": "2026-12-02T05:32:31.618Z",
+          "createdAt": "2026-12-03T15:40:40.396Z",
+          "updatedAt": "2026-12-03T15:40:40.396Z",
           "totalBill": null,
           "totalApproval": null,
           "transactionId": null,
@@ -46,25 +46,25 @@
           "diagnosis": null,
           "provisionalAmount": null,
           "patient": {
-            "id": "dd0d5a42-fc5f-42fc-9e02-beeecb2d8df3",
+            "id": "ff832b7d-6263-4ec1-9b67-325d1c5dc04a",
             "name": "Ravi Kumar",
             "hospital": {
-              "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+              "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
               "name": "Larisha Hospital",
               "rateListFileNames": [
                 "hospitals/sample.pdf"
               ],
               "rateListUrls": [
-                "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053233Z&X-Amz-Expires=10800&X-Amz-Signature=67b5d32da777988e6781027b96a2eafa74bbd8e6c0c3b2d0161a1fcd0a343c5a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+                "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154042Z&X-Amz-Expires=10800&X-Amz-Signature=2c4de9ffc3688787036b875aeb4f1224b6c5fc6a1d97455ef2b9e313023a243a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
               ]
             }
           },
           "assignee": null
         },
         {
-          "id": "23e01159-0c92-46c9-ae3a-21d8f4227859",
+          "id": "86e51948-1991-43b4-870e-eb7dbd927af7",
           "refNumber": "CLM-00004",
-          "patientId": "0a69fc3d-d664-471a-9166-4baab6a013a6",
+          "patientId": "18a3a580-7f1f-45bd-99da-e8db62c48e73",
           "description": null,
           "doctorName": "Dr. Mehta",
           "isPreAuth": false,
@@ -77,8 +77,8 @@
           "settlementSummary": null,
           "settlementAmount": null,
           "actualQuotedAmount": null,
-          "createdAt": "2026-12-02T05:32:31.561Z",
-          "updatedAt": "2026-12-02T05:32:31.561Z",
+          "createdAt": "2026-12-03T15:40:40.346Z",
+          "updatedAt": "2026-12-03T15:40:40.346Z",
           "totalBill": null,
           "totalApproval": null,
           "transactionId": null,
@@ -91,25 +91,25 @@
           "diagnosis": null,
           "provisionalAmount": null,
           "patient": {
-            "id": "0a69fc3d-d664-471a-9166-4baab6a013a6",
+            "id": "18a3a580-7f1f-45bd-99da-e8db62c48e73",
             "name": "Kiran Rao",
             "hospital": {
-              "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+              "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
               "name": "Larisha Hospital",
               "rateListFileNames": [
                 "hospitals/sample.pdf"
               ],
               "rateListUrls": [
-                "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053233Z&X-Amz-Expires=10800&X-Amz-Signature=67b5d32da777988e6781027b96a2eafa74bbd8e6c0c3b2d0161a1fcd0a343c5a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+                "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154042Z&X-Amz-Expires=10800&X-Amz-Signature=2c4de9ffc3688787036b875aeb4f1224b6c5fc6a1d97455ef2b9e313023a243a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
               ]
             }
           },
           "assignee": null
         },
         {
-          "id": "1acbc7cc-5571-4017-b612-20cad64bb058",
+          "id": "8af9af24-3977-4d30-a725-788039f4d310",
           "refNumber": "CLM-00003",
-          "patientId": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+          "patientId": "94b724d4-b20d-4ff9-8b90-9d4da973fe19",
           "description": null,
           "doctorName": "Dr. Mehta",
           "isPreAuth": false,
@@ -122,30 +122,30 @@
           "settlementSummary": null,
           "settlementAmount": "85000.50",
           "actualQuotedAmount": "100000",
-          "createdAt": "2026-12-02T05:32:31.517Z",
-          "updatedAt": "2026-12-02T05:32:31.517Z",
+          "createdAt": "2026-12-03T15:40:40.301Z",
+          "updatedAt": "2026-12-03T15:40:40.301Z",
           "totalBill": "100000",
           "totalApproval": null,
           "transactionId": null,
           "tds": null,
           "deduction": null,
-          "settlementDate": "2026-12-02T05:32:31.515Z",
-          "updatedSettlementDate": "2026-12-02T05:32:31.515Z",
+          "settlementDate": "2026-12-03T15:40:40.300Z",
+          "updatedSettlementDate": "2026-12-03T15:40:40.300Z",
           "dateOfAdmission": null,
           "dateOfDischarge": null,
           "diagnosis": null,
           "provisionalAmount": null,
           "patient": {
-            "id": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+            "id": "94b724d4-b20d-4ff9-8b90-9d4da973fe19",
             "name": "Meera S Shah",
             "hospital": null
           },
           "assignee": null
         },
         {
-          "id": "fc2e89e4-96a6-4d5d-bef6-56e5097ce2e3",
+          "id": "2d85ff85-f670-44b9-bbec-993bbb2dc580",
           "refNumber": "CLM-00002",
-          "patientId": "c72ba805-b4e0-4c3e-8d6b-71ad7181ddde",
+          "patientId": "2954cffc-5dff-43c1-a673-0f56a5476112",
           "description": "Updated draft",
           "doctorName": "Dr. Mehta",
           "isPreAuth": false,
@@ -158,8 +158,8 @@
           "settlementSummary": null,
           "settlementAmount": null,
           "actualQuotedAmount": null,
-          "createdAt": "2026-12-02T05:32:31.475Z",
-          "updatedAt": "2026-12-02T05:32:31.944Z",
+          "createdAt": "2026-12-03T15:40:40.260Z",
+          "updatedAt": "2026-12-03T15:40:40.705Z",
           "totalBill": null,
           "totalApproval": null,
           "transactionId": null,
@@ -172,71 +172,71 @@
           "diagnosis": null,
           "provisionalAmount": null,
           "patient": {
-            "id": "c72ba805-b4e0-4c3e-8d6b-71ad7181ddde",
+            "id": "2954cffc-5dff-43c1-a673-0f56a5476112",
             "name": "John Doe",
             "hospital": {
-              "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+              "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
               "name": "Larisha Hospital",
               "rateListFileNames": [
                 "hospitals/sample.pdf"
               ],
               "rateListUrls": [
-                "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053233Z&X-Amz-Expires=10800&X-Amz-Signature=67b5d32da777988e6781027b96a2eafa74bbd8e6c0c3b2d0161a1fcd0a343c5a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+                "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154042Z&X-Amz-Expires=10800&X-Amz-Signature=2c4de9ffc3688787036b875aeb4f1224b6c5fc6a1d97455ef2b9e313023a243a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
               ]
             }
           },
           "assignee": null
         },
         {
-          "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "id": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
           "refNumber": "CLM-00001",
-          "patientId": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+          "patientId": "dd47c40b-d096-481a-8e3b-dc9e024077e1",
           "description": "Knee surgery",
           "doctorName": "Dr. Mehta",
           "isPreAuth": false,
           "insuranceCompany": "Star Health",
           "tpaName": "Medi Assist",
-          "assignedTo": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "assignedTo": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
           "status": "SETTLED",
           "additionalNotes": null,
           "dischargeSummary": null,
           "settlementSummary": null,
           "settlementAmount": "120000",
           "actualQuotedAmount": "150000",
-          "createdAt": "2026-12-02T05:32:31.410Z",
-          "updatedAt": "2026-12-02T05:32:32.051Z",
+          "createdAt": "2026-12-03T15:40:40.192Z",
+          "updatedAt": "2026-12-03T15:40:40.804Z",
           "totalBill": null,
           "totalApproval": null,
           "transactionId": null,
           "tds": null,
           "deduction": null,
           "settlementDate": "2026-12-01T00:00:00.000Z",
-          "updatedSettlementDate": "2026-12-02T05:32:32.050Z",
+          "updatedSettlementDate": "2026-12-03T15:40:40.803Z",
           "dateOfAdmission": "2026-11-20T00:00:00.000Z",
           "dateOfDischarge": null,
           "diagnosis": "Osteoarthritis",
           "provisionalAmount": "150000",
           "patient": {
-            "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+            "id": "dd47c40b-d096-481a-8e3b-dc9e024077e1",
             "name": "Asha Patel",
             "hospital": {
-              "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+              "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
               "name": "Larisha Hospital",
               "rateListFileNames": [
                 "hospitals/sample.pdf"
               ],
               "rateListUrls": [
-                "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053233Z&X-Amz-Expires=10800&X-Amz-Signature=67b5d32da777988e6781027b96a2eafa74bbd8e6c0c3b2d0161a1fcd0a343c5a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+                "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154042Z&X-Amz-Expires=10800&X-Amz-Signature=2c4de9ffc3688787036b875aeb4f1224b6c5fc6a1d97455ef2b9e313023a243a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
               ]
             }
           },
           "assignee": {
-            "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+            "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
             "name": "Admin"
           }
         }
       ]
     }
   },
-  "ms": 16
+  "ms": 12
 }

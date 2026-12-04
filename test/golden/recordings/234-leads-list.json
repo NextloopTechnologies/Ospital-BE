@@ -14,10 +14,10 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "total": 8,
+      "total": 2,
       "data": [
         {
-          "id": "b1d5844d-395f-4f50-8cc0-88ae2635f097",
+          "id": "b8e45770-188d-4162-8d7a-407c1a3941f3",
           "name": "Ann",
           "hospital": "Metro",
           "phone": "9876543210",
@@ -27,11 +27,11 @@
           "message": null,
           "source": "website",
           "status": "NEW",
-          "createdAt": "2026-12-02T05:32:33.380Z",
-          "updatedAt": "2026-12-02T05:32:33.380Z"
+          "createdAt": "2026-12-03T15:40:42.169Z",
+          "updatedAt": "2026-12-03T15:40:42.169Z"
         },
         {
-          "id": "b8a393ad-4e30-4b4b-8d92-cc659dfb4220",
+          "id": "f5ba158c-d909-48fe-b5fb-d5507331aa1c",
           "name": "Dr. Rao",
           "hospital": "City Care",
           "phone": "+91 98765 43210",
@@ -41,95 +41,11 @@
           "message": "Interested in a demo",
           "source": "website",
           "status": "NEW",
-          "createdAt": "2026-12-02T05:32:33.356Z",
-          "updatedAt": "2026-12-02T05:32:33.356Z"
-        },
-        {
-          "id": "13f82d7f-4fe0-4209-b76b-b2af06303def",
-          "name": "Ann",
-          "hospital": "Metro",
-          "phone": "9876543210",
-          "email": null,
-          "city": null,
-          "volume": null,
-          "message": null,
-          "source": "website",
-          "status": "NEW",
-          "createdAt": "2026-12-02T04:57:23.085Z",
-          "updatedAt": "2026-12-02T04:57:23.085Z"
-        },
-        {
-          "id": "46e63a84-c92b-4dfd-ac39-0ae04f10368b",
-          "name": "Dr. Rao",
-          "hospital": "City Care",
-          "phone": "+91 98765 43210",
-          "email": "rao@example.test",
-          "city": "Pune",
-          "volume": "25 - 100",
-          "message": "Interested in a demo",
-          "source": "website",
-          "status": "CONTACTED",
-          "createdAt": "2026-12-02T04:57:23.068Z",
-          "updatedAt": "2026-12-02T04:57:23.120Z"
-        },
-        {
-          "id": "c94f6fe4-0972-4f5d-a7bf-4c77e104bad8",
-          "name": "Ann",
-          "hospital": "Metro",
-          "phone": "9876543210",
-          "email": null,
-          "city": null,
-          "volume": null,
-          "message": null,
-          "source": "website",
-          "status": "NEW",
-          "createdAt": "2026-12-02T04:56:50.034Z",
-          "updatedAt": "2026-12-02T04:56:50.034Z"
-        },
-        {
-          "id": "e678d059-6ab4-428c-970f-353fba2f5a1f",
-          "name": "Dr. Rao",
-          "hospital": "City Care",
-          "phone": "+91 98765 43210",
-          "email": "rao@example.test",
-          "city": "Pune",
-          "volume": "25 - 100",
-          "message": "Interested in a demo",
-          "source": "website",
-          "status": "CONTACTED",
-          "createdAt": "2026-12-02T04:56:50.013Z",
-          "updatedAt": "2026-12-02T04:56:50.075Z"
-        },
-        {
-          "id": "3ecd9ff4-0dc2-4724-a03e-c41cf17ddd86",
-          "name": "Ann",
-          "hospital": "Metro",
-          "phone": "9876543210",
-          "email": null,
-          "city": null,
-          "volume": null,
-          "message": null,
-          "source": "website",
-          "status": "NEW",
-          "createdAt": "2026-12-02T04:55:26.643Z",
-          "updatedAt": "2026-12-02T04:55:26.643Z"
-        },
-        {
-          "id": "65572f2e-9399-4df0-bcb7-8946fa7bf564",
-          "name": "Dr. Rao",
-          "hospital": "City Care",
-          "phone": "+91 98765 43210",
-          "email": "rao@example.test",
-          "city": "Pune",
-          "volume": "25 - 100",
-          "message": "Interested in a demo",
-          "source": "website",
-          "status": "CONTACTED",
-          "createdAt": "2026-12-02T04:55:26.609Z",
-          "updatedAt": "2026-12-02T04:55:26.704Z"
+          "createdAt": "2026-12-03T15:40:42.151Z",
+          "updatedAt": "2026-12-03T15:40:42.151Z"
         }
       ]
     }
   },
-  "ms": 10
+  "ms": 6
 }

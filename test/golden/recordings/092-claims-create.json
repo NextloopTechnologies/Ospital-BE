@@ -11,7 +11,7 @@
       "doctorName": "Dr. Mehta",
       "tpaName": "Medi Assist",
       "insuranceCompany": "Star Health",
-      "patientId": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "patientId": "dd47c40b-d096-481a-8e3b-dc9e024077e1",
       "isPreAuth": true,
       "description": "Knee surgery",
       "diagnosis": "Osteoarthritis",
@@ -19,12 +19,12 @@
       "provisionalAmount": "150000",
       "documents": [
         {
-          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "fileName": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp",
           "type": "PRE_AUTH",
           "remark": "pre-auth form"
         },
         {
-          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "fileName": "claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf",
           "type": "ICP"
         }
       ]
@@ -35,26 +35,26 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "id": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
       "refNumber": "CLM-00001",
       "doctorName": "Dr. Mehta",
       "tpaName": "Medi Assist",
       "insuranceCompany": "Star Health",
       "documents": [
         {
-          "id": "5075a78a-7058-43e2-a63d-c4e3fc673742",
-          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "id": "722d5532-10ed-404c-85f5-de903fde9dcd",
+          "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+          "fileName": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp",
           "type": "PRE_AUTH"
         },
         {
-          "id": "932bbb43-2b79-4926-b483-7b8a6590465b",
-          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "id": "d25ed9ce-113f-49ec-82e1-5d6f344b05db",
+          "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+          "fileName": "claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf",
           "type": "ICP"
         }
       ]
     }
   },
-  "ms": 66
+  "ms": 74
 }

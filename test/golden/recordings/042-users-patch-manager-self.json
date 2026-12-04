@@ -4,12 +4,12 @@
   "as": "mgrA",
   "request": {
     "method": "PATCH",
-    "path": "/users/23f36caf-8cf5-4471-bb0d-647c27f3d241",
+    "path": "/users/069813cc-b750-4c9d-a5a7-2c896e4cad97",
     "query": null,
     "headers": {},
     "json": {
       "name": "Manager A Renamed",
-      "hospitalId": "1bd43077-4215-4867-a47b-f8fbdb38f0a3"
+      "hospitalId": "b446255a-13f3-42ac-a65c-9c20cad893e4"
     },
     "form": null
   },
@@ -17,14 +17,14 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "23f36caf-8cf5-4471-bb0d-647c27f3d241",
+      "id": "069813cc-b750-4c9d-a5a7-2c896e4cad97",
       "name": "Manager A Renamed",
       "email": "manager-a@larisha.test",
       "address": null,
       "hospitalName": null,
       "rateListFileNames": [],
       "hospital": {
-        "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "name": "Larisha Hospital"
       },
       "role": "HOSPITAL_MANAGER"

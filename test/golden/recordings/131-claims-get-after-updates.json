@@ -14,81 +14,81 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "id": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
       "refNumber": "CLM-00001",
-      "patientId": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "patientId": "dd47c40b-d096-481a-8e3b-dc9e024077e1",
       "description": "Knee surgery",
       "doctorName": "Dr. Mehta",
       "isPreAuth": false,
       "insuranceCompany": "Star Health",
       "tpaName": "Medi Assist",
-      "assignedTo": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+      "assignedTo": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
       "status": "SETTLED",
       "additionalNotes": null,
       "dischargeSummary": null,
       "settlementSummary": null,
       "settlementAmount": "120000",
       "actualQuotedAmount": "150000",
-      "createdAt": "2026-12-02T05:32:31.410Z",
-      "updatedAt": "2026-12-02T05:32:32.051Z",
+      "createdAt": "2026-12-03T15:40:40.192Z",
+      "updatedAt": "2026-12-03T15:40:40.804Z",
       "totalBill": null,
       "totalApproval": null,
       "transactionId": null,
       "tds": null,
       "deduction": null,
       "settlementDate": "2026-12-01T00:00:00.000Z",
-      "updatedSettlementDate": "2026-12-02T05:32:32.050Z",
+      "updatedSettlementDate": "2026-12-03T15:40:40.803Z",
       "dateOfAdmission": "2026-11-20T00:00:00.000Z",
       "dateOfDischarge": null,
       "diagnosis": "Osteoarthritis",
       "provisionalAmount": "150000",
       "patient": {
-        "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+        "id": "dd47c40b-d096-481a-8e3b-dc9e024077e1",
         "name": "Asha Patel",
         "hospital": {
-          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "name": "Larisha Hospital",
           "rateListFileNames": [
             "hospitals/sample.pdf"
           ],
           "rateListUrls": [
-            "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053232Z&X-Amz-Expires=10800&X-Amz-Signature=751d7e23c53ba4439d7e7d9054512388d21aa7f4d9039b2a01c916733118381a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+            "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154040Z&X-Amz-Expires=10800&X-Amz-Signature=79d149ecca106f21e9d5e3f4aed77f62b85ff7ddc1be23aae27eaeca80701e9d&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
           ]
         }
       },
       "assignee": {
-        "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
         "name": "Admin"
       },
       "documents": [
         {
-          "id": "5075a78a-7058-43e2-a63d-c4e3fc673742",
-          "url": "http://localhost:9090/larisha-test/claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053232Z&X-Amz-Expires=10800&X-Amz-Signature=0d89c8d1da6b8e483c2e51c2057836593ab2275551771847cfe89e3ab2560720&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "id": "722d5532-10ed-404c-85f5-de903fde9dcd",
+          "url": "http://localhost:9090/larisha-test/claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154040Z&X-Amz-Expires=10800&X-Amz-Signature=e38c9fc5a4626e27f1fa2f497d206bfe4fe327b788a715226f545dae79d61e15&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+          "fileName": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp",
           "type": "PRE_AUTH",
           "remark": "pre-auth form",
-          "uploadedBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "uploadedBy": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+          "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
           "enhancementId": null,
           "queryId": null,
-          "uploadedAt": "2026-12-02T05:32:31.449Z"
+          "uploadedAt": "2026-12-03T15:40:40.232Z"
         },
         {
-          "id": "932bbb43-2b79-4926-b483-7b8a6590465b",
-          "url": "http://localhost:9090/larisha-test/claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053232Z&X-Amz-Expires=10800&X-Amz-Signature=76d8940347a84286dee3026c3d6ca05fc22eb9c4a72fc8ccf9950a088355c90a&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
-          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "id": "d25ed9ce-113f-49ec-82e1-5d6f344b05db",
+          "url": "http://localhost:9090/larisha-test/claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154040Z&X-Amz-Expires=10800&X-Amz-Signature=ff46d7d58e7eb3d87f39540ffdea191ef9f0549bf1bff24592d2eb1b3fb286a0&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+          "fileName": "claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf",
           "type": "ICP",
           "remark": null,
-          "uploadedBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "uploadedBy": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+          "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
           "enhancementId": null,
           "queryId": null,
-          "uploadedAt": "2026-12-02T05:32:31.449Z"
+          "uploadedAt": "2026-12-03T15:40:40.232Z"
         }
       ],
       "queries": [],
       "enhancements": []
     }
   },
-  "ms": 9
+  "ms": 13
 }

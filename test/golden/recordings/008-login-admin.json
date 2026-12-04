@@ -18,7 +18,7 @@
     "contentType": "application/json",
     "body": {
       "user": {
-        "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+        "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
         "name": "Admin",
         "email": "admin@larisha.test",
         "role": "ADMIN",
@@ -27,5 +27,5 @@
       "access_token": "{{ACCESS_TOKEN}}"
     }
   },
-  "ms": 65
+  "ms": 69
 }

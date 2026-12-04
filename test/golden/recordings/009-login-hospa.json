@@ -18,7 +18,7 @@
     "contentType": "application/json",
     "body": {
       "user": {
-        "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "name": "Larisha Hospital",
         "email": "hospital@larisha.test",
         "role": "HOSPITAL",
@@ -27,5 +27,5 @@
       "access_token": "{{ACCESS_TOKEN}}"
     }
   },
-  "ms": 79
+  "ms": 68
 }

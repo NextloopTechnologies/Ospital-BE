@@ -8,13 +8,19 @@ Keep documents here in the same pull request as the code they describe.
 | `migration/inventory.md` | Stage 1 inventory: 41 routes, behaviour notes, data model, decisions log (section 11) and frontend comparison (section 12) |
 | `architecture/patterns.md` | Dependency injection instead of singletons, ports and adapters ("plugins") for AWS and other services, how to add a new external service |
 | `architecture/docker-and-hosting.md` | Docker Desktop vs Docker Engine, Phase 1 hosting on EC2, image and deploy layout |
+| `architecture/module-walkthrough.md` | Step-by-step flow of a request through the leads module and the platform code, using the folder layout |
+| `modules/_template.md` | Checklist for adding a module |
+| `release.md` | Release stages: the manual process today and the AWS pipeline it maps to |
+| `standards.md` | Coding, testing, review and build rules for the Java service |
+| `api/README.md` | OpenAPI as source of truth, generated Postman collection, how to import and regenerate |
+| `api-conventions.md` | Error body, list/paging rules, date format and headers the Java service must keep |
 | `configuration.md` | How environment variables and `.env` work in Java, mapping from the NestJS variables, list of keys |
-| `adr/` | New decision records: ADR-014 (Java 25 and Spring Boot 4), ADR-015 (parity scope), ADR-016 (Docker runtime, proposed) |
+| `adr/` | New decision records: ADR-014 (Java 25 and Spring Boot 4, spike results), ADR-015 (parity scope), ADR-016 (Docker runtime, proposed), ADR-017 (data ownership between modules), ADR-018 (package layout and shared kernel), ADR-019 (IaC deferred, accepted), ADR-020 (CI/CD: Actions for pull requests, CodePipeline/CodeBuild/CodeDeploy for releases; accepted), ADR-021 (database hosting: RDS accepted, sizes proposed) |
 
 The architect documents (ADR-001 to 013, architecture guide, migration guide) and the requirement documents live in the project's shared drive folder, not in this repo. Where one of them conflicts with an ADR in `adr/`, the ADR in `adr/` wins.
 
-The root `README.md` still describes the NestJS PoC and will be replaced when the Java project skeleton is added.
+The Java project is in `../backend/` (see its README). The root `README.md` still describes the NestJS PoC and will be replaced when the Java project skeleton is added.
 
 Also here: `../test/golden/` (recorder, recordings) and `../contracts/openapi.yaml` (linted, generated from recordings).
 
-Planned, not yet written: `standards.md`, `api-conventions.md`, `modules/`, `runbooks/`, `onboarding.md`, `migration/inventory.xlsx`.
+Planned, not yet written: `modules/`, `runbooks/`, `onboarding.md`, `migration/inventory.xlsx`.

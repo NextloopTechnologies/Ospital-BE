@@ -4,7 +4,7 @@
   "as": "hospA",
   "request": {
     "method": "PATCH",
-    "path": "/users/49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+    "path": "/users/3964085e-48b6-4855-8729-bb3f4f052d0e",
     "query": null,
     "headers": {},
     "json": {
@@ -18,7 +18,7 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
       "name": "Larisha Hospital",
       "email": "hospital@larisha.test",
       "address": "141 Uptown Hill",
@@ -30,5 +30,5 @@
       "role": "HOSPITAL"
     }
   },
-  "ms": 10
+  "ms": 12
 }

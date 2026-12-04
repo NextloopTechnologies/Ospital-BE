@@ -4,7 +4,7 @@
   "as": "hospA",
   "request": {
     "method": "DELETE",
-    "path": "/users/587e3bbe-0f47-4f07-b277-c095b0d694bc",
+    "path": "/users/dbeacd80-5f33-4909-9175-6b817fa957e0",
     "query": null,
     "headers": {},
     "json": null,
@@ -19,5 +19,5 @@
       "statusCode": 403
     }
   },
-  "ms": 4
+  "ms": 3
 }

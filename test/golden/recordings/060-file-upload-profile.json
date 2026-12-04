@@ -24,9 +24,9 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "key": "profiles/avatar_ee4e22e4-475a-453c-b85c-e2c850c8edd5.webp",
-      "url": "https://larisha-test.s3.ap-south-1.amazonaws.com/profiles/avatar_ee4e22e4-475a-453c-b85c-e2c850c8edd5.webp"
+      "key": "profiles/avatar_8f523fa5-c6cc-45f9-bbe7-cf9a24b57792.webp",
+      "url": "https://larisha-test.s3.ap-south-1.amazonaws.com/profiles/avatar_8f523fa5-c6cc-45f9-bbe7-cf9a24b57792.webp"
     }
   },
-  "ms": 18
+  "ms": 24
 }

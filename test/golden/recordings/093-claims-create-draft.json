@@ -11,11 +11,11 @@
       "doctorName": "Dr. Mehta",
       "tpaName": "Medi Assist",
       "insuranceCompany": "Star Health",
-      "patientId": "c72ba805-b4e0-4c3e-8d6b-71ad7181ddde",
+      "patientId": "2954cffc-5dff-43c1-a673-0f56a5476112",
       "status": "DRAFT",
       "documents": [
         {
-          "fileName": "claims/report_50e15bce-ef2b-44f8-bba5-3d545275dd7f.xlsx",
+          "fileName": "claims/report_54d33c01-94e4-4669-a175-99d361f449d0.xlsx",
           "type": "OTHER"
         }
       ]
@@ -26,20 +26,20 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "id": "fc2e89e4-96a6-4d5d-bef6-56e5097ce2e3",
+      "id": "2d85ff85-f670-44b9-bbec-993bbb2dc580",
       "refNumber": "CLM-00002",
       "doctorName": "Dr. Mehta",
       "tpaName": "Medi Assist",
       "insuranceCompany": "Star Health",
       "documents": [
         {
-          "id": "cd0842c8-eac7-47ee-8317-d756de997a97",
-          "insuranceRequestId": "fc2e89e4-96a6-4d5d-bef6-56e5097ce2e3",
-          "fileName": "claims/report_50e15bce-ef2b-44f8-bba5-3d545275dd7f.xlsx",
+          "id": "7b53aeab-5635-4cd2-82c7-daf4704c46a6",
+          "insuranceRequestId": "2d85ff85-f670-44b9-bbec-993bbb2dc580",
+          "fileName": "claims/report_54d33c01-94e4-4669-a175-99d361f449d0.xlsx",
           "type": "OTHER"
         }
       ]
     }
   },
-  "ms": 40
+  "ms": 39
 }

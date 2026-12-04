@@ -1,0 +1,6 @@
+# Active with SPRING_PROFILES_ACTIVE=prod. Swagger is not public in production (decision Q12).
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

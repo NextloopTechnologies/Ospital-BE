@@ -9,6 +9,7 @@
 // install-time npm scripts, known malicious packages, non-registry lockfile sources,
 // and build configs that no longer parse.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { writeFileSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -42,7 +43,14 @@ for (const path of files) {
   if (!buf) continue;
 
   if (EXECUTABLE_EXT.test(path) || KNOWN_BAD_FILENAMES.test(path)) {
-    problems.push(`${path}: executable / known-bad file is committed`);
+    // Only exact paths listed in guard.config.json "allowedBinaries" are accepted, and only
+    // while their SHA-256 matches the pinned value (for example the Gradle wrapper).
+    const pinned = config.allowedBinaries?.[path];
+    if (!pinned) {
+      problems.push(`${path}: executable / known-bad file is committed`);
+    } else if (createHash("sha256").update(buf).digest("hex") !== pinned) {
+      problems.push(`${path}: allow-listed file does not match its pinned SHA-256 (changed or replaced)`);
+    }
   }
 
   if (BINARY_EXT.test(path)) {

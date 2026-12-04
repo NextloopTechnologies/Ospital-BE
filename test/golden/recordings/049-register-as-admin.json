@@ -20,7 +20,7 @@
     "contentType": "application/json",
     "body": {
       "user": {
-        "id": "6bbcfed4-b582-4fc5-b695-1cc17ff029fc",
+        "id": "e0bb9ae9-247b-42bc-b020-aa59891ccf39",
         "name": "Reg One",
         "email": "reg1@larisha.test",
         "role": "ADMIN"
@@ -28,5 +28,5 @@
       "access_token": "{{ACCESS_TOKEN}}"
     }
   },
-  "ms": 72
+  "ms": 66
 }

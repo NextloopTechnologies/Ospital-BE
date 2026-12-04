@@ -4,7 +4,21 @@
 # block obfuscated/padded payloads, hidden executables and broken configs before they are committed
 node scripts/guard/repo-hygiene.mjs --staged || exit 1
 
-npm test
+staged=$(git diff --cached --name-only)
+
+# NestJS unit tests: only when NestJS code or its tooling changed (not for docs, contracts or Java-only commits)
+if echo "$staged" | grep -Eq '^(src/|test/[^/]+.(ts|json)$|prisma/|common/|filters/|scripts/|package(-lock)?.json|tsconfig|jest|nest-cli|eslint)'; then
+  npm test || exit 1
+fi
+
+# Java formatting: only when the Java project changed
+if echo "$staged" | grep -q '^backend/'; then
+  if command -v java >/dev/null 2>&1; then
+    (cd backend && ./gradlew -q spotlessCheck) || { echo "Run: cd backend && ./gradlew spotlessApply"; exit 1; }
+  else
+    echo "java not found; skipping Spotless check (CI will run it)"
+  fi
+fi
 
 # Get current branch
 branch=$(git symbolic-ref --short HEAD)

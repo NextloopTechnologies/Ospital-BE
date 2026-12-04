@@ -11,10 +11,10 @@
       "doctorName": "Dr. Mehta",
       "tpaName": "Medi Assist",
       "insuranceCompany": "Star Health",
-      "patientId": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "patientId": "94b724d4-b20d-4ff9-8b90-9d4da973fe19",
       "documents": [
         {
-          "fileName": "claims/Scan_One_ec3ed6fa-81a6-4ce6-8734-389d39aa9f15.webp",
+          "fileName": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp",
           "type": "OTHER"
         }
       ]
@@ -30,5 +30,5 @@
       "statusCode": 400
     }
   },
-  "ms": 8
+  "ms": 7
 }

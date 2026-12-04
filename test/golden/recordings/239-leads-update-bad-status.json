@@ -4,7 +4,7 @@
   "as": "admin",
   "request": {
     "method": "PATCH",
-    "path": "/leads/b8a393ad-4e30-4b4b-8d92-cc659dfb4220",
+    "path": "/leads/f5ba158c-d909-48fe-b5fb-d5507331aa1c",
     "query": null,
     "headers": {},
     "json": {
@@ -23,5 +23,5 @@
       "statusCode": 400
     }
   },
-  "ms": 5
+  "ms": 3
 }

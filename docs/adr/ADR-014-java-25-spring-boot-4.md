@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Accepted (versions checked on paper; compile-and-run spike pending) |
+| Status | Accepted (spike done 3 Dec 2026: see section 9) |
 | Date | 30 Nov 2026 |
 | Amends | ADR-001 (which named Java 21 and Spring Boot 3.x) |
 
@@ -60,3 +60,26 @@ Day-1 spike: install JDK 25 and Gradle, generate the skeleton with the versions 
 
 ## 8. What happens at 10x traffic or data?
 No change. The runtime does not limit scale; the database becomes the limit first (ADR-003).
+
+## 9. Spike result (3 Dec 2026, `backend/`)
+Built on JDK 25.0.5 with Gradle 9.9.3. `./gradlew build` passes: compile, Spotless check, 6 tests (Modulith `verify()`, 2 ArchUnit rules, 3 MockMvc tests on Testcontainers Postgres 16 with Flyway and JPA). `jibDockerBuild` produces a 606 MB image on `eclipse-temurin:25-jre`.
+
+| Library | Result |
+|---|---|
+| Spring Boot 4.2.0 | Works on Java 25 (webmvc, validation, actuator, security, data-jpa, flyway starters). |
+| Spring Modulith 2.2.0 | Works; `ApplicationModules.verify()` passes. |
+| springdoc 3.2.1 | Resolves and starts with Boot 4.2.0. |
+| MapStruct 1.6.3 | Annotation processor runs on JDK 25 (stable release is enough). |
+| Testcontainers (BOM) | `testcontainers-postgresql` and `testcontainers-junit-jupiter` work; `@ServiceConnection` works. |
+| ArchUnit 1.5.1 | Works on Java 25 class files. |
+| Jib 3.5.4 | Builds a Java 25 image. |
+| Spotless 8.12.0 | Works only with google-java-format 1.30 to 1.32 on JDK 25. 1.28 is refused and 1.37.0 fails inside the formatter. Pinned to **1.32.0**. Needs `--add-exports jdk.compiler/...` in `gradle.properties`. |
+| WebP | `com.github.usefulness:webp-imageio:0.11.0` encodes and decodes WebP through `ImageIO` (native library bundled). Verified on Windows and on Linux x86-64 (Temurin 25 container): same 308-byte output for the same image. Needs the JVM flag `--enable-native-access=ALL-UNNAMED` and the Kotlin stdlib (pulled in by Gradle). ARM (Graviton) is not tested; check before choosing ARM instances. |
+
+Boot 4 differences found while building: test annotation `@AutoConfigureMockMvc` moved to `org.springframework.boot.webmvc.test.autoconfigure`; the `-test` starter is `spring-boot-starter-webmvc-test`.
+Not yet verified: Bucket4j, ShedLock, RestAssured, PDFBox, AWS SDK (none used by the skeleton; verify when first used).
+
+Still to decide: the encoder lives behind the `ImageCompressor` port (see `docs/architecture/patterns.md`); `cwebp` in the base image stays the fallback if the native library causes problems.
+Decision taken during the spike: the Java project lives in `backend/` inside this repository while the NestJS PoC is still present (see `docs/migration/plan.md`).
+
+Jackson 3 findings (second pass): the package is `tools.jackson`; a custom `SimpleModule` bean with a `StdSerializer<Instant>` is picked up by Boot, and `spring.jackson.deserialization.fail-on-unknown-properties=true` plus `UnrecognizedPropertyException` (wrapped in `HttpMessageNotReadableException`) reproduces Nest's `forbidNonWhitelisted` message. `InvalidFormatException` gives the enum-value message. Spring Security 7 method security (`@EnableMethodSecurity`, `@PreAuthorize("hasAuthority(...)")`) and `@RecordApplicationEvents` work as before.
