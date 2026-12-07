@@ -19,7 +19,7 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "id": "587e3bbe-0f47-4f07-b277-c095b0d694bc",
+      "id": "dbeacd80-5f33-4909-9175-6b817fa957e0",
       "name": "Temp",
       "email": "temp@larisha.test",
       "address": null,
@@ -29,5 +29,5 @@
       "role": "ADMIN"
     }
   },
-  "ms": 79
+  "ms": 63
 }

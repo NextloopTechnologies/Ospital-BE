@@ -4,7 +4,7 @@
   "as": "admin",
   "request": {
     "method": "GET",
-    "path": "/patients/8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+    "path": "/patients/94b724d4-b20d-4ff9-8b90-9d4da973fe19",
     "query": null,
     "headers": {},
     "json": null,
@@ -14,14 +14,14 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+      "id": "94b724d4-b20d-4ff9-8b90-9d4da973fe19",
       "name": "Meera Shah",
       "age": 33,
       "url": null,
       "fileName": null,
-      "hospitalUserId": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
-      "createdAt": "2026-12-02T05:32:31.270Z"
+      "hospitalUserId": "b446255a-13f3-42ac-a65c-9c20cad893e4",
+      "createdAt": "2026-12-03T15:40:40.035Z"
     }
   },
-  "ms": 5
+  "ms": 6
 }

@@ -8,7 +8,7 @@
     "query": null,
     "headers": {},
     "json": {
-      "assignedTo": "f28f96cb-4c13-4264-9366-ce98b4ae4d06"
+      "assignedTo": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323"
     },
     "form": null
   },
@@ -16,10 +16,10 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "id": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
       "refNumber": "CLM-00001",
-      "assignedTo": "f28f96cb-4c13-4264-9366-ce98b4ae4d06"
+      "assignedTo": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323"
     }
   },
-  "ms": 22
+  "ms": 21
 }

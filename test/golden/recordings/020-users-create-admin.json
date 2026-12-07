@@ -20,7 +20,7 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "id": "483fad84-8f4e-4bd3-bf88-e63b2848076a",
+      "id": "7b248836-a13a-405f-8843-47d6a888ca5b",
       "name": "Admin Two",
       "email": "admin2@larisha.test",
       "address": "1 Admin Road",
@@ -30,5 +30,5 @@
       "role": "ADMIN"
     }
   },
-  "ms": 66
+  "ms": 65
 }

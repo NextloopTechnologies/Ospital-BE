@@ -7,7 +7,7 @@
     "path": "/leads",
     "query": null,
     "headers": {
-      "x-leads-key": "{{LEADS_KEY}}"
+      "x-leads-key": "wrong"
     },
     "json": {
       "name": "Dr. Rao",

@@ -87,3 +87,8 @@ Later phases follow the same shape: ABDM, NHCX, IHX, SMS, WhatsApp and eSign are
 4. Add `hms.<capability>.provider` to the properties class and `docs/configuration.md`.
 5. Add a fake for unit tests and an integration test for the real adapter (LocalStack, WireMock or a container).
 6. Add an ADR if the vendor or the pattern is new.
+
+## Sharing data between modules
+Each module owns its tables, references other modules by plain id, and reads their data through a small interface in their `api` package. Full rule and the claims-list example: [ADR-017](../adr/ADR-017-module-data-ownership.md).
+
+Claims list (summary): query `claims.claim` for the page, collect the patient and hospital ids, call `PatientLookup.findSummaries(ids)` and `HospitalLookup.findSummaries(ids)` once each, assemble the response in the claims service. To filter by patient name, first ask the patients module for matching ids, then filter `claims.claim.patient_id IN (...)`.

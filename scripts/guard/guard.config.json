@@ -1,8 +1,20 @@
 {
   "maxLineLength": 1000,
   "maxConfigLineLength": 300,
-  "longLineAllow": ["package-lock.json", "**/*.svg", "**/*.min.js"],
-  "allowedPrepareScripts": ["husky install"],
-  "allowedRegistryHosts": ["registry.npmjs.org"],
-  "eolOnlyChangeLimit": 5
+  "longLineAllow": [
+    "package-lock.json",
+    "**/*.svg",
+    "**/*.min.js"
+  ],
+  "allowedPrepareScripts": [
+    "husky install"
+  ],
+  "allowedRegistryHosts": [
+    "registry.npmjs.org"
+  ],
+  "eolOnlyChangeLimit": 5,
+  "allowedBinaries": {
+    "backend/gradle/wrapper/gradle-wrapper.jar": "621008afc4f5d59357fcf06ffa644dd5aade5e091bdc363742710445f73cdaf8",
+    "backend/gradlew.bat": "f17917f8dbe61182b149273ee78090fec1197442c3f38276af907bfa5190db16"
+  }
 }

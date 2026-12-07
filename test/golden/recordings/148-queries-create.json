@@ -8,11 +8,11 @@
     "query": null,
     "headers": {},
     "json": {
-      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
       "notes": "Need discharge card",
       "documents": [
         {
-          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "fileName": "claims/Admin_Scan_088d032d-5d1f-4825-a47a-cc56900af5ff.webp",
           "type": "OTHER"
         }
       ]
@@ -23,19 +23,19 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "id": "24331ed3-07cf-4228-8353-726495c9dd46",
+      "id": "b49df9bb-b4e7-4ff1-a181-8bb7bc4d0c03",
       "refNumber": "CLM-00001",
       "notes": "Need discharge card",
       "documents": [
         {
-          "id": "ad144803-1909-40c1-967c-d49c84228eab",
-          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+          "id": "8c351e38-ae3f-4c92-a63f-8c3ff0aaf5c2",
+          "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
           "enhancementId": null,
-          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "fileName": "claims/Admin_Scan_088d032d-5d1f-4825-a47a-cc56900af5ff.webp",
           "type": "OTHER"
         }
       ]
     }
   },
-  "ms": 39
+  "ms": 40
 }

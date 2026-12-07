@@ -6,7 +6,7 @@
     "method": "GET",
     "path": "/comments",
     "query": {
-      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
       "type": "SYSTEM",
       "take": 3
     },
@@ -19,51 +19,51 @@
     "contentType": "application/json",
     "body": [
       {
-        "id": "9732907b-c2e0-46cc-be4a-4aeb005a2657",
+        "id": "90b67a77-87e7-4989-846c-7be8d6ff2ed0",
         "text": "Larisha Hospital has marked enhancement query as resolved for claim CLM-00001",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-        "createdAt": "2026-12-02T05:32:32.531Z",
+        "createdBy": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+        "createdAt": "2026-12-03T15:40:41.307Z",
         "creator": {
-          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "name": "Larisha Hospital",
           "profileUrl": null,
           "role": "HOSPITAL"
         }
       },
       {
-        "id": "dab299fa-8ac9-418a-89e7-da22c42a5c94",
+        "id": "84b0cbbe-cd62-4e6f-b5ae-c511771d8d69",
         "text": "Larisha Hospital added 1 document(s) for CLM-00001's query.",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-        "createdAt": "2026-12-02T05:32:32.501Z",
+        "createdBy": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+        "createdAt": "2026-12-03T15:40:41.276Z",
         "creator": {
-          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "name": "Larisha Hospital",
           "profileUrl": null,
           "role": "HOSPITAL"
         }
       },
       {
-        "id": "33f6fa05-a11f-498f-b05a-2fd41da4a47e",
+        "id": "29866112-4fa4-4285-a406-7f82dc2cf6fd",
         "text": "Larisha Hospital has marked query as resolved for claim CLM-00001",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-        "createdAt": "2026-12-02T05:32:32.487Z",
+        "createdBy": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+        "createdAt": "2026-12-03T15:40:41.258Z",
         "creator": {
-          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "name": "Larisha Hospital",
           "profileUrl": null,
           "role": "HOSPITAL"

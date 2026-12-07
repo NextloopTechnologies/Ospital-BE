@@ -8,10 +8,10 @@
     "query": null,
     "headers": {},
     "json": {
-      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
+      "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
       "documents": [
         {
-          "fileName": "claims/B_Scan_669053b4-035b-4cfd-9e66-45d5380770bf.webp",
+          "fileName": "claims/B_Scan_e5446457-6cbd-4651-9430-952bd680f13c.webp",
           "type": "OTHER"
         }
       ]
@@ -27,5 +27,5 @@
       "statusCode": 400
     }
   },
-  "ms": 12
+  "ms": 7
 }

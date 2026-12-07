@@ -17,14 +17,14 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "id": "0a69fc3d-d664-471a-9166-4baab6a013a6",
+      "id": "18a3a580-7f1f-45bd-99da-e8db62c48e73",
       "name": "Kiran Rao",
       "age": 61,
       "url": null,
       "fileName": null,
-      "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-      "createdAt": "2026-12-02T05:32:31.279Z"
+      "hospitalUserId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+      "createdAt": "2026-12-03T15:40:40.048Z"
     }
   },
-  "ms": 8
+  "ms": 13
 }

@@ -4,14 +4,14 @@
   "as": "hospA",
   "request": {
     "method": "PATCH",
-    "path": "/enhancements/8780dbd0-a787-485b-ad26-ee93dda7f549",
+    "path": "/enhancements/ca345c1e-4672-4433-9838-b7fe06f3b1ee",
     "query": null,
     "headers": {},
     "json": {
       "notes": "Revised",
       "documents": [
         {
-          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "fileName": "claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf",
           "type": "ENHANCEMENT_ESTIMATE"
         }
       ]
@@ -22,21 +22,21 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "id": "ca345c1e-4672-4433-9838-b7fe06f3b1ee",
       "refNumber": "CLM-00001",
       "numberofDays": 3,
       "status": "APPROVED",
       "notes": "Revised",
       "documents": [
         {
-          "id": "81def2e9-9d1c-4785-90a6-d7a38d983944",
-          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-          "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
-          "fileName": "claims/discharge_summary_2f61e652-318e-486c-a4ca-ad793e7a5cc6.pdf",
+          "id": "e96ac4c9-2235-471f-b76d-ea591c3139e4",
+          "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+          "enhancementId": "ca345c1e-4672-4433-9838-b7fe06f3b1ee",
+          "fileName": "claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf",
           "type": "ENHANCEMENT_ESTIMATE"
         }
       ]
     }
   },
-  "ms": 41
+  "ms": 36
 }

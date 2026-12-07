@@ -4,7 +4,7 @@
   "as": "hospA",
   "request": {
     "method": "GET",
-    "path": "/users/49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+    "path": "/users/3964085e-48b6-4855-8729-bb3f4f052d0e",
     "query": null,
     "headers": {},
     "json": null,
@@ -14,7 +14,7 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+      "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
       "name": "Larisha Hospital",
       "email": "hospital@larisha.test",
       "address": "141, Uptown Hill, Santancruz MH",
@@ -27,9 +27,9 @@
       "hospital": null,
       "role": "HOSPITAL",
       "rateListUrls": [
-        "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261202%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261202T053230Z&X-Amz-Expires=10800&X-Amz-Signature=f9758fcee1e7802656a049b8764790da8001797e7b1c6ce636eebcc3f8b84ce3&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
+        "http://localhost:9090/larisha-test/hospitals/sample.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154037Z&X-Amz-Expires=10800&X-Amz-Signature=473980a287e9e5f9047a909d2d7c429a0f5a5580c2929d76f933251285d6f543&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
       ]
     }
   },
-  "ms": 7
+  "ms": 6
 }

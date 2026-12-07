@@ -18,7 +18,7 @@
     "contentType": "application/json",
     "body": {
       "user": {
-        "id": "53e238cb-149e-4082-9734-9374402dce25",
+        "id": "1dd64ef5-8568-462a-88a1-283f7a0a9c44",
         "name": "Super Admin",
         "email": "superadmin@larisha.test",
         "role": "SUPER_ADMIN",
@@ -27,5 +27,5 @@
       "access_token": "{{ACCESS_TOKEN}}"
     }
   },
-  "ms": 71
+  "ms": 100
 }

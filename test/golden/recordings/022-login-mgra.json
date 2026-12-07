@@ -18,14 +18,14 @@
     "contentType": "application/json",
     "body": {
       "user": {
-        "id": "23f36caf-8cf5-4471-bb0d-647c27f3d241",
+        "id": "069813cc-b750-4c9d-a5a7-2c896e4cad97",
         "name": "Manager A",
         "email": "manager-a@larisha.test",
         "role": "HOSPITAL_MANAGER",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa"
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e"
       },
       "access_token": "{{ACCESS_TOKEN}}"
     }
   },
-  "ms": 61
+  "ms": 59
 }

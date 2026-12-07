@@ -77,7 +77,7 @@ async function call(name, o) {
     id, name, as: as ?? null,
     request: {
       method, path: p, query: query ?? null,
-      headers: { ...(headers['x-leads-key'] ? { 'x-leads-key': '{{LEADS_KEY}}' } : {}) },
+      headers: { ...(headers['x-leads-key'] ? { 'x-leads-key': headers['x-leads-key'] === LEADS_KEY ? '{{LEADS_KEY}}' : headers['x-leads-key'] } : {}) },
       json: json === undefined ? null : mask(json),
       form: form ? form.summary : null,
     },

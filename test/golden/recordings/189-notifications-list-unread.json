@@ -19,196 +19,196 @@
       "total": 27,
       "data": [
         {
-          "id": "5a28ef88-1587-4f14-8260-47fb36b6f5a5",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "16aa828c-ebb0-40ea-a8dd-ba4f36480525",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital has marked enhancement query as resolved for claim CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.537Z"
+          "createdAt": "2026-12-03T15:40:41.313Z"
         },
         {
-          "id": "e1439f31-adb8-4b14-bad8-b0e2d933698e",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "69dd9593-4584-4695-9c18-a28e634a715f",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital added 1 document(s) for CLM-00001's query.",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.511Z"
+          "createdAt": "2026-12-03T15:40:41.289Z"
         },
         {
-          "id": "1ac634b4-765d-4b35-9ce8-59fa6a917bd7",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "6bec6e01-56c1-42ed-a9cb-5299b5af0373",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital has marked query as resolved for claim CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.492Z"
+          "createdAt": "2026-12-03T15:40:41.264Z"
         },
         {
-          "id": "a60f193d-db88-483f-bf76-1ccc754f87ef",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "7685df0a-519d-4be1-b1bd-be899e9a1355",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Admin uploaded 1 document(s) for CLM-00001's enhancement query.",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.443Z"
+          "createdAt": "2026-12-03T15:40:41.220Z"
         },
         {
-          "id": "295767b7-531e-400f-9b1e-c9b29b32b44c",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "37d45ed0-c6f4-42d7-b5a8-483184403d55",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Admin created enhancement query for claim CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.424Z"
+          "createdAt": "2026-12-03T15:40:41.200Z"
         },
         {
-          "id": "f6250efb-42ef-490a-88cf-ccc10df02f06",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "bdcd5546-fb6c-416f-8780-4d869cfe3746",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Admin uploaded 1 document(s) for CLM-00001's query.",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.399Z"
+          "createdAt": "2026-12-03T15:40:41.176Z"
         },
         {
-          "id": "1a0310ae-476c-411f-85ff-31c3a43fc33a",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "a9ba641e-6d0c-4320-a7c0-be0beeee5899",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Admin created query for claim CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.380Z"
+          "createdAt": "2026-12-03T15:40:41.157Z"
         },
         {
-          "id": "2727199e-08c2-4c82-9a57-66350cb4d363",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "6ae7f521-11de-4a3a-b91f-6fb2d6fbe920",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital added 1 document(s) for CLM-00001's enhancement.",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.347Z"
+          "createdAt": "2026-12-03T15:40:41.124Z"
         },
         {
-          "id": "bd2bf3b4-ca43-49ee-929c-baa440ac8a36",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "f46472ba-69af-429d-b380-0d083c88d891",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Admin updated status from PENDING to APPROVED for CLM-00001's enhancement.",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.301Z"
+          "createdAt": "2026-12-03T15:40:41.077Z"
         },
         {
-          "id": "d0131b35-e17f-4753-bb41-51ad59154208",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "82739c1a-e215-4282-9e0c-a116ba148ee7",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital created enhancement for claim CLM-00004",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.273Z"
+          "createdAt": "2026-12-03T15:40:41.030Z"
         },
         {
-          "id": "c055f7a5-3017-4eef-bcec-417f6da79388",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "5d1fcc5d-8de5-4671-9b5a-7b4c552026af",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital created enhancement for claim CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.243Z"
+          "createdAt": "2026-12-03T15:40:40.999Z"
         },
         {
-          "id": "eb47705a-62fd-4cee-b9a1-a256ef22394d",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "224992d5-58ae-4280-b697-a9b6d0424503",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital uploaded 1 document(s) for CLM-00001's enhancement.",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.206Z"
+          "createdAt": "2026-12-03T15:40:40.968Z"
         },
         {
-          "id": "a1dc918e-fa6b-4b69-b946-23179e2cde4f",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "828a91d0-492b-4119-bacd-c45826fe35a9",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital created enhancement for claim CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.186Z"
+          "createdAt": "2026-12-03T15:40:40.949Z"
         },
         {
-          "id": "0ae0987c-9f4e-4432-a522-cdc84ae7513d",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "f28c015d-7878-4ab0-a70e-2c06f0b8a086",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital modified 1 document(s) for CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.131Z"
+          "createdAt": "2026-12-03T15:40:40.897Z"
         },
         {
-          "id": "b9b5cfc8-2238-49bf-ad48-786c7bedaf1b",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "f8d6d97e-8690-418d-a007-540220bbd8c2",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital added 1 document(s) for CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.103Z"
+          "createdAt": "2026-12-03T15:40:40.864Z"
         },
         {
-          "id": "6f90b7a6-d868-4345-ba26-2ca23caf27a3",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "8189f73e-97e9-4bd0-897f-76e058931f4c",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Admin updated status from SENT_TO_TPA to SETTLED for CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.041Z"
+          "createdAt": "2026-12-03T15:40:40.794Z"
         },
         {
-          "id": "642ad8c2-db4e-4325-9af6-da7adcb3b2b8",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "ba09bbb2-4cdb-44d8-b2e4-332a0a0e7b37",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital marked pre-auth as not done for CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:32.014Z"
+          "createdAt": "2026-12-03T15:40:40.769Z"
         },
         {
-          "id": "c1ceb490-c2fe-4226-9102-f0c529f19d3f",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "c1a50731-3cdc-4c33-ad47-2ab1d63568b2",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital updated status from PENDING to SENT_TO_TPA for CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.985Z"
+          "createdAt": "2026-12-03T15:40:40.744Z"
         },
         {
-          "id": "70185f11-080a-4484-ad51-537e1092b66a",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "872f5fac-4b06-4483-b608-c3beaae0092f",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital updated status from DRAFT to PENDING for CLM-00002",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.959Z"
+          "createdAt": "2026-12-03T15:40:40.721Z"
         },
         {
-          "id": "5955b772-8338-45da-af87-f216d4d602da",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "26b08f30-9123-4442-8e6f-40e973e0d559",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Admin has assigned CLM-00001 to Admin.",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.922Z"
+          "createdAt": "2026-12-03T15:40:40.686Z"
         },
         {
-          "id": "744b61da-1918-4353-86b5-a8433d75a263",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "6be30b5c-511c-445a-81db-f23d371f2f99",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital created claim CLM-00005",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.630Z"
+          "createdAt": "2026-12-03T15:40:40.406Z"
         },
         {
-          "id": "3c305318-b8b3-48f0-a891-3a9b0c39056a",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "ead68467-ec0b-4439-bd7a-7f716c608887",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital uploaded 1 document(s) for CLM-00004",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.588Z"
+          "createdAt": "2026-12-03T15:40:40.374Z"
         },
         {
-          "id": "48d49b4d-9d9d-48ec-aeff-d55f8fbe1ab1",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "a55f99ca-09fe-4c05-8da0-6a130248b417",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital created claim CLM-00004",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.571Z"
+          "createdAt": "2026-12-03T15:40:40.358Z"
         },
         {
-          "id": "5601c82a-70a5-4b79-86ea-2fe69a4aa507",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "43eb65ef-24da-4b55-a9c8-aace395f7daa",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital uploaded 1 document(s) for CLM-00002",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.502Z"
+          "createdAt": "2026-12-03T15:40:40.286Z"
         },
         {
-          "id": "77a7b2de-1fa2-43e8-99e2-fd42321c86f7",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "8dc8fcd3-eaca-4f3c-99cd-acbe907549ac",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital created claim CLM-00002",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.486Z"
+          "createdAt": "2026-12-03T15:40:40.271Z"
         },
         {
-          "id": "33c59f39-8923-4c56-8d6c-687ea41d02ad",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "dca446e0-f207-47cd-95bf-01cee6b5f63c",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital uploaded 2 document(s) for CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.459Z"
+          "createdAt": "2026-12-03T15:40:40.246Z"
         },
         {
-          "id": "1b786604-7cd5-4b4f-8bef-228548cf1eae",
-          "userId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "e21e5cf5-2df2-43b1-8591-7cc1409d701c",
+          "userId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "message": "Larisha Hospital created claim CLM-00001",
           "isRead": false,
-          "createdAt": "2026-12-02T05:32:31.429Z"
+          "createdAt": "2026-12-03T15:40:40.211Z"
         }
       ]
     }
   },
-  "ms": 7
+  "ms": 8
 }

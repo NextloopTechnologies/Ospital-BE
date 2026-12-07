@@ -6,7 +6,7 @@
     "method": "GET",
     "path": "/patients/dropdown",
     "query": {
-      "hospitalId": "1bd43077-4215-4867-a47b-f8fbdb38f0a3"
+      "hospitalId": "b446255a-13f3-42ac-a65c-9c20cad893e4"
     },
     "headers": {},
     "json": null,
@@ -17,7 +17,7 @@
     "contentType": "application/json",
     "body": [
       {
-        "id": "8d679ff7-0a8f-4c59-b3eb-9b223da8bc60",
+        "id": "94b724d4-b20d-4ff9-8b90-9d4da973fe19",
         "name": "Meera Shah",
         "hospital": {
           "name": "Hospital B"

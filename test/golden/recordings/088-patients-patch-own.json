@@ -4,7 +4,7 @@
   "as": "hospA",
   "request": {
     "method": "PATCH",
-    "path": "/patients/ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+    "path": "/patients/dd47c40b-d096-481a-8e3b-dc9e024077e1",
     "query": null,
     "headers": {},
     "json": {
@@ -16,13 +16,13 @@
     "status": 200,
     "contentType": "application/json",
     "body": {
-      "id": "ccfccae2-2d4d-4c5e-bb39-d4f1cd2ffb7b",
+      "id": "dd47c40b-d096-481a-8e3b-dc9e024077e1",
       "name": "Asha Patel",
       "age": 41,
       "url": null,
       "fileName": null,
-      "hospitalUserId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-      "createdAt": "2026-12-02T05:32:31.246Z"
+      "hospitalUserId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+      "createdAt": "2026-12-03T15:40:39.987Z"
     }
   },
   "ms": 6

@@ -8,12 +8,12 @@
     "query": null,
     "headers": {},
     "json": {
-      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-      "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+      "enhancementId": "ca345c1e-4672-4433-9838-b7fe06f3b1ee",
       "notes": "Why 3 days",
       "documents": [
         {
-          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "fileName": "claims/Admin_Scan_088d032d-5d1f-4825-a47a-cc56900af5ff.webp",
           "type": "OTHER"
         }
       ]
@@ -24,20 +24,20 @@
     "status": 201,
     "contentType": "application/json",
     "body": {
-      "id": "f4cee303-11a5-4543-8ea1-3f11e006e8f4",
+      "id": "b67b8b41-11b7-4ee6-ada6-3790754a0a74",
       "refNumber": "CLM-00001",
-      "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
+      "enhancementId": "ca345c1e-4672-4433-9838-b7fe06f3b1ee",
       "notes": "Why 3 days",
       "documents": [
         {
-          "id": "821af332-b2aa-4659-ba5e-134990456427",
-          "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-          "enhancementId": "8780dbd0-a787-485b-ad26-ee93dda7f549",
-          "fileName": "claims/Admin_Scan_2e17affe-e412-4e05-92d2-9c2432b6c806.webp",
+          "id": "eb2a9cb5-cc49-465e-9c69-29e8f11f027a",
+          "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+          "enhancementId": "ca345c1e-4672-4433-9838-b7fe06f3b1ee",
+          "fileName": "claims/Admin_Scan_088d032d-5d1f-4825-a47a-cc56900af5ff.webp",
           "type": "OTHER"
         }
       ]
     }
   },
-  "ms": 43
+  "ms": 42
 }

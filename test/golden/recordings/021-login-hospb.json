@@ -18,7 +18,7 @@
     "contentType": "application/json",
     "body": {
       "user": {
-        "id": "1bd43077-4215-4867-a47b-f8fbdb38f0a3",
+        "id": "b446255a-13f3-42ac-a65c-9c20cad893e4",
         "name": "Hospital B",
         "email": "hospital-b@larisha.test",
         "role": "HOSPITAL",
@@ -27,5 +27,5 @@
       "access_token": "{{ACCESS_TOKEN}}"
     }
   },
-  "ms": 59
+  "ms": 68
 }

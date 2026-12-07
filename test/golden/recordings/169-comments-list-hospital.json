@@ -6,7 +6,7 @@
     "method": "GET",
     "path": "/comments",
     "query": {
-      "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9"
+      "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4"
     },
     "headers": {},
     "json": null,
@@ -17,170 +17,170 @@
     "contentType": "application/json",
     "body": [
       {
-        "id": "9e83d5f6-dbc0-462e-9939-e2d752a327a8",
+        "id": "3163fc7b-2919-4f70-9cfc-2021b85b9efa",
         "text": "TPA replied",
         "type": "TPA_REPLY",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": false,
-        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-        "createdAt": "2026-12-02T05:32:32.611Z",
+        "createdBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+        "createdAt": "2026-12-03T15:40:41.413Z",
         "creator": {
-          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
           "name": "Admin",
           "profileUrl": null,
           "role": "ADMIN"
         }
       },
       {
-        "id": "ee133a03-8a36-4a72-be5e-69f84138e35d",
+        "id": "1f2d0200-c208-47b2-8761-025d75817610",
         "text": "TPA asked for report",
         "type": "QUERY",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": false,
-        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-        "createdAt": "2026-12-02T05:32:32.599Z",
+        "createdBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+        "createdAt": "2026-12-03T15:40:41.401Z",
         "creator": {
-          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
           "name": "Admin",
           "profileUrl": null,
           "role": "ADMIN"
         }
       },
       {
-        "id": "bd36fc86-858c-40b0-b103-9fd40f22e5e5",
+        "id": "5ec4b178-9781-4242-a3bf-f5277721c7d6",
         "text": "Please review",
         "type": "NOTE",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": false,
-        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-        "createdAt": "2026-12-02T05:32:32.588Z",
+        "createdBy": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+        "createdAt": "2026-12-03T15:40:41.389Z",
         "creator": {
-          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "name": "Larisha Hospital",
           "profileUrl": null,
           "role": "HOSPITAL"
         }
       },
       {
-        "id": "9732907b-c2e0-46cc-be4a-4aeb005a2657",
+        "id": "90b67a77-87e7-4989-846c-7be8d6ff2ed0",
         "text": "Larisha Hospital has marked enhancement query as resolved for claim CLM-00001",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-        "createdAt": "2026-12-02T05:32:32.531Z",
+        "createdBy": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+        "createdAt": "2026-12-03T15:40:41.307Z",
         "creator": {
-          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "name": "Larisha Hospital",
           "profileUrl": null,
           "role": "HOSPITAL"
         }
       },
       {
-        "id": "dab299fa-8ac9-418a-89e7-da22c42a5c94",
+        "id": "84b0cbbe-cd62-4e6f-b5ae-c511771d8d69",
         "text": "Larisha Hospital added 1 document(s) for CLM-00001's query.",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-        "createdAt": "2026-12-02T05:32:32.501Z",
+        "createdBy": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+        "createdAt": "2026-12-03T15:40:41.276Z",
         "creator": {
-          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "name": "Larisha Hospital",
           "profileUrl": null,
           "role": "HOSPITAL"
         }
       },
       {
-        "id": "33f6fa05-a11f-498f-b05a-2fd41da4a47e",
+        "id": "29866112-4fa4-4285-a406-7f82dc2cf6fd",
         "text": "Larisha Hospital has marked query as resolved for claim CLM-00001",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
-        "createdAt": "2026-12-02T05:32:32.487Z",
+        "createdBy": "3964085e-48b6-4855-8729-bb3f4f052d0e",
+        "createdAt": "2026-12-03T15:40:41.258Z",
         "creator": {
-          "id": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+          "id": "3964085e-48b6-4855-8729-bb3f4f052d0e",
           "name": "Larisha Hospital",
           "profileUrl": null,
           "role": "HOSPITAL"
         }
       },
       {
-        "id": "6b3c62ff-5893-43ab-8f56-9f9a844b9527",
+        "id": "5feca510-e863-41c0-8e9c-92d85214746c",
         "text": "Admin uploaded 1 document(s) for CLM-00001's enhancement query.",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-        "createdAt": "2026-12-02T05:32:32.434Z",
+        "createdBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+        "createdAt": "2026-12-03T15:40:41.210Z",
         "creator": {
-          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
           "name": "Admin",
           "profileUrl": null,
           "role": "ADMIN"
         }
       },
       {
-        "id": "39008df7-fbe7-4c81-8e8d-efc790831723",
+        "id": "c40cb3be-f366-4fb3-b641-1b1c72be6bda",
         "text": "Admin created enhancement query for claim CLM-00001",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-        "createdAt": "2026-12-02T05:32:32.419Z",
+        "createdBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+        "createdAt": "2026-12-03T15:40:41.195Z",
         "creator": {
-          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
           "name": "Admin",
           "profileUrl": null,
           "role": "ADMIN"
         }
       },
       {
-        "id": "d802689c-8569-4bd4-a696-9914f02485fe",
+        "id": "88bfe3e1-b7ad-4196-9504-54fc48fa2fe7",
         "text": "Admin uploaded 1 document(s) for CLM-00001's query.",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-        "createdAt": "2026-12-02T05:32:32.390Z",
+        "createdBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+        "createdAt": "2026-12-03T15:40:41.168Z",
         "creator": {
-          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
           "name": "Admin",
           "profileUrl": null,
           "role": "ADMIN"
         }
       },
       {
-        "id": "db13ed57-2473-4d46-af6b-2e8ad431b9d7",
+        "id": "ae17d55c-e62a-4a3a-8622-4838933889bf",
         "text": "Admin created query for claim CLM-00001",
         "type": "SYSTEM",
-        "insuranceRequestId": "92f8af57-56f0-49b1-8692-611e602e45c9",
-        "hospitalId": "49da93b5-c6a1-41b6-aaa0-1a979c458caa",
+        "insuranceRequestId": "d75436b0-5acd-4479-b10e-a9e0d4ddf1c4",
+        "hospitalId": "3964085e-48b6-4855-8729-bb3f4f052d0e",
         "fileUrl": null,
         "isRead": true,
-        "createdBy": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
-        "createdAt": "2026-12-02T05:32:32.375Z",
+        "createdBy": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
+        "createdAt": "2026-12-03T15:40:41.151Z",
         "creator": {
-          "id": "f28f96cb-4c13-4264-9366-ce98b4ae4d06",
+          "id": "5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323",
           "name": "Admin",
           "profileUrl": null,
           "role": "ADMIN"
@@ -188,5 +188,5 @@
       }
     ]
   },
-  "ms": 7
+  "ms": 6
 }
