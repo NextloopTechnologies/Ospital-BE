@@ -128,4 +128,55 @@ class NegativeCaseTests {
     assertThat(stats.getEntityLoadCount()).as("no SELECT before INSERT").isZero();
     assertThat(stats.getEntityInsertCount()).isEqualTo(1);
   }
+
+  @Test
+  void keyIsCheckedBeforeTheBodyIsValidated() throws Exception {
+    String invalid = "{\"name\":\"x\"}";
+    mvc.perform(post("/v1/leads").contentType(MediaType.APPLICATION_JSON).content(invalid))
+        .andExpect(status().isUnauthorized());
+    mvc.perform(
+            post("/v1/leads")
+                .header("x-leads-key", "wrong")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(invalid))
+        .andExpect(status().isUnauthorized());
+    mvc.perform(
+            post("/v1/leads")
+                .header("x-leads-key", "test-key")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(invalid))
+        .andExpect(status().isBadRequest());
+  }
+
+  @Test
+  void pagesOfEqualSortValuesNeitherRepeatNorSkipRows() throws Exception {
+    for (int i = 0; i < 5; i++) {
+      mvc.perform(
+              post("/v1/leads")
+                  .header("x-leads-key", "test-key")
+                  .contentType(MediaType.APPLICATION_JSON)
+                  .content(
+                      "{\"name\":\"Tie Break\",\"hospital\":\"Same Hospital\","
+                          + "\"phone\":\"+91 98765 4321"
+                          + i
+                          + "\"}"))
+          .andExpect(status().isCreated());
+    }
+    java.util.Set<String> ids = new java.util.HashSet<>();
+    for (int skip = 0; skip < 6; skip += 2) {
+      String json =
+          mvc.perform(
+                  get("/v1/leads")
+                      .param("search", "same hospital")
+                      .param("sortBy", "status")
+                      .param("skip", String.valueOf(skip))
+                      .param("take", "2")
+                      .with(user("a").authorities(() -> "LEAD_LIST")))
+              .andReturn()
+              .getResponse()
+              .getContentAsString();
+      ids.addAll(com.jayway.jsonpath.JsonPath.<java.util.List<String>>read(json, "$.data[*].id"));
+    }
+    assertThat(ids).hasSize(5);
+  }
 }

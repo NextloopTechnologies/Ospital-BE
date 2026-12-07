@@ -23,6 +23,7 @@ public record PageQuery(int skip, int take, Sort sort) {
   public static final int MAX_TAKE = 50;
 
   public <T> PagedResult<T> run(LongSupplier count, Function<Pageable, List<T>> fetch) {
+    Sort sort = withTieBreaker(this.sort);
     long total = count.getAsLong();
     if (take == 0) {
       return new PagedResult<>(total, List.of());
@@ -33,6 +34,11 @@ public record PageQuery(int skip, int take, Sort sort) {
     List<T> rows = new ArrayList<>(fetch.apply(new OffsetPageable(skip, -take, reverse(sort))));
     Collections.reverse(rows);
     return new PagedResult<>(total, rows);
+  }
+
+  /** Ends every sort with the id so rows keep one stable order across pages. */
+  static Sort withTieBreaker(Sort sort) {
+    return sort.getOrderFor("id") == null ? sort.and(Sort.by(Sort.Direction.ASC, "id")) : sort;
   }
 
   private static Sort reverse(Sort sort) {

@@ -24,6 +24,7 @@ Differences from the PoC, decided in `docs/migration/inventory.md` section 11: a
 
 ## Lists
 Response `{ "total": n, "data": [...] }`. Query: `skip` (0 or more, default 0), `take` (-50 to 50, default 10), `sortBy`, `sortOrder` (`asc` or `desc`, default `desc`).
+- Every sort ends with `id` as a hidden tie-breaker, so rows with equal sort values keep one order across pages (a difference from the PoC, which could repeat or skip them).
 - `take=0` returns an empty `data` and the real `total`.
 - A negative `take` returns the last |take| rows counted from the end (after skipping `skip` rows from the end), in sort order. Confirmed against the PoC (users sorted by name: `take=-2` gives the last two, `take=-2&skip=1` the two before them).
 - Each list route has a fixed list of allowed `sortBy` values.

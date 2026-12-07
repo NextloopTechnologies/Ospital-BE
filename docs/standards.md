@@ -24,6 +24,8 @@ Checked by the build where marked [CI]. A rule that is not checked is a review i
 
 ## Negative-case checklist (every route, every module)
 Tests so far prove the happy path; these prove what a client can get wrong. `backend/src/test/java/com/nextloop/ospital/NegativeCaseTests` shows each one.
+- Guarded routes (shared key, login, permission): a missing or wrong credential gives 401 or 403 even when the body is invalid. Check credentials before validation (filter or interceptor).
+- Lists: paging stays stable across pages (`PageQuery` adds `id` as the last sort key).
 - Wrong HTTP method on a real path: 405, never 500.
 - Wrong content type or malformed JSON: 415 or 400, never 500.
 - Missing, extra, or wrongly typed field (a number where text is expected): 400 with the PoC wording.
