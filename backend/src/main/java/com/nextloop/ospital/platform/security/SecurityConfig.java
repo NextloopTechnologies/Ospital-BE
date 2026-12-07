@@ -1,6 +1,7 @@
 package com.nextloop.ospital.platform.security;
 
 import com.nextloop.ospital.platform.error.SecurityErrorHandlers;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -9,6 +10,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
 /**
  * Stateless chain. Authentication (JWT) arrives with the identity module; permissions are checked
@@ -18,7 +20,10 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableMethodSecurity
 class SecurityConfig {
   @Bean
-  SecurityFilterChain filterChain(HttpSecurity http, SecurityErrorHandlers errors)
+  SecurityFilterChain filterChain(
+      HttpSecurity http,
+      SecurityErrorHandlers errors,
+      @Qualifier("requestMappingHandlerMapping") RequestMappingHandlerMapping mappings)
       throws Exception {
     return http.csrf(AbstractHttpConfigurer::disable)
         .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
@@ -38,7 +43,7 @@ class SecurityConfig {
                         "/swagger-ui/**")
                     .permitAll()
                     .anyRequest()
-                    .authenticated())
+                    .access(new UnmatchedRouteAuthorization(mappings)))
         .build();
   }
 }

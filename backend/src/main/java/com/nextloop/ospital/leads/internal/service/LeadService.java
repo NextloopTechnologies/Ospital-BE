@@ -65,15 +65,15 @@ public class LeadService {
       spec = spec.and((root, q, cb) -> cb.equal(root.get("status"), filter.status()));
     }
     if (filter.search() != null && !filter.search().isEmpty()) {
-      String like = "%" + filter.search().toLowerCase() + "%";
+      String like = "%" + escapeLike(filter.search().toLowerCase()) + "%";
       spec =
           spec.and(
               (root, q, cb) ->
                   cb.or(
-                      cb.like(cb.lower(root.get("name")), like),
-                      cb.like(cb.lower(root.get("hospital")), like),
-                      cb.like(cb.lower(root.get("phone")), like),
-                      cb.like(cb.lower(root.get("email")), like)));
+                      cb.like(cb.lower(root.get("name")), like, '\\'),
+                      cb.like(cb.lower(root.get("hospital")), like, '\\'),
+                      cb.like(cb.lower(root.get("phone")), like, '\\'),
+                      cb.like(cb.lower(root.get("email")), like, '\\')));
     }
     Specification<Lead> finalSpec = spec;
     return page.run(
@@ -86,5 +86,10 @@ public class LeadService {
     Lead lead = repository.findById(id).orElseThrow(RecordNotFoundException::new);
     lead.setStatus(status);
     return repository.saveAndFlush(lead);
+  }
+
+  /** Makes user text literal inside a LIKE pattern; backslash is the escape character. */
+  static String escapeLike(String text) {
+    return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
   }
 }

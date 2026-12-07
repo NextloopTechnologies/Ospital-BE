@@ -16,8 +16,11 @@ Body: `{ "statusCode": 400, "message": "text" | ["text", ...], "error": "Bad Req
 | Missing permission | 403 | `Access denied: insufficient permission` | Forbidden |
 | Record not found (`RecordNotFoundException`) | 404 | `Record not found` | `NotFoundError`, plus a `path` field |
 | Anything unexpected | 500 | `Internal server error` (never the internal message; logged with the request id) | none |
+| Spring client mistake (wrong method, content type, missing parameter) | 405, 415, 400 | Spring's own reason text | its status phrase |
+| Number, boolean or object where text is expected | 400 | `<field> must be a string` | `Bad Request` |
+| Unknown route (logged in or not) | 404 | `Cannot <METHOD> /<path>` | `Not Found` |
 
-Differences from the PoC, decided in `docs/migration/inventory.md` section 11: the 500 body no longer carries raw database text, and an unknown `sortBy` is a 400 instead of a 500.
+Differences from the PoC, decided in `docs/migration/inventory.md` section 11: a wrong method answers 405 where NestJS answers 404; the 500 body no longer carries raw database text, and an unknown `sortBy` is a 400 instead of a 500.
 
 ## Lists
 Response `{ "total": n, "data": [...] }`. Query: `skip` (0 or more, default 0), `take` (-50 to 50, default 10), `sortBy`, `sortOrder` (`asc` or `desc`, default `desc`).

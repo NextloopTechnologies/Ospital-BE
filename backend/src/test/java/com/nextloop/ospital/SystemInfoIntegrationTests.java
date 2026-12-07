@@ -27,7 +27,7 @@ class SystemInfoIntegrationTests {
 
   @Test
   void otherRoutesNeedAuthenticationAndUseThePocErrorBody() throws Exception {
-    mvc.perform(get("/v1/claims"))
+    mvc.perform(get("/v1/leads"))
         .andExpect(status().isUnauthorized())
         .andExpect(jsonPath("$.message").value("No auth token"))
         .andExpect(jsonPath("$.error").value("Unauthorized"))

@@ -22,6 +22,18 @@ Checked by the build where marked [CI]. A rule that is not checked is a review i
 - Unit tests for rules with branches (paging, status changes, calculations). Write tests from `docs/migration/inventory.md`, not from the new code.
 - Test names say the behaviour. No test depends on another test's data.
 
+## Negative-case checklist (every route, every module)
+Tests so far prove the happy path; these prove what a client can get wrong. `backend/src/test/java/com/nextloop/ospital/NegativeCaseTests` shows each one.
+- Wrong HTTP method on a real path: 405, never 500.
+- Wrong content type or malformed JSON: 415 or 400, never 500.
+- Missing, extra, or wrongly typed field (a number where text is expected): 400 with the PoC wording.
+- Special characters in search and filters (`%`, `_`, `\`, quotes): matched as plain text.
+- Unknown route without login: 404; known route without login: 401.
+- Data of another hospital (once tenancy lands): not visible.
+- A create or update runs the expected number of statements (Hibernate statistics): no SELECT before INSERT.
+- A public or read endpoint changes nothing in the database.
+- Client mistakes must not appear as errors in the log.
+
 ## Pull requests
 - Under about 400 lines of changes; one module or one concern.
 - Same pull request updates the docs it touches (`docs/` rule) and the inventory status of the routes it ports.

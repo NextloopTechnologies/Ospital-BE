@@ -11,6 +11,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.BindException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -18,6 +19,7 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import tools.jackson.databind.exc.InvalidFormatException;
+import tools.jackson.databind.exc.MismatchedInputException;
 import tools.jackson.databind.exc.UnrecognizedPropertyException;
 
 /**
@@ -100,6 +102,12 @@ class ApiExceptionHandler {
           List.of(field + " must be one of the following values: " + values),
           null);
     }
+    if (cause instanceof MismatchedInputException mismatch
+        && mismatch.getTargetType() == String.class
+        && !mismatch.getPath().isEmpty()) {
+      String field = mismatch.getPath().get(mismatch.getPath().size() - 1).getPropertyName();
+      return body(HttpStatus.BAD_REQUEST, List.of(field + " must be a string"), null);
+    }
     return body(HttpStatus.BAD_REQUEST, "Bad Request", null);
   }
 
@@ -116,6 +124,16 @@ class ApiExceptionHandler {
 
   @ExceptionHandler(Exception.class)
   ResponseEntity<ErrorBody> unexpected(Exception e) {
+    // Spring's own client mistakes (wrong method 405, wrong content type 415, missing parameter
+    // 400 ...) carry their status; they are not server errors and must not be logged as such.
+    if (e instanceof ErrorResponse er) {
+      HttpStatus status = HttpStatus.resolve(er.getStatusCode().value());
+      String reason = status == null ? "Error" : status.getReasonPhrase();
+      String detail = er.getBody().getDetail() == null ? reason : er.getBody().getDetail();
+      return ResponseEntity.status(er.getStatusCode())
+          .headers(er.getHeaders())
+          .body(new ErrorBody(er.getStatusCode().value(), detail, reason, null));
+    }
     log.error("Unhandled error", e);
     return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
         .body(new ErrorBody(500, "Internal server error", null, null));

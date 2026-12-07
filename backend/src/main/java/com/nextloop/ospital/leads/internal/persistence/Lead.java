@@ -1,20 +1,18 @@
 package com.nextloop.ospital.leads.internal.persistence;
 
+import com.nextloop.ospital.platform.persistence.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import java.time.Instant;
-import java.util.UUID;
 
 @Entity
 @Table(schema = "leads", name = "lead")
-public class Lead {
-  @Id private UUID id;
+public class Lead extends BaseEntity {
   private String name;
   private String hospital;
   private String phone;
@@ -43,7 +41,6 @@ public class Lead {
       String city,
       String volume,
       String message) {
-    this.id = UUID.randomUUID();
     this.name = name;
     this.hospital = hospital;
     this.phone = phone;
@@ -68,10 +65,6 @@ public class Lead {
 
   public void setStatus(LeadStatus status) {
     this.status = status;
-  }
-
-  public UUID getId() {
-    return id;
   }
 
   public String getName() {

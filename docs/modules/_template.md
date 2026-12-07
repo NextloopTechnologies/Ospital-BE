@@ -11,4 +11,6 @@ Name: `<module>`   Schema: `<module>`   Owner: ______
 7. Permissions: `@PreAuthorize("hasAuthority('...')")` using the PoC permission names.
 8. Tests: integration test on Testcontainers; golden replay test for the module's recordings (`GoldenReplay`); `ModularityTests` and `ArchitectureTests` stay green.
 9. Docs: add the module to `docs/architecture/module-walkthrough.md` if it introduces a new pattern; update `docs/migration/inventory.md` route status.
-10. Pull request under about 400 lines.
+10. Negative cases from `docs/standards.md` (wrong method, content type, mistyped field, special characters, unknown route, statement count).
+11. Entities extend `platform/persistence/BaseEntity` (single INSERT on create).
+12. Pull request under about 400 lines.

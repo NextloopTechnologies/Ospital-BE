@@ -28,7 +28,7 @@ Both are correct; they show different objects.
 | # | Call | Expect |
 |---|---|---|
 | 1 | `GET /actuator/health` | 200, `{"status":"UP"}` |
-| 2 | `GET /v1/system/info` | 200, name `ospital-api`, `databaseTime` ends in `Z`, `startupEvents` grows by 1 per call |
+| 2 | `GET /v1/system/info` | 200, name `ospital-api`, `databaseTime` ends in `Z`, `no `startupEvents` field; the call changes nothing in the database |
 | 3 | Any response | header `X-Request-Id` present; send your own `X-Request-Id: my-id-1` and get it back |
 | 4 | `GET /v1/leads` without a token | 401, `{"statusCode":401,"message":"No auth token","error":"Unauthorized"}` |
 | 5 | `POST /v1/leads` without `x-leads-key` | 401, message `Invalid leads key` |

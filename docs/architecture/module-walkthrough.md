@@ -52,14 +52,14 @@ Website server ──HTTP──▶ RequestIdFilter ──▶ SecurityConfig chai
 7. `platform/json/JacksonConfig` writes every timestamp as UTC with three fraction digits and a `Z`.
 
 ## 4. Flow C: an error anywhere
-Any exception thrown by the controller, service or a validator ends in `platform/error/ApiExceptionHandler`. It returns the PoC error body: `ApiException` keeps its own status, `RecordNotFoundException` gives 404 `NotFoundError` with the path, and anything unexpected gives a generic 500 and is logged with the request id. 401 and 403 raised inside the security chain are written by `SecurityErrorHandlers` in the same format. The rules are listed in `docs/api-conventions.md`.
+Any exception thrown by the controller, service or a validator ends in `platform/error/ApiExceptionHandler`. It returns the PoC error body: `ApiException` keeps its own status, `RecordNotFoundException` gives 404 `NotFoundError` with the path, Spring client errors (405 wrong method, 415 wrong content type, missing parameter) keep their own 4xx status, and anything unexpected gives a generic 500 and is logged with the request id. 401 and 403 raised inside the security chain are written by `SecurityErrorHandlers` in the same format. The rules are listed in `docs/api-conventions.md`.
 
 ## 5. Proof that it behaves like the PoC
 `backend/src/test/java/com/nextloop/ospital/golden/LeadsGoldenReplayTests` replays the 13 recorded PoC calls named `leads ...` (`test/golden/recordings/229` to `241`) against these routes and fails on any difference in status or body. `LeadsIntegrationTests` covers the same rules in readable form.
 
 ## 6. Second example: platform's request id and system info
 - `RequestIdFilter` is a servlet filter that runs first. Nothing else needs to know about it; the id appears in every log line through the log pattern in `application.yml`.
-- `platform/system` shows the smallest full stack: `SystemInfoController` → `SystemInfoService` → `SystemEventRepository` (JPA) and `JdbcClient`, with `SystemEventMapper` (MapStruct) as the example of a mapper.
+- `platform/system` shows the smallest full stack: `SystemInfoController` → `SystemInfoService` → `JdbcClient`, a read-only call (the public endpoint must never write). Entities extend `platform/persistence/BaseEntity` so a create is a single INSERT.
 
 ## 7. Adding a module
 Copy the `leads` layout: public event or interface types in the module package, everything else under `internal/{web,service,persistence}`, adapters for outside services in `internal/<capability>/` behind a port, one Flyway migration creating the module's own schema, an integration test, and a golden replay test for the module's recorded calls. Checklist: `docs/modules/_template.md`.
