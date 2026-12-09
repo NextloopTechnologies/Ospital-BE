@@ -15,7 +15,10 @@ Keep documents here in the same pull request as the code they describe.
 | `api/README.md` | OpenAPI as source of truth, generated Postman collection, how to import and regenerate |
 | `api-conventions.md` | Error body, list/paging rules, date format and headers the Java service must keep |
 | `configuration.md` | How environment variables and `.env` work in Java, mapping from the NestJS variables, list of keys |
-| `adr/` | New decision records: ADR-014 (Java 25 and Spring Boot 4, spike results), ADR-015 (parity scope), ADR-016 (Docker runtime, proposed), ADR-017 (data ownership between modules), ADR-018 (package layout and shared kernel), ADR-019 (IaC deferred, accepted), ADR-020 (CI/CD: Actions for pull requests, CodePipeline/CodeBuild/CodeDeploy for releases; accepted), ADR-021 (database hosting: RDS accepted, sizes proposed) |
+| `migration/data-import.md` | How the PoC data moves into the Java schemas: Neon dump steps, running the tool, table mapping, money rules |
+| `migration/schema-and-sample-data.md` | Table ownership, relationships and sample rows of the Java schema |
+| `migration/schema-changes.md` | How a schema change becomes a Flyway migration and who may run migrate on a shared database |
+| `adr/` | New decision records: ADR-014 (Java 25 and Spring Boot 4, spike results), ADR-015 (parity scope), ADR-016 (Docker runtime, proposed), ADR-017 (data ownership between modules), ADR-018 (package layout and shared kernel), ADR-019 (IaC deferred, accepted), ADR-020 (CI/CD: Actions for pull requests, CodePipeline/CodeBuild/CodeDeploy for releases; accepted), ADR-021 (database hosting: RDS accepted, sizes proposed), ADR-022 (schema design and data migration) |
 
 The architect documents (ADR-001 to 013, architecture guide, migration guide) and the requirement documents live in the project's shared drive folder, not in this repo. Where one of them conflicts with an ADR in `adr/`, the ADR in `adr/` wins.
 
