@@ -6,6 +6,7 @@
 import pg from 'pg';
 import { writeFileSync } from 'node:fs';
 import { parseMoney } from './money.mjs';
+import { fitLead } from './lead.mjs';
 
 // Prisma stores timestamp(3) without time zone, always UTC; read it as UTC, not as local time.
 pg.types.setTypeParser(1114, (s) => new Date(s.replace(' ', 'T') + 'Z'));
@@ -15,7 +16,6 @@ const src = new pg.Client({ connectionString: need('SOURCE_DATABASE_URL') });
 const dst = new pg.Client({ connectionString: need('TARGET_DATABASE_URL') });
 const report = { startedAt: new Date().toISOString(), dryRun, counts: {}, cleanups: [], skipped: [] };
 const MONEY = ['settlementAmount', 'actualQuotedAmount', 'totalBill', 'totalApproval', 'tds', 'deduction', 'provisionalAmount'];
-const LEAD_LIMITS = { name: 100, hospital: 150, phone: 20, email: 150, city: 80, volume: 40, message: 2000, source: 40 };
 const ROLES = ['SUPER_ADMIN', 'ADMIN', 'HOSPITAL_MANAGER', 'HOSPITAL'];
 
 function need(name) {
@@ -65,7 +65,8 @@ async function main() {
         cleanup('User', u.id, 'hospitalId', `manager points to ${hospitalId}, which is not a HOSPITAL user; link removed`);
         hospitalId = null;
       }
-      if (u.role !== 'HOSPITAL_MANAGER' && hospitalId) { cleanup('User', u.id, 'hospitalId', `ignored for role ${u.role}`); hospitalId = null; }
+      if (u.role === 'HOSPITAL') hospitalId = u.id; // V7: a hospital login points at its own hospital
+      else if (u.role !== 'HOSPITAL_MANAGER' && hospitalId) { cleanup('User', u.id, 'hospitalId', `ignored for role ${u.role}`); hospitalId = null; }
       if (u.role === 'HOSPITAL') {
         hospitals.push({ id: u.id, name: u.hospitalName || u.name, rate_list_file_names: u.rateListFileNames || [], rate_list_url: u.rateListUrl, created_at: u.createdAt, updated_at: u.updatedAt });
       }
@@ -121,9 +122,8 @@ async function main() {
       (await q(src, 'select * from "ActivityLog" order by "timestamp"')).map((a) => ({ id: a.id, user_id: a.userId, action: a.action, target_type: a.targetType, target_id: a.targetId, occurred_at: a.timestamp })));
 
     const leads = [];
-    for (const l of await q(src, 'select * from "Lead" order by "createdAt"')) {
-      const tooLong = Object.entries(LEAD_LIMITS).find(([f, max]) => l[f] && l[f].length > max);
-      if (tooLong) { skip('Lead', l.id, `${tooLong[0]} is longer than ${tooLong[1]} characters`); continue; }
+    for (const l0 of await q(src, 'select * from "Lead" order by "createdAt"')) {
+      const l = fitLead(l0, report.cleanups);
       leads.push({ id: l.id, name: l.name, hospital: l.hospital, phone: l.phone, email: l.email, city: l.city, volume: l.volume, message: l.message, source: l.source, status: l.status, created_at: l.createdAt, updated_at: l.updatedAt });
     }
     await insert('leads.lead', ['id', 'name', 'hospital', 'phone', 'email', 'city', 'volume', 'message', 'source', 'status', 'created_at', 'updated_at'], leads);

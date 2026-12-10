@@ -65,7 +65,7 @@ public class LeadService {
       spec = spec.and((root, q, cb) -> cb.equal(root.get("status"), filter.status()));
     }
     if (filter.search() != null && !filter.search().isEmpty()) {
-      String like = "%" + escapeLike(filter.search().toLowerCase()) + "%";
+      String like = "%" + escapeLike(filter.search().toLowerCase(java.util.Locale.ROOT)) + "%";
       spec =
           spec.and(
               (root, q, cb) ->

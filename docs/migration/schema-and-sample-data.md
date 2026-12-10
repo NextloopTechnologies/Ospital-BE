@@ -14,7 +14,7 @@ Tables come from `backend/src/main/resources/db/migration/V1` to `V6`. Sample ro
 | `platform` | shared kernel | none (V1's `system_event` was dropped in V6) |
 
 ## Relationships
-`app_user.hospital_id` → `hospital` (managers; delete cascades) · `patient.hospital_id` → `hospital` · `claim.patient_id` → `patient` · `claim.hospital_id` → `hospital` · `claim.assigned_to` → `app_user` · `enhancement.claim_id`, `query.claim_id` → `claim` · `query.enhancement_id` → `enhancement` · `document.claim_id / enhancement_id / query_id` → their owners (set null on delete) · `comment.claim_id` → `claim` · `notification.user_id` → `app_user` (cascade). `activity_log` has no foreign keys. A hospital's login and its `hospital` row share one id.
+`app_user.hospital_id` → `hospital` (managers; delete cascades) · `patient.hospital_id` → `hospital` · `claim.patient_id` → `patient` · `claim.hospital_id` → `hospital` · `claim.assigned_to` → `app_user` · `enhancement.claim_id`, `query.claim_id` → `claim` · `query.enhancement_id` → `enhancement` · `document.claim_id / enhancement_id / query_id` → their owners (set null on delete) · `comment.claim_id` → `claim` · `notification.user_id` → `app_user` (cascade). `activity_log` has no foreign keys. A hospital's login and its `hospital` row share one id, and V7 keeps them together: the hospital login's `hospital_id` is its own id, so deleting the hospital deletes the login and its managers (existing cascade), and deleting the login deletes the hospital (second foreign key). Insert the hospital row before its login.
 
 ## Sample rows
 **hospitals.hospital**
@@ -48,6 +48,6 @@ Tables come from `backend/src/main/resources/db/migration/V1` to `V6`. Sample ro
 
 ## Trying it
 ```powershell
-docker exec -i ospital-dev-pg psql -U ospital -d ospital < tools/data-import/sample/java-sample-data.sql
+docker exec -i ospital-dev-pg psql -U ospital -d ospital --single-transaction < tools/data-import/sample/java-sample-data.sql
 ```
 Run it only on an empty, migrated database (the local seeder also adds users; use a fresh database or disable the `local` profile first).

@@ -47,28 +47,50 @@ class DevDataSeeder implements ApplicationRunner {
         seed.superAdminEmail(),
         seed.superAdminPassword(),
         "Super Admin",
-        "SUPER_ADMIN");
-    if (!isBlank(seed.adminEmail())) {
-      insertUser(UUID.randomUUID(), seed.adminEmail(), seed.adminPassword(), "Admin", "ADMIN");
+        "SUPER_ADMIN",
+        null);
+    if (usable("admin", seed.adminEmail(), seed.adminPassword())) {
+      insertUser(
+          UUID.randomUUID(), seed.adminEmail(), seed.adminPassword(), "Admin", "ADMIN", null);
     }
-    if (!isBlank(seed.hospitalEmail())) {
+    if (usable("hospital", seed.hospitalEmail(), seed.hospitalPassword())) {
       UUID hospitalId = UUID.randomUUID();
       String name = isBlank(seed.hospitalName()) ? "Test Hospital" : seed.hospitalName();
       jdbc.sql("insert into hospitals.hospital (id, name) values (?, ?)")
           .params(hospitalId, name)
           .update();
-      // hospitals.hospital.id equals the hospital login's user id (see V3)
-      insertUser(hospitalId, seed.hospitalEmail(), seed.hospitalPassword(), name, "HOSPITAL");
+      // the hospital login shares the hospital id and points at it (V7): hospital row first
+      insertUser(
+          hospitalId, seed.hospitalEmail(), seed.hospitalPassword(), name, "HOSPITAL", hospitalId);
     }
     log.info("Seeded local test users");
   }
 
-  private void insertUser(UUID id, String email, String password, String name, String role) {
+  private void insertUser(
+      UUID id, String email, String password, String name, String role, UUID hospitalId) {
     jdbc.sql(
-            "insert into identity.app_user (id, email, password_hash, name, role)"
-                + " values (?, ?, ?, ?, ?)")
-        .params(id, email.toLowerCase(), encoder.encode(password), name, role)
+            "insert into identity.app_user (id, email, password_hash, name, role, hospital_id)"
+                + " values (?, ?, ?, ?, ?, ?)")
+        .params(
+            id,
+            email.toLowerCase(java.util.Locale.ROOT),
+            encoder.encode(password),
+            name,
+            role,
+            hospitalId)
         .update();
+  }
+
+  /** A user is created only when both email and password are set; otherwise it is skipped. */
+  private boolean usable(String label, String email, String password) {
+    if (isBlank(email) && isBlank(password)) {
+      return false;
+    }
+    if (isBlank(email) || isBlank(password)) {
+      log.warn("Seed: {} user skipped, set both email and password", label);
+      return false;
+    }
+    return true;
   }
 
   private static boolean isBlank(String v) {

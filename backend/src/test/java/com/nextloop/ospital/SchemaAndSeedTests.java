@@ -125,4 +125,54 @@ class SchemaAndSeedTests {
                 .single())
         .isZero();
   }
+
+  private void hospitalWithLoginAndManager() {
+    jdbc.sql("delete from hospitals.hospital").update();
+    jdbc.sql("delete from identity.app_user").update();
+    jdbc.sql(
+            "insert into hospitals.hospital (id, name) values ('a0000000-0000-4000-8000-000000000001','H')")
+        .update();
+    jdbc.sql(
+            "insert into identity.app_user (id, email, password_hash, name, role, hospital_id) values ('a0000000-0000-4000-8000-000000000001','h@x.test','x','H','HOSPITAL','a0000000-0000-4000-8000-000000000001')")
+        .update();
+    jdbc.sql(
+            "insert into identity.app_user (id, email, password_hash, name, role, hospital_id) values ('a0000000-0000-4000-8000-000000000002','m@x.test','x','M','HOSPITAL_MANAGER','a0000000-0000-4000-8000-000000000001')")
+        .update();
+  }
+
+  private long users() {
+    return jdbc.sql("select count(*) from identity.app_user").query(Long.class).single();
+  }
+
+  @Test
+  @org.springframework.transaction.annotation.Transactional
+  void deletingAHospitalAlsoDeletesItsLoginAndManagers() {
+    hospitalWithLoginAndManager();
+    jdbc.sql("delete from hospitals.hospital").update();
+    assertThat(users()).isZero();
+  }
+
+  @Test
+  @org.springframework.transaction.annotation.Transactional
+  void deletingTheLoginAlsoDeletesTheHospital() {
+    hospitalWithLoginAndManager();
+    jdbc.sql("delete from identity.app_user where role = 'HOSPITAL'").update();
+    assertThat(jdbc.sql("select count(*) from hospitals.hospital").query(Long.class).single())
+        .isZero();
+    assertThat(users()).isZero();
+  }
+
+  @Test
+  @org.springframework.transaction.annotation.Transactional
+  void hospitalLoginMustPointAtItsOwnHospital() {
+    jdbc.sql("delete from hospitals.hospital").update();
+    jdbc.sql("delete from identity.app_user").update();
+    assertThatThrownBy(
+            () ->
+                jdbc.sql(
+                        "insert into identity.app_user (id, email, password_hash, name, role) values (?, 'n@x.test','x','N','HOSPITAL')")
+                    .param(UUID.randomUUID())
+                    .update())
+        .hasMessageContaining("app_user_hospital_by_role_check");
+  }
 }
