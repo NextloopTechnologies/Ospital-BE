@@ -2,7 +2,7 @@ name: Backend CI
 
 on:
   pull_request:
-    paths: ["backend/**", "contracts/**", ".github/workflows/backend-ci.yml"]
+    paths: ["backend/**", "contracts/**", "tools/data-import/**", "scripts/guard/migration-check.mjs", ".github/workflows/backend-ci.yml"]
   push:
     branches: [staging, master]
     paths: ["backend/**", "contracts/**"]
@@ -48,3 +48,22 @@ jobs:
           node-version: "22"
       - name: Spectral
         run: npx --yes @stoplight/spectral-cli@6.17.1 lint contracts/openapi.yaml --ruleset contracts/.spectral.yaml --fail-severity error
+
+  migrations:
+    name: Migration rules and import tool tests
+    runs-on: ubuntu-latest
+    # No database secrets exist in this workflow: pull requests only ever touch throw-away
+    # Testcontainers databases. Shared databases are migrated by the release pipeline from the
+    # staging branch only (docs/migration/schema-changes.md).
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Migration files follow the rules
+        if: github.event_name == 'pull_request'
+        run: node scripts/guard/migration-check.mjs "origin/${{ github.base_ref }}"
+      - name: Import tool unit tests
+        run: node --test "tools/data-import/*.test.mjs"

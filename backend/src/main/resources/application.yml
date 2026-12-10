@@ -16,7 +16,7 @@ spring:
       ddl-auto: validate
   flyway:
     create-schemas: true
-    schemas: platform,leads
+    schemas: platform,leads,hospitals,identity,claims,comms,audit
     default-schema: platform
 
 server:

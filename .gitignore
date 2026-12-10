@@ -13,3 +13,7 @@ dist
 
 /generated/prisma
 
+
+# Database dumps hold real data
+*.dump
+*.dump.sql
