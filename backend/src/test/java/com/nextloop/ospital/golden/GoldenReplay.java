@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.springframework.http.HttpMethod;
@@ -36,6 +37,9 @@ public class GoldenReplay {
   private final Map<String, List<String>> authorities;
   private final Map<String, String> headerValues;
   private final Map<String, String> idMap = new HashMap<>();
+  private final Map<String, String> tokens = new HashMap<>();
+  private Map<String, String> loginEmails = Map.of();
+  private String loginPassword;
 
   /**
    * @param authorities recorded caller ("admin", "hospA", ...) to granted authorities; callers not
@@ -49,12 +53,29 @@ public class GoldenReplay {
     this.headerValues = headerValues;
   }
 
+  /**
+   * Callers named here log in for real (POST /v1/auth/login) on first use instead of being mocked.
+   *
+   * @param emails recorded caller ("admin", "hospA", ...) to login email
+   */
+  public GoldenReplay withRealLogins(Map<String, String> emails, String password) {
+    this.loginEmails = emails;
+    this.loginPassword = password;
+    return this;
+  }
+
   public static Path recordingsDir() {
     return Path.of(System.getProperty("golden.dir", "../test/golden/recordings"));
   }
 
   /** Replays recordings whose name starts with the prefix, in recorded order. */
   public List<String> replay(String namePrefix) throws Exception {
+    return replayWhere(namePrefix, rec -> rec.get("name").asString().startsWith(namePrefix));
+  }
+
+  /** Replays the recordings the filter accepts, in recorded order. */
+  public List<String> replayWhere(String group, Predicate<JsonNode> filter) throws Exception {
+    String namePrefix = group;
     List<String> differences = new ArrayList<>();
     List<Path> files;
     try (Stream<Path> s = Files.list(recordingsDir())) {
@@ -65,7 +86,7 @@ public class GoldenReplay {
     for (Path file : files) {
       JsonNode rec = mapper.readTree(Files.readString(file));
       String name = rec.get("name").asString();
-      if (!name.startsWith(namePrefix)) {
+      if (!filter.test(rec)) {
         continue;
       }
       replayed++;
@@ -130,10 +151,19 @@ public class GoldenReplay {
     }
     JsonNode json = req.get("json");
     if (json != null && !json.isNull()) {
-      b.contentType(MediaType.APPLICATION_JSON).content(mapper.writeValueAsString(json));
+      String body = mapper.writeValueAsString(json);
+      for (Map.Entry<String, String> e : headerValues.entrySet()) {
+        body = body.replace(e.getKey(), e.getValue());
+      }
+      for (Map.Entry<String, String> e : idMap.entrySet()) {
+        body = body.replace(e.getKey(), e.getValue());
+      }
+      b.contentType(MediaType.APPLICATION_JSON).content(body);
     }
     String as = rec.get("as").isNull() ? null : rec.get("as").asString();
-    if (as != null && authorities.containsKey(as)) {
+    if (as != null && loginEmails.containsKey(as)) {
+      b.header("Authorization", "Bearer " + tokenFor(as));
+    } else if (as != null && authorities.containsKey(as)) {
       b.with(
           user(as)
               .authorities(
@@ -142,6 +172,30 @@ public class GoldenReplay {
                       .toList()));
     }
     return b;
+  }
+
+  private String tokenFor(String as) {
+    return tokens.computeIfAbsent(
+        as,
+        k -> {
+          try {
+            String body =
+                mapper.writeValueAsString(
+                    Map.of("email", loginEmails.get(k), "password", loginPassword));
+            MvcResult r =
+                mvc.perform(
+                        MockMvcRequestBuilders.post("/v1/auth/login")
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content(body))
+                    .andReturn();
+            return mapper
+                .readTree(r.getResponse().getContentAsString())
+                .get("access_token")
+                .asString();
+          } catch (Exception e) {
+            throw new IllegalStateException("replay login failed for " + k, e);
+          }
+        });
   }
 
   /** Maps ids the PoC returned to the ids this service returned for the same call. */
@@ -161,6 +215,9 @@ public class GoldenReplay {
   }
 
   private static String normalise(String json) {
-    return TS.matcher(UUID.matcher(json).replaceAll("<uuid>")).replaceAll("<ts>");
+    String masked = UUID.matcher(json).replaceAll("<uuid>");
+    masked = TS.matcher(masked).replaceAll("<ts>");
+    masked = masked.replaceAll("\"access_token\":\"[^\"]*\"", "\"access_token\":\"<token>\"");
+    return masked.replaceAll("\"https?://[^\"]*\"", "\"<url>\"");
   }
 }

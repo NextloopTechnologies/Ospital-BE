@@ -1,8 +1,11 @@
 spring:
   application:
     name: ospital-api
+  autoconfigure:
+    # logins are checked by our own filter; without this Boot prints a throw-away user password
+    exclude: org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration
   config:
-    import: "optional:file:./.env[.properties]"
+    import: "optional:file:${HMS_ENV_FILE:./.env}[.properties]"
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ospital}
     username: ${DATABASE_USERNAME:ospital}
@@ -41,3 +44,26 @@ springdoc:
 hms:
   leads:
     api-key: ${LEADS_API_KEY:}
+  # The .env file is read as plain properties, where HMS_SECURITY_JWT_SECRET is NOT mapped to
+  # hms.security.jwt.secret automatically (only real environment variables are). Every key that may
+  # live in .env is therefore mapped here.
+  security:
+    jwt:
+      secret: ${HMS_SECURITY_JWT_SECRET:}
+      ttl: ${HMS_SECURITY_JWT_TTL:1d}
+  seed:
+    super-admin-email: ${HMS_SEED_SUPER_ADMIN_EMAIL:}
+    super-admin-password: ${HMS_SEED_SUPER_ADMIN_PASSWORD:}
+    admin-email: ${HMS_SEED_ADMIN_EMAIL:}
+    admin-password: ${HMS_SEED_ADMIN_PASSWORD:}
+    hospital-email: ${HMS_SEED_HOSPITAL_EMAIL:}
+    hospital-password: ${HMS_SEED_HOSPITAL_PASSWORD:}
+    hospital-name: ${HMS_SEED_HOSPITAL_NAME:}
+  storage:
+    provider: ${HMS_STORAGE_PROVIDER:NONE}
+    s3:
+      bucket: ${HMS_STORAGE_S3_BUCKET:}
+      region: ${AWS_REGION:}
+      endpoint: ${HMS_STORAGE_S3_ENDPOINT:}
+      access-key: ${HMS_STORAGE_S3_ACCESS_KEY:}
+      secret-key: ${HMS_STORAGE_S3_SECRET_KEY:}

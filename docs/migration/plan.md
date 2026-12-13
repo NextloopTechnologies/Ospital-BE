@@ -100,3 +100,6 @@ Port notes:
 ### Stage 3 progress (7 Dec 2026)
 - Done: V3 to V5 migrations (hospitals, identity, claims, comms, audit), `SchemaAndSeedTests`, local-profile `DevDataSeeder` (HMS_SEED_*), `StorageProperties` placeholders (provider NONE), `tools/data-import` with money rules and a sample data set (dry-run and real run checked on a throw-away Postgres), `scripts/guard/migration-check.mjs` and CI job, ADR-022, `migration/data-import.md`, `migration/schema-changes.md`.
 - Waiting for: the live staging dump (or the sample steps in `data-import.md`) to rehearse the import on real data; the GitHub Environment branch restrictions (repository setting, see `schema-changes.md` section 3).
+
+### Stage 4 progress
+- identity (started 11 Dec 2026): login, register, users routes, JWT with a 1-day expiry, role-permission table, hospitals API (`HospitalApi`) for hospital data, bearer-token filter and Swagger Authorize button. Details in `docs/modules/identity.md`. Next: hospitals (patients), claims with the comms write side, enhancements and queries, comms routes, dashboard.

@@ -85,3 +85,6 @@ A cross-field rule (for example "bucket is required when provider is `s3`") is a
 | `.env.sample` | Names and harmless defaults | yes |
 | `.env` | Your local values | **no** (git-ignored) |
 | `docker-compose.yml` | Postgres and LocalStack for laptops | yes |
+
+## 7. Why every `.env` key is mapped in `application.yml`
+`backend/.env` is read as a plain properties file. Real environment variables get "relaxed binding" (`HMS_SECURITY_JWT_SECRET` becomes `hms.security.jwt.secret`), but keys inside `.env` do not. So each key that may appear in `.env` is mapped in `application.yml` with a placeholder such as `secret: ${HMS_SECURITY_JWT_SECRET:}`. When you add a key, add its mapping in the same change, otherwise it works on a server (real environment variable) but silently does nothing on a laptop. `HMS_STORAGE_PROVIDER` accepts `NONE`, `LOCAL` or `S3`.

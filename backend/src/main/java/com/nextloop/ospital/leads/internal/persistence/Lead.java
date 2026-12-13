@@ -1,18 +1,14 @@
 package com.nextloop.ospital.leads.internal.persistence;
 
-import com.nextloop.ospital.platform.persistence.BaseEntity;
-import jakarta.persistence.Column;
+import com.nextloop.ospital.platform.persistence.AuditedEntity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import java.time.Instant;
 
 @Entity
 @Table(schema = "leads", name = "lead")
-public class Lead extends BaseEntity {
+public class Lead extends AuditedEntity {
   private String name;
   private String hospital;
   private String phone;
@@ -24,12 +20,6 @@ public class Lead extends BaseEntity {
 
   @Enumerated(EnumType.STRING)
   private LeadStatus status;
-
-  @Column(name = "created_at")
-  private Instant createdAt;
-
-  @Column(name = "updated_at")
-  private Instant updatedAt;
 
   protected Lead() {}
 
@@ -50,17 +40,6 @@ public class Lead extends BaseEntity {
     this.message = message;
     this.source = "website";
     this.status = LeadStatus.NEW;
-  }
-
-  @PrePersist
-  void onCreate() {
-    createdAt = Instant.now();
-    updatedAt = createdAt;
-  }
-
-  @PreUpdate
-  void onUpdate() {
-    updatedAt = Instant.now();
   }
 
   public void setStatus(LeadStatus status) {
@@ -101,13 +80,5 @@ public class Lead extends BaseEntity {
 
   public LeadStatus getStatus() {
     return status;
-  }
-
-  public Instant getCreatedAt() {
-    return createdAt;
-  }
-
-  public Instant getUpdatedAt() {
-    return updatedAt;
   }
 }

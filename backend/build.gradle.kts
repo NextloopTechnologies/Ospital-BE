@@ -15,6 +15,7 @@ java {
 repositories { mavenCentral() }
 
 dependencies {
+    implementation("org.springframework.security:spring-security-oauth2-jose")
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
     implementation(platform(libs.modulith.bom))
 
@@ -43,7 +44,11 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-tasks.withType<Test> { useJUnitPlatform() }
+tasks.withType<Test> {
+    useJUnitPlatform()
+    // tests never read a developer's backend/.env
+    systemProperty("HMS_ENV_FILE", "./no-env-file-in-tests")
+}
 
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
@@ -75,4 +80,8 @@ val dbUp = tasks.register<Exec>("dbUp") {
     onlyIf { !project.hasProperty("skipDb") }
 }
 
-tasks.named("bootRun") { dependsOn(dbUp) }
+tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
+    dependsOn(dbUp)
+    // local runs use the "local" profile (test-user seeder); SPRING_PROFILES_ACTIVE overrides it
+    systemProperty("spring.profiles.active", providers.environmentVariable("SPRING_PROFILES_ACTIVE").orElse("local").get())
+}

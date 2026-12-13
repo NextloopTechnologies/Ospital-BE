@@ -71,7 +71,11 @@ class ApiExceptionHandler {
 
   @ExceptionHandler(MethodArgumentTypeMismatchException.class)
   ResponseEntity<ErrorBody> typeMismatch(MethodArgumentTypeMismatchException e) {
-    boolean uuid = e.getRequiredType() == java.util.UUID.class;
+    Class<?> required = e.getRequiredType();
+    if (required != null && required.isEnum()) {
+      return body(HttpStatus.BAD_REQUEST, List.of(enumMessage(e.getName(), required)), null);
+    }
+    boolean uuid = required == java.util.UUID.class;
     String message =
         uuid
             ? "Validation failed (uuid is expected)"
@@ -144,12 +148,30 @@ class ApiExceptionHandler {
         .map(
             err -> {
               if (err instanceof FieldError f && f.isBindingFailure()) {
+                Class<?> target = bindingTarget(f);
+                if (target != null && target.isEnum()) {
+                  return enumMessage(f.getField(), target);
+                }
                 return f.getField() + " must be a valid value";
               }
               return err.getDefaultMessage();
             })
         .sorted()
         .toList();
+  }
+
+  private static Class<?> bindingTarget(FieldError f) {
+    org.springframework.beans.TypeMismatchException mismatch =
+        f.unwrap(org.springframework.beans.TypeMismatchException.class);
+    return mismatch == null ? null : mismatch.getRequiredType();
+  }
+
+  private static String enumMessage(String field, Class<?> enumType) {
+    String values =
+        java.util.Arrays.stream(enumType.getEnumConstants())
+            .map(Object::toString)
+            .collect(java.util.stream.Collectors.joining(", "));
+    return field + " must be one of the following values: " + values;
   }
 
   private static ResponseEntity<ErrorBody> body(HttpStatus status, Object message, String path) {

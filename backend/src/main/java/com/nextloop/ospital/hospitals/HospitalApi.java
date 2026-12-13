@@ -1,0 +1,27 @@
+package com.nextloop.ospital.hospitals;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+
+/**
+ * What other modules may ask the hospitals module (ADR-017): plain ids in, small views out. A
+ * hospital shares its id with the HOSPITAL login in the identity module.
+ */
+public interface HospitalApi {
+  /** Hospital data other modules may read. */
+  record HospitalView(UUID id, String name, List<String> rateListFileNames) {}
+
+  /** Creates the hospital row. Call it before inserting the login that points at it. */
+  void create(UUID id, String name, List<String> rateListFileNames);
+
+  Optional<HospitalView> find(UUID id);
+
+  /** One query for many ids; unknown ids are missing from the map. */
+  Map<UUID, HospitalView> findAll(Collection<UUID> ids);
+
+  /** Changes only what is not null. */
+  void update(UUID id, String name, List<String> rateListFileNames);
+}
