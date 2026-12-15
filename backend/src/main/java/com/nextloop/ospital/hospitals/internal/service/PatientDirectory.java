@@ -32,6 +32,14 @@ class PatientDirectory implements PatientApi {
 
   @Override
   @Transactional(readOnly = true)
+  public long countCreatedBetween(UUID hospitalId, java.time.Instant from, java.time.Instant to) {
+    return hospitalId == null
+        ? patients.countByCreatedAtBetween(from, to)
+        : patients.countByHospitalIdAndCreatedAtBetween(hospitalId, from, to);
+  }
+
+  @Override
+  @Transactional(readOnly = true)
   public Map<UUID, PatientView> findAll(Collection<UUID> ids) {
     if (ids.isEmpty()) {
       return Map.of();

@@ -47,6 +47,12 @@ class HospitalService implements HospitalApi {
 
   @Override
   @Transactional(readOnly = true)
+  public long countCreatedBetween(java.time.Instant from, java.time.Instant to) {
+    return repository.countByCreatedAtBetween(from, to);
+  }
+
+  @Override
+  @Transactional(readOnly = true)
   public java.util.Set<UUID> idsByNameContaining(String text, int limit) {
     return new java.util.LinkedHashSet<>(
         repository.idsByNamePattern(

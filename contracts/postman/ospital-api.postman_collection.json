@@ -1,11 +1,179 @@
 {
   "item": [
     {
-      "name": "Auth",
+      "name": "0. Start here",
+      "description": "Pick who you are: run one login. The token is stored for you and sent by every other request. Then follow the folders in order, or send any request: when there is no token, the collection logs in as the default user (environment variables email and password) first.",
+      "item": [
+        {
+          "name": "Login as super admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('logged in', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('token', j.access_token);",
+                  "pm.collectionVariables.set('role', j.user.role);",
+                  "pm.collectionVariables.set('userId', j.user.id);",
+                  "if (j.user.role === 'HOSPITAL') pm.collectionVariables.set('hospitalId', j.user.id);",
+                  "if (j.user.role === 'HOSPITAL_MANAGER' && j.user.hospitalId) pm.collectionVariables.set('hospitalId', j.user.hospitalId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{superAdminEmail}}\",\n  \"password\": \"{{superAdminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Logs in and stores the token in the collection variable \"token\". Every other request sends it automatically."
+          },
+          "response": []
+        },
+        {
+          "name": "Login as admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('logged in', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('token', j.access_token);",
+                  "pm.collectionVariables.set('role', j.user.role);",
+                  "pm.collectionVariables.set('userId', j.user.id);",
+                  "if (j.user.role === 'HOSPITAL') pm.collectionVariables.set('hospitalId', j.user.id);",
+                  "if (j.user.role === 'HOSPITAL_MANAGER' && j.user.hospitalId) pm.collectionVariables.set('hospitalId', j.user.hospitalId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Logs in and stores the token in the collection variable \"token\". Every other request sends it automatically."
+          },
+          "response": []
+        },
+        {
+          "name": "Login as hospital",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('logged in', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('token', j.access_token);",
+                  "pm.collectionVariables.set('role', j.user.role);",
+                  "pm.collectionVariables.set('userId', j.user.id);",
+                  "if (j.user.role === 'HOSPITAL') pm.collectionVariables.set('hospitalId', j.user.id);",
+                  "if (j.user.role === 'HOSPITAL_MANAGER' && j.user.hospitalId) pm.collectionVariables.set('hospitalId', j.user.hospitalId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/v1/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "v1",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{hospitalEmail}}\",\n  \"password\": \"{{hospitalPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Logs in and stores the token in the collection variable \"token\". Every other request sends it automatically."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "1. Auth",
       "description": "",
       "item": [
         {
-          "id": "80738095-989d-491f-bbcc-89ce07cdd440",
+          "id": "51366996-641b-417b-8f0e-4728dce5ddf5",
           "name": "Register a new user",
           "request": {
             "name": "Register a new user",
@@ -228,7 +396,7 @@
           }
         },
         {
-          "id": "9bf68cf6-4240-4c08-9d9a-c0dfad04abd3",
+          "id": "90314d02-733e-49d4-bee6-748f54a66d57",
           "name": "Login user and return access token",
           "request": {
             "name": "Login user and return access token",
@@ -462,11 +630,11 @@
       ]
     },
     {
-      "name": "Users",
+      "name": "2. Users",
       "description": "",
       "item": [
         {
-          "id": "4aef4929-6bf7-4610-bb80-328fccd7e26d",
+          "id": "c95e92f2-5c37-45e6-ad9b-6929926341b8",
           "name": "Creates a new user",
           "request": {
             "name": "Creates a new user",
@@ -676,7 +844,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "if (pm.response.code < 300) { pm.collectionVariables.set('userId', pm.response.json().id); }"
+                  "if (pm.response.code < 300) { const j = pm.response.json(); pm.collectionVariables.set('userId', j.id); if (j.role === 'HOSPITAL') pm.collectionVariables.set('hospitalId', j.id); }"
                 ]
               }
             }
@@ -686,7 +854,7 @@
           }
         },
         {
-          "id": "15f7d3b6-ddae-445c-b7ee-3bd76c521dc9",
+          "id": "8ba3bc19-18c4-401f-a934-9439cd7a282f",
           "name": "Get paginated list of users",
           "request": {
             "name": "Get paginated list of users",
@@ -724,11 +892,11 @@
                 {
                   "disabled": true,
                   "description": {
-                    "content": "",
+                    "content": " (This can only be one of createdAt,updatedAt,name,email,role,address)",
                     "type": "text/plain"
                   },
                   "key": "sortBy",
-                  "value": "<string>"
+                  "value": "createdAt"
                 },
                 {
                   "disabled": true,
@@ -800,11 +968,11 @@
                     {
                       "disabled": true,
                       "description": {
-                        "content": "",
+                        "content": " (This can only be one of createdAt,updatedAt,name,email,role,address)",
                         "type": "text/plain"
                       },
                       "key": "sortBy",
-                      "value": "<string>"
+                      "value": "createdAt"
                     },
                     {
                       "disabled": true,
@@ -886,11 +1054,11 @@
                     {
                       "disabled": true,
                       "description": {
-                        "content": "",
+                        "content": " (This can only be one of createdAt,updatedAt,name,email,role,address)",
                         "type": "text/plain"
                       },
                       "key": "sortBy",
-                      "value": "<string>"
+                      "value": "createdAt"
                     },
                     {
                       "disabled": true,
@@ -935,7 +1103,7 @@
               "body": "{\n  \"message\": [\n    \"take must not be greater than 50\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
             },
             {
-              "name": "500 users list bad sortBy",
+              "name": "403 users list as hospital",
               "originalRequest": {
                 "name": "Get paginated list of users",
                 "description": {
@@ -972,11 +1140,11 @@
                     {
                       "disabled": true,
                       "description": {
-                        "content": "",
+                        "content": " (This can only be one of createdAt,updatedAt,name,email,role,address)",
                         "type": "text/plain"
                       },
                       "key": "sortBy",
-                      "value": "<string>"
+                      "value": "createdAt"
                     },
                     {
                       "disabled": true,
@@ -1009,8 +1177,8 @@
                 "body": {},
                 "auth": null
               },
-              "status": "Internal Server Error",
-              "code": 500,
+              "status": "Forbidden",
+              "code": 403,
               "_postman_previewlanguage": "json",
               "header": [
                 {
@@ -1018,7 +1186,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"statusCode\": 500,\n  \"message\": \"Internal server error\"\n}"
+              "body": "{\n  \"message\": \"Access denied: insufficient permission\",\n  \"error\": \"Forbidden\",\n  \"statusCode\": 403\n}"
             }
           ],
           "event": [
@@ -1037,7 +1205,7 @@
           }
         },
         {
-          "id": "158c4a4c-b641-4f9f-810c-9a3bd1f55d49",
+          "id": "6699e1eb-5cdf-40e8-ad88-24756c65e2b2",
           "name": "Dropdown list of users (id & name)",
           "request": {
             "name": "Dropdown list of users (id & name)",
@@ -1224,12 +1392,12 @@
           }
         },
         {
-          "id": "619dfede-e374-413f-8443-cdbdfa888488",
+          "id": "7b88c780-113f-4081-bb0c-ff0f72810ac0",
           "name": "Get a User by ID",
           "request": {
             "name": "Get a User by ID",
             "description": {
-              "content": "Get a User by ID",
+              "content": "Admins read any user. A hospital reads itself and its managers; a manager itself and its hospital. Anyone else gets 403.",
               "type": "text/plain"
             },
             "url": {
@@ -1271,7 +1439,7 @@
               "originalRequest": {
                 "name": "Get a User by ID",
                 "description": {
-                  "content": "Get a User by ID",
+                  "content": "Admins read any user. A hospital reads itself and its managers; a manager itself and its hospital. Anyone else gets 403.",
                   "type": "text/plain"
                 },
                 "url": {
@@ -1323,7 +1491,7 @@
               "originalRequest": {
                 "name": "Get a User by ID",
                 "description": {
-                  "content": "Get a User by ID",
+                  "content": "Admins read any user. A hospital reads itself and its managers; a manager itself and its hospital. Anyone else gets 403.",
                   "type": "text/plain"
                 },
                 "url": {
@@ -1387,7 +1555,7 @@
           }
         },
         {
-          "id": "ddd08a97-4f25-4636-b186-1d12f88dbaae",
+          "id": "8450cf83-562f-4763-8210-19d7f61c9ebc",
           "name": "Update a User by ID, Refer CreateUserDto; all fields are optional here.",
           "request": {
             "name": "Update a User by ID, Refer CreateUserDto; all fields are optional here.",
@@ -1654,7 +1822,7 @@
           }
         },
         {
-          "id": "30dfad97-fb95-41bd-8fb0-574dd3226336",
+          "id": "012af9eb-6a5b-4efa-9dbd-47ab6c92402d",
           "name": "Delete a User by ID",
           "request": {
             "name": "Delete a User by ID",
@@ -1871,931 +2039,11 @@
       ]
     },
     {
-      "name": "File",
+      "name": "3. Patients",
       "description": "",
       "item": [
         {
-          "id": "0ad973f0-ac03-460f-be82-4848c973b280",
-          "name": "Upload a single file",
-          "request": {
-            "name": "Upload a single file",
-            "description": {
-              "content": "Upload a single file",
-              "type": "text/plain"
-            },
-            "url": {
-              "path": [
-                "v1",
-                "file",
-                "upload"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "multipart/form-data"
-              },
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "method": "POST",
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "description": {
-                    "content": "",
-                    "type": "text/plain"
-                  },
-                  "key": "file",
-                  "type": "file"
-                },
-                {
-                  "description": {
-                    "content": "",
-                    "type": "text/plain"
-                  },
-                  "key": "folder",
-                  "value": "claims",
-                  "type": "text"
-                }
-              ]
-            },
-            "auth": null
-          },
-          "response": [
-            {
-              "name": "201 file upload png claims",
-              "originalRequest": {
-                "name": "Upload a single file",
-                "description": {
-                  "content": "Upload a single file",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "upload"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "multipart/form-data"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "file",
-                      "type": "file"
-                    },
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "folder",
-                      "value": "claims",
-                      "type": "text"
-                    }
-                  ]
-                },
-                "auth": null
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"key\": \"claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp\"\n}"
-            },
-            {
-              "name": "400 file upload bad folder",
-              "originalRequest": {
-                "name": "Upload a single file",
-                "description": {
-                  "content": "Upload a single file",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "upload"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "multipart/form-data"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "file",
-                      "type": "file"
-                    },
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "folder",
-                      "value": "claims",
-                      "type": "text"
-                    }
-                  ]
-                },
-                "auth": null
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"message\": \"Invalid folder. Only \\\"profiles\\\", \\\"claims\\\" or \\\"hospitals\\\" allowed.\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
-            },
-            {
-              "name": "413 file upload too large",
-              "originalRequest": {
-                "name": "Upload a single file",
-                "description": {
-                  "content": "Upload a single file",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "upload"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "multipart/form-data"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "file",
-                      "type": "file"
-                    },
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "folder",
-                      "value": "claims",
-                      "type": "text"
-                    }
-                  ]
-                },
-                "auth": null
-              },
-              "status": "Payload Too Large",
-              "code": 413,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"message\": \"File too large\",\n  \"error\": \"Payload Too Large\",\n  \"statusCode\": 413\n}"
-            }
-          ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "if (pm.response.code < 300) { pm.collectionVariables.set('fileKey', pm.response.json().key); }"
-                ]
-              }
-            }
-          ],
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          }
-        },
-        {
-          "id": "f8c7d88b-a768-4198-97cd-c667768ad31f",
-          "name": "Upload multiple files (max 6)",
-          "request": {
-            "name": "Upload multiple files (max 6)",
-            "description": {
-              "content": "Upload multiple files (max 6)",
-              "type": "text/plain"
-            },
-            "url": {
-              "path": [
-                "v1",
-                "file",
-                "bulkUpload"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "multipart/form-data"
-              },
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "method": "POST",
-            "body": {
-              "mode": "formdata",
-              "formdata": [
-                {
-                  "description": {
-                    "content": "",
-                    "type": "text/plain"
-                  },
-                  "key": "files",
-                  "value": "<binary>,<binary>",
-                  "type": "text"
-                },
-                {
-                  "description": {
-                    "content": "",
-                    "type": "text/plain"
-                  },
-                  "key": "folder",
-                  "value": "profiles",
-                  "type": "text"
-                }
-              ]
-            },
-            "auth": null
-          },
-          "response": [
-            {
-              "name": "201 file bulk upload two",
-              "originalRequest": {
-                "name": "Upload multiple files (max 6)",
-                "description": {
-                  "content": "Upload multiple files (max 6)",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "bulkUpload"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "multipart/form-data"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "files",
-                      "value": "<binary>,<binary>",
-                      "type": "text"
-                    },
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "folder",
-                      "value": "profiles",
-                      "type": "text"
-                    }
-                  ]
-                },
-                "auth": null
-              },
-              "status": "Created",
-              "code": 201,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "[\n  {\n    \"key\": \"claims/b1_5f3bfe7f-0a77-452f-895c-a907c56c08aa.webp\"\n  }\n]"
-            },
-            {
-              "name": "400 file bulk upload seven",
-              "originalRequest": {
-                "name": "Upload multiple files (max 6)",
-                "description": {
-                  "content": "Upload multiple files (max 6)",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "bulkUpload"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "multipart/form-data"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "formdata",
-                  "formdata": [
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "files",
-                      "value": "<binary>,<binary>",
-                      "type": "text"
-                    },
-                    {
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "folder",
-                      "value": "profiles",
-                      "type": "text"
-                    }
-                  ]
-                },
-                "auth": null
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"message\": \"Too many files\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
-            }
-          ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
-                ]
-              }
-            }
-          ],
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          }
-        },
-        {
-          "id": "19b43283-a568-4f56-978a-4d17d15375a7",
-          "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
-          "request": {
-            "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
-            "description": {
-              "content": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
-              "type": "text/plain"
-            },
-            "url": {
-              "path": [
-                "v1",
-                "file",
-                "download-url"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [
-                {
-                  "disabled": false,
-                  "description": {
-                    "content": "(Required) Stored file key of a claim document",
-                    "type": "text/plain"
-                  },
-                  "key": "key",
-                  "value": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp"
-                }
-              ],
-              "variable": []
-            },
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "method": "GET",
-            "body": {},
-            "auth": null
-          },
-          "response": [
-            {
-              "name": "200 file download url own",
-              "originalRequest": {
-                "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
-                "description": {
-                  "content": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "download-url"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [
-                    {
-                      "disabled": false,
-                      "description": {
-                        "content": "(Required) Stored file key of a claim document",
-                        "type": "text/plain"
-                      },
-                      "key": "key",
-                      "value": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp"
-                    }
-                  ],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "GET",
-                "body": {},
-                "auth": null
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"url\": \"http://localhost:9090/larisha-test/claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154041Z&X-Amz-Expires=300&X-Amz-Signature=3db315b396770a013821044598644df9577a592738a61a784f30581d17f2111e&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22Scan_One.webp%22%3B%20filename%2A%3DUTF-8%27%27Scan_One.webp&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\n  \"fileName\": \"Scan_One.webp\"\n}"
-            },
-            {
-              "name": "404 file download url other hospital",
-              "originalRequest": {
-                "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
-                "description": {
-                  "content": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "download-url"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [
-                    {
-                      "disabled": false,
-                      "description": {
-                        "content": "(Required) Stored file key of a claim document",
-                        "type": "text/plain"
-                      },
-                      "key": "key",
-                      "value": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp"
-                    }
-                  ],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "GET",
-                "body": {},
-                "auth": null
-              },
-              "status": "Not Found",
-              "code": 404,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"message\": \"Document not found\",\n  \"error\": \"Not Found\",\n  \"statusCode\": 404\n}"
-            },
-            {
-              "name": "400 file download url missing key",
-              "originalRequest": {
-                "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
-                "description": {
-                  "content": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "download-url"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [
-                    {
-                      "disabled": false,
-                      "description": {
-                        "content": "(Required) Stored file key of a claim document",
-                        "type": "text/plain"
-                      },
-                      "key": "key",
-                      "value": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp"
-                    }
-                  ],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "GET",
-                "body": {},
-                "auth": null
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"message\": [\n    \"key must be shorter than or equal to 512 characters\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
-            }
-          ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
-                ]
-              }
-            }
-          ],
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          }
-        },
-        {
-          "id": "2d39a61f-ef8c-4ecf-a9d9-d1a91210f232",
-          "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
-          "request": {
-            "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
-            "description": {
-              "content": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
-              "type": "text/plain"
-            },
-            "url": {
-              "path": [
-                "v1",
-                "file",
-                "bulkDelete"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": []
-            },
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "method": "DELETE",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"fileNames\": [\n    \"claims/report_54d33c01-94e4-4669-a175-99d361f449d0.xlsx\"\n  ]\n}",
-              "options": {
-                "raw": {
-                  "headerFamily": "json",
-                  "language": "json"
-                }
-              }
-            },
-            "auth": null
-          },
-          "response": [
-            {
-              "name": "200 file bulk delete own",
-              "originalRequest": {
-                "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
-                "description": {
-                  "content": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "bulkDelete"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "DELETE",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"fileNames\": [\n    \"claims/report_54d33c01-94e4-4669-a175-99d361f449d0.xlsx\"\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "auth": null
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"$metadata\": {\n    \"httpStatusCode\": 200,\n    \"attempts\": 1,\n    \"totalRetryDelay\": 0\n  },\n  \"Deleted\": [\n    {\n      \"Key\": \"claims/report_54d33c01-94e4-4669-a175-99d361f449d0.xlsx\"\n    }\n  ]\n}"
-            },
-            {
-              "name": "403 file bulk delete other hospital",
-              "originalRequest": {
-                "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
-                "description": {
-                  "content": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "bulkDelete"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "DELETE",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"fileNames\": [\n    \"claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\"\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "auth": null
-              },
-              "status": "Forbidden",
-              "code": 403,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"message\": \"Not allowed to delete file: claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\",\n  \"error\": \"Forbidden\",\n  \"statusCode\": 403\n}"
-            },
-            {
-              "name": "400 file bulk delete duplicates",
-              "originalRequest": {
-                "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
-                "description": {
-                  "content": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "file",
-                    "bulkDelete"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "DELETE",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"fileNames\": [\n    \"claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\",\n    \"claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\"\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "auth": null
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"message\": [\n    \"Duplicate file names are not allowed.\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
-            }
-          ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
-                ]
-              }
-            }
-          ],
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "Patients",
-      "description": "",
-      "item": [
-        {
-          "id": "c1ee8ef6-a1be-4ed3-8e90-e712a9857481",
+          "id": "6cef24c1-d757-4e0d-83a7-ea967ca9a7c3",
           "name": "Create a patient",
           "request": {
             "name": "Create a patient",
@@ -2962,7 +2210,7 @@
           }
         },
         {
-          "id": "dad6cfb8-5893-4e4f-b05c-be1f8147f9d3",
+          "id": "e94f577a-ef78-469d-9486-782117b44f20",
           "name": "Get paginated list of patients",
           "request": {
             "name": "Get paginated list of patients",
@@ -3000,11 +2248,11 @@
                 {
                   "disabled": true,
                   "description": {
-                    "content": "",
+                    "content": " (This can only be one of createdAt,name,age)",
                     "type": "text/plain"
                   },
                   "key": "sortBy",
-                  "value": "<string>"
+                  "value": "createdAt"
                 },
                 {
                   "disabled": true,
@@ -3103,11 +2351,11 @@
                     {
                       "disabled": true,
                       "description": {
-                        "content": "",
+                        "content": " (This can only be one of createdAt,name,age)",
                         "type": "text/plain"
                       },
                       "key": "sortBy",
-                      "value": "<string>"
+                      "value": "createdAt"
                     },
                     {
                       "disabled": true,
@@ -3195,7 +2443,7 @@
           }
         },
         {
-          "id": "c21d485f-82dd-4f10-8209-1339416fdf6c",
+          "id": "0526edcc-c6f7-4b23-9a60-118c8cdc1900",
           "name": "Dropdown list of patients (id & name)",
           "request": {
             "name": "Dropdown list of patients (id & name)",
@@ -3322,7 +2570,7 @@
           }
         },
         {
-          "id": "cd8cc260-8e14-42bc-90c9-2ed220698a27",
+          "id": "5872356a-acb9-41cc-a203-bff67efb258e",
           "name": "Get a patient by ID",
           "request": {
             "name": "Get a patient by ID",
@@ -3485,7 +2733,7 @@
           }
         },
         {
-          "id": "f7769d63-a9fc-4138-b9e1-17783af04daa",
+          "id": "cc069283-db52-4597-8cf6-72122c86935a",
           "name": "Update a patient by ID, Refer CreatePatientDto; all fields are optional here.",
           "request": {
             "name": "Update a patient by ID, Refer CreatePatientDto; all fields are optional here.",
@@ -3687,7 +2935,7 @@
           }
         },
         {
-          "id": "92e2450a-8b4a-4820-92bc-bff4eb08b167",
+          "id": "5db1732c-243c-43ac-a96f-dae057525a6d",
           "name": "Delete a patient by ID",
           "request": {
             "name": "Delete a patient by ID",
@@ -3852,11 +3100,11 @@
       ]
     },
     {
-      "name": "Claims",
+      "name": "4. Claims",
       "description": "",
       "item": [
         {
-          "id": "c126408f-b351-42da-9b87-84e7bbeba0cb",
+          "id": "c274a9a7-70fa-4b80-8442-ccfa31ea4f3d",
           "name": "Create an insurance request",
           "request": {
             "name": "Create an insurance request",
@@ -4004,59 +3252,6 @@
                 }
               ],
               "body": "{\n  \"message\": \"Invalid patient ID\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
-            },
-            {
-              "name": "500 claims create date only",
-              "originalRequest": {
-                "name": "Create an insurance request",
-                "description": {
-                  "content": "Create an insurance request",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "claims"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": []
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "POST",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"doctorName\": \"Dr. Mehta\",\n  \"tpaName\": \"Medi Assist\",\n  \"insuranceCompany\": \"Star Health\",\n  \"patientId\": \"{{patientId}}\",\n  \"dateOfAdmission\": \"2026-11-20\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "auth": null
-              },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"statusCode\": 500,\n  \"message\": \"Internal server error\"\n}"
             }
           ],
           "event": [
@@ -4076,7 +3271,7 @@
           }
         },
         {
-          "id": "93edb911-6211-4aa9-b02b-2ac45d69777d",
+          "id": "83449468-2526-4452-8794-5819d7b6b646",
           "name": "Get all insurance requests (paginated)",
           "request": {
             "name": "Get all insurance requests (paginated)",
@@ -4114,11 +3309,11 @@
                 {
                   "disabled": true,
                   "description": {
-                    "content": "",
+                    "content": " (This can only be one of createdAt,updatedAt,refNumber,status,doctorName,insuranceCompany,tpaName,dateOfAdmission,dateOfDischarge,settlementDate)",
                     "type": "text/plain"
                   },
                   "key": "sortBy",
-                  "value": "<string>"
+                  "value": "createdAt"
                 },
                 {
                   "disabled": true,
@@ -4199,7 +3394,7 @@
                     "type": "text/plain"
                   },
                   "key": "status",
-                  "value": "DENIED"
+                  "value": "QUERIED"
                 },
                 {
                   "disabled": true,
@@ -4208,7 +3403,7 @@
                     "type": "text/plain"
                   },
                   "key": "status",
-                  "value": "ENHANCEMENT"
+                  "value": "QUERIED"
                 },
                 {
                   "disabled": true,
@@ -4289,11 +3484,11 @@
                     {
                       "disabled": true,
                       "description": {
-                        "content": "",
+                        "content": " (This can only be one of createdAt,updatedAt,refNumber,status,doctorName,insuranceCompany,tpaName,dateOfAdmission,dateOfDischarge,settlementDate)",
                         "type": "text/plain"
                       },
                       "key": "sortBy",
-                      "value": "<string>"
+                      "value": "createdAt"
                     },
                     {
                       "disabled": true,
@@ -4374,7 +3569,7 @@
                         "type": "text/plain"
                       },
                       "key": "status",
-                      "value": "DENIED"
+                      "value": "QUERIED"
                     },
                     {
                       "disabled": true,
@@ -4383,7 +3578,7 @@
                         "type": "text/plain"
                       },
                       "key": "status",
-                      "value": "ENHANCEMENT"
+                      "value": "QUERIED"
                     },
                     {
                       "disabled": true,
@@ -4474,11 +3669,11 @@
                     {
                       "disabled": true,
                       "description": {
-                        "content": "",
+                        "content": " (This can only be one of createdAt,updatedAt,refNumber,status,doctorName,insuranceCompany,tpaName,dateOfAdmission,dateOfDischarge,settlementDate)",
                         "type": "text/plain"
                       },
                       "key": "sortBy",
-                      "value": "<string>"
+                      "value": "createdAt"
                     },
                     {
                       "disabled": true,
@@ -4559,7 +3754,7 @@
                         "type": "text/plain"
                       },
                       "key": "status",
-                      "value": "DENIED"
+                      "value": "QUERIED"
                     },
                     {
                       "disabled": true,
@@ -4568,7 +3763,7 @@
                         "type": "text/plain"
                       },
                       "key": "status",
-                      "value": "ENHANCEMENT"
+                      "value": "QUERIED"
                     },
                     {
                       "disabled": true,
@@ -4659,11 +3854,11 @@
                     {
                       "disabled": true,
                       "description": {
-                        "content": "",
+                        "content": " (This can only be one of createdAt,updatedAt,refNumber,status,doctorName,insuranceCompany,tpaName,dateOfAdmission,dateOfDischarge,settlementDate)",
                         "type": "text/plain"
                       },
                       "key": "sortBy",
-                      "value": "<string>"
+                      "value": "createdAt"
                     },
                     {
                       "disabled": true,
@@ -4744,7 +3939,7 @@
                         "type": "text/plain"
                       },
                       "key": "status",
-                      "value": "DENIED"
+                      "value": "QUERIED"
                     },
                     {
                       "disabled": true,
@@ -4753,7 +3948,7 @@
                         "type": "text/plain"
                       },
                       "key": "status",
-                      "value": "ENHANCEMENT"
+                      "value": "QUERIED"
                     },
                     {
                       "disabled": true,
@@ -4823,7 +4018,7 @@
           }
         },
         {
-          "id": "b0bf3620-b92d-48d9-94c6-a75f5c51b2a6",
+          "id": "e1346dfd-f2ab-40b9-a283-632158269bd0",
           "name": "Get one insurance request by ref number",
           "request": {
             "name": "Get one insurance request by ref number",
@@ -4986,7 +4181,7 @@
           }
         },
         {
-          "id": "6b134800-3f8e-44c7-a934-2a6c77401afe",
+          "id": "08d111f9-ea93-4f3c-9005-6dcf0e06aab9",
           "name": "Update insurance request by ref number, consider Create schema with all fields as optional.",
           "request": {
             "name": "Update insurance request by ref number, consider Create schema with all fields as optional.",
@@ -5170,71 +4365,6 @@
                 }
               ],
               "body": "{\n  \"message\": \"Assign User first!\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
-            },
-            {
-              "name": "500 claims update date only",
-              "originalRequest": {
-                "name": "Update insurance request by ref number, consider Create schema with all fields as optional.",
-                "description": {
-                  "content": "Update insurance request by ref number, consider Create schema with all fields as optional.",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "claims",
-                    ":refNumber"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "type": "any",
-                      "value": "{{refNumber}}",
-                      "key": "refNumber",
-                      "disabled": false,
-                      "description": {
-                        "content": "(Required) ",
-                        "type": "text/plain"
-                      }
-                    }
-                  ]
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "PATCH",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"status\": \"SETTLED\",\n  \"settlementDate\": \"2026-12-01\"\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "auth": null
-              },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"statusCode\": 500,\n  \"message\": \"Internal server error\"\n}"
             }
           ],
           "event": [
@@ -5253,7 +4383,7 @@
           }
         },
         {
-          "id": "6f2e518c-ed7b-424b-bcc6-0aa0ae1fc76a",
+          "id": "a55cb304-3b89-411b-8600-191c819a203f",
           "name": "Delete insurance request by ref number",
           "request": {
             "name": "Delete insurance request by ref number",
@@ -5348,58 +4478,6 @@
               "body": "{\n  \"id\": \"ab0352d1-7ee2-4c01-a1b6-f345e9560edc\",\n  \"refNumber\": \"CLM-00006\",\n  \"patientId\": \"d0a26e27-fda2-4649-82aa-5d0ee9400c33\",\n  \"description\": null,\n  \"doctorName\": \"Dr. Mehta\",\n  \"isPreAuth\": false,\n  \"insuranceCompany\": \"Star Health\",\n  \"tpaName\": \"Medi Assist\",\n  \"assignedTo\": null,\n  \"status\": \"DRAFT\",\n  \"additionalNotes\": null,\n  \"dischargeSummary\": null,\n  \"settlementSummary\": null,\n  \"settlementAmount\": null,\n  \"actualQuotedAmount\": null,\n  \"createdAt\": \"2026-12-03T15:40:42.065Z\",\n  \"updatedAt\": \"2026-12-03T15:40:42.065Z\",\n  \"totalBill\": null,\n  \"totalApproval\": null,\n  \"transactionId\": null,\n  \"tds\": null,\n  \"deduction\": null,\n  \"settlementDate\": null,\n  \"updatedSettlementDate\": null,\n  \"dateOfAdmission\": null,\n  \"dateOfDischarge\": null,\n  \"diagnosis\": null,\n  \"provisionalAmount\": null\n}"
             },
             {
-              "name": "500 claims delete draft with enhancement",
-              "originalRequest": {
-                "name": "Delete insurance request by ref number",
-                "description": {
-                  "content": "Delete insurance request by ref number",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "claims",
-                    ":refNumber"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "type": "any",
-                      "value": "{{refNumber}}",
-                      "key": "refNumber",
-                      "disabled": false,
-                      "description": {
-                        "content": "(Required) ",
-                        "type": "text/plain"
-                      }
-                    }
-                  ]
-                },
-                "header": [
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "DELETE",
-                "body": {},
-                "auth": null
-              },
-              "status": "Internal Server Error",
-              "code": 500,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"statusCode\": 500,\n  \"message\": \"Internal server error\",\n  \"error\": \"\\nInvalid `this.prisma.insuranceRequest.delete()` invocation in\\nD:\\\\workspace\\\\nextloop\\\\projects\\\\OSpital\\\\codebase\\\\Ospital-BE\\\\dist\\\\src\\\\insurance-requests\\\\insurance-requests.service.js:459:48\\n\\n  456     throw new common_1.BadRequestException(\\\"Claim not found or not a draft claim!\\\");\\n  457 const [delDocuments, delInsuranceRequest] = await this.prisma.$transaction([\\n  458     this.prisma.document.deleteMany({ where: { insuranceRequestId: isStatusClaimDraft.id } }),\\n→ 459     this.prisma.insuranceRequest.delete(\\nForeign key constraint violated on the constraint: `Enhancement_insuranceRequestId_fkey`\",\n  \"path\": \"/v1/claims/CLM-00004\"\n}"
-            },
-            {
               "name": "400 claims delete not draft",
               "originalRequest": {
                 "name": "Delete insurance request by ref number",
@@ -5468,7 +4546,7 @@
           }
         },
         {
-          "id": "1c576348-1829-4f13-bd82-c52f929c72b1",
+          "id": "f6cd7784-1e8a-47d7-b1cd-9a5f88ff4bf7",
           "name": "Assign claim by ref number and assignee id",
           "request": {
             "name": "Assign claim by ref number and assignee id",
@@ -5741,11 +4819,761 @@
       ]
     },
     {
-      "name": "Comments",
+      "name": "5. Enhancements",
       "description": "",
       "item": [
         {
-          "id": "584511ab-e01f-46ff-b095-f8fd4e1cf32c",
+          "id": "0e9c3fc5-d001-4b65-8307-00c1316e36fe",
+          "name": "Create an enhancement",
+          "request": {
+            "name": "Create an enhancement",
+            "description": {
+              "content": "Create an enhancement",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "enhancements"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"numberOfDays\": 3,\n  \"doctorName\": \"Dr. Mehta\",\n  \"notes\": \"Extra 3 days\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"ENHANCEMENT_ESTIMATE\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "name": "201 enhancements create",
+              "originalRequest": {
+                "name": "Create an enhancement",
+                "description": {
+                  "content": "Create an enhancement",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "enhancements"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"numberOfDays\": 3,\n  \"doctorName\": \"Dr. Mehta\",\n  \"notes\": \"Extra 3 days\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"ENHANCEMENT_ESTIMATE\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"ca345c1e-4672-4433-9838-b7fe06f3b1ee\",\n  \"refNumber\": \"CLM-00001\",\n  \"numberofDays\": 3,\n  \"status\": \"PENDING\",\n  \"notes\": \"Extra 3 days\",\n  \"documents\": [\n    {\n      \"id\": \"f61e2513-28ac-444c-b66b-c5227447c541\",\n      \"insuranceRequestId\": \"d75436b0-5acd-4479-b10e-a9e0d4ddf1c4\",\n      \"enhancementId\": \"ca345c1e-4672-4433-9838-b7fe06f3b1ee\",\n      \"fileName\": \"claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp\",\n      \"type\": \"ENHANCEMENT_ESTIMATE\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "400 enhancements create with status",
+              "originalRequest": {
+                "name": "Create an enhancement",
+                "description": {
+                  "content": "Create an enhancement",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "enhancements"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"numberOfDays\": 1,\n  \"status\": \"APPROVED\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"No status are allowed on create!\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "if (pm.response.code < 300) { pm.collectionVariables.set('enhancementId', pm.response.json().id); }"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "2eaf9155-3b06-4b9b-8ecc-72252ef47d6d",
+          "name": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+          "request": {
+            "name": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+            "description": {
+              "content": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "enhancements",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "type": "any",
+                  "value": "{{enhancementId}}",
+                  "key": "id",
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ",
+                    "type": "text/plain"
+                  }
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "name": "200 enhancements update status",
+              "originalRequest": {
+                "name": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+                "description": {
+                  "content": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "enhancements",
+                    ":id"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "type": "any",
+                      "value": "{{enhancementId}}",
+                      "key": "id",
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) ",
+                        "type": "text/plain"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"APPROVED\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"ca345c1e-4672-4433-9838-b7fe06f3b1ee\",\n  \"refNumber\": \"CLM-00001\",\n  \"numberofDays\": 3,\n  \"status\": \"APPROVED\",\n  \"notes\": \"Extra 3 days\"\n}"
+            },
+            {
+              "name": "400 enhancements update invalid status",
+              "originalRequest": {
+                "name": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+                "description": {
+                  "content": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "enhancements",
+                    ":id"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "type": "any",
+                      "value": "{{enhancementId}}",
+                      "key": "id",
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) ",
+                        "type": "text/plain"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"SETTLED\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": [\n    \"SENT_TO_TPA,QUERIED,APPROVED,DENIED are allowed!\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Queries",
+      "description": "",
+      "item": [
+        {
+          "id": "2f634695-f3e6-45b7-95bc-e5ae8c3a247c",
+          "name": "Create a Query",
+          "request": {
+            "name": "Create a Query",
+            "description": {
+              "content": "Create a Query",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "queries"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"notes\": \"Need discharge card\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "name": "201 queries create",
+              "originalRequest": {
+                "name": "Create a Query",
+                "description": {
+                  "content": "Create a Query",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "queries"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"notes\": \"Need discharge card\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"b49df9bb-b4e7-4ff1-a181-8bb7bc4d0c03\",\n  \"refNumber\": \"CLM-00001\",\n  \"notes\": \"Need discharge card\",\n  \"documents\": [\n    {\n      \"id\": \"8c351e38-ae3f-4c92-a63f-8c3ff0aaf5c2\",\n      \"insuranceRequestId\": \"d75436b0-5acd-4479-b10e-a9e0d4ddf1c4\",\n      \"enhancementId\": null,\n      \"fileName\": \"claims/Admin_Scan_088d032d-5d1f-4825-a47a-cc56900af5ff.webp\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "400 queries create resolved on create",
+              "originalRequest": {
+                "name": "Create a Query",
+                "description": {
+                  "content": "Create a Query",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "queries"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"isResolved\": true,\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Resolved details can't be added on create!\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
+                  "if (pm.response.code < 300) { pm.collectionVariables.set('queryId', pm.response.json().id); }"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "08da983f-4d5c-4002-a7e8-e28b9ec4637c",
+          "name": "Update query by uuid, consider Create schema with all fields as optional.",
+          "request": {
+            "name": "Update query by uuid, consider Create schema with all fields as optional.",
+            "description": {
+              "content": "Update query by uuid, consider Create schema with all fields as optional.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "queries",
+                ":id"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "type": "any",
+                  "value": "{{queryId}}",
+                  "key": "id",
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) ",
+                    "type": "text/plain"
+                  }
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"isResolved\": true,\n  \"resolvedRemarks\": \"Card attached\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"DISCHARGE_SUMMARY\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "name": "200 queries update resolve",
+              "originalRequest": {
+                "name": "Update query by uuid, consider Create schema with all fields as optional.",
+                "description": {
+                  "content": "Update query by uuid, consider Create schema with all fields as optional.",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "queries",
+                    ":id"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "type": "any",
+                      "value": "{{queryId}}",
+                      "key": "id",
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) ",
+                        "type": "text/plain"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"isResolved\": true,\n  \"resolvedRemarks\": \"Card attached\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"DISCHARGE_SUMMARY\"\n    }\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"id\": \"b49df9bb-b4e7-4ff1-a181-8bb7bc4d0c03\",\n  \"refNumber\": \"CLM-00001\",\n  \"notes\": \"Need discharge card\",\n  \"documents\": [\n    {\n      \"id\": \"b9592bad-5734-4137-85f8-ff03a93bfa88\",\n      \"insuranceRequestId\": \"d75436b0-5acd-4479-b10e-a9e0d4ddf1c4\",\n      \"enhancementId\": null,\n      \"fileName\": \"claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\",\n      \"type\": \"DISCHARGE_SUMMARY\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "400 queries update other hospital",
+              "originalRequest": {
+                "name": "Update query by uuid, consider Create schema with all fields as optional.",
+                "description": {
+                  "content": "Update query by uuid, consider Create schema with all fields as optional.",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "queries",
+                    ":id"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": [
+                    {
+                      "type": "any",
+                      "value": "{{queryId}}",
+                      "key": "id",
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) ",
+                        "type": "text/plain"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"notes\": \"x\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Invalid query ID\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Comments",
+      "description": "",
+      "item": [
+        {
+          "id": "0b606368-23c9-4c21-b154-6f584da1e2b7",
           "name": "Create a comment",
           "request": {
             "name": "Create a comment",
@@ -5911,7 +5739,7 @@
           }
         },
         {
-          "id": "14898824-8d41-4327-8a36-1faab4fcd1f6",
+          "id": "ad49113c-889f-41ce-8898-ffde2fdf1497",
           "name": "Find all comments (with filters & pagination)",
           "request": {
             "name": "Find all comments (with filters & pagination)",
@@ -6311,7 +6139,7 @@
           }
         },
         {
-          "id": "7b8a214e-93f3-481c-89a6-8fff7e9defbb",
+          "id": "e8e5e267-39d7-442d-a07b-dda902227b9c",
           "name": "Mark all unread comments from a hospital as read",
           "request": {
             "name": "Mark all unread comments from a hospital as read",
@@ -6530,7 +6358,7 @@
           }
         },
         {
-          "id": "2a5255b0-fff9-4040-818c-57369976f6bf",
+          "id": "3cea7ce0-11b3-4885-af62-6385b89caf68",
           "name": "Get unread counts on manager chats",
           "request": {
             "name": "Get unread counts on manager chats",
@@ -6660,7 +6488,7 @@
           }
         },
         {
-          "id": "a04dd6a5-1e4e-4692-b59d-c6bc5f2d7fff",
+          "id": "acbdbc5e-9b18-49aa-9a00-3801a3f6da83",
           "name": "Get all active chats",
           "request": {
             "name": "Get all active chats",
@@ -6790,7 +6618,7 @@
           }
         },
         {
-          "id": "61ee86db-24d0-42ae-8ffd-f89aa90d2c05",
+          "id": "27b780b2-1b0b-4839-9b53-2cdee02312c7",
           "name": "Mark comments as read based on user role and claim",
           "request": {
             "name": "Mark comments as read based on user role and claim",
@@ -6928,11 +6756,475 @@
       ]
     },
     {
-      "name": "Dashboard",
+      "name": "8. Notifications",
       "description": "",
       "item": [
         {
-          "id": "8e743afb-ddcb-482c-a838-51255a911d63",
+          "id": "cc8a0558-f269-4c96-a2a1-e305efa84e43",
+          "name": "Get paginated list of notifications",
+          "request": {
+            "name": "Get paginated list of notifications",
+            "description": {
+              "content": "Get paginated list of notifications",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "notifications"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "skip",
+                  "value": "<number>"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "take",
+                  "value": "<number>"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": " (This can only be one of createdAt,message,isRead)",
+                    "type": "text/plain"
+                  },
+                  "key": "sortBy",
+                  "value": "createdAt"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "cursor",
+                  "value": "<string>"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": " (This can only be one of asc,desc)",
+                    "type": "text/plain"
+                  },
+                  "key": "sortOrder",
+                  "value": "desc"
+                },
+                {
+                  "disabled": true,
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "isRead",
+                  "value": "<string>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "name": "200 notifications list admin",
+              "originalRequest": {
+                "name": "Get paginated list of notifications",
+                "description": {
+                  "content": "Get paginated list of notifications",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "notifications"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "skip",
+                      "value": "<number>"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "take",
+                      "value": "<number>"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": " (This can only be one of createdAt,message,isRead)",
+                        "type": "text/plain"
+                      },
+                      "key": "sortBy",
+                      "value": "createdAt"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "cursor",
+                      "value": "<string>"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": " (This can only be one of asc,desc)",
+                        "type": "text/plain"
+                      },
+                      "key": "sortOrder",
+                      "value": "desc"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "isRead",
+                      "value": "<string>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {},
+                "auth": null
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"total\": 20,\n  \"data\": [\n    {\n      \"id\": \"86c12e2a-30c2-43b2-aa6d-df3987984f8e\",\n      \"userId\": \"5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323\",\n      \"message\": \"Larisha Hospital has marked enhancement query as resolved for claim CLM-00001\",\n      \"isRead\": false,\n      \"createdAt\": \"2026-12-03T15:40:41.319Z\"\n    }\n  ]\n}"
+            },
+            {
+              "name": "400 notifications list bad isRead",
+              "originalRequest": {
+                "name": "Get paginated list of notifications",
+                "description": {
+                  "content": "Get paginated list of notifications",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "notifications"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "skip",
+                      "value": "<number>"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "take",
+                      "value": "<number>"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": " (This can only be one of createdAt,message,isRead)",
+                        "type": "text/plain"
+                      },
+                      "key": "sortBy",
+                      "value": "createdAt"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "cursor",
+                      "value": "<string>"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": " (This can only be one of asc,desc)",
+                        "type": "text/plain"
+                      },
+                      "key": "sortOrder",
+                      "value": "desc"
+                    },
+                    {
+                      "disabled": true,
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "isRead",
+                      "value": "<string>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {},
+                "auth": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": [\n    \"isRead must be a boolean string\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "f74090b9-9fd7-4ded-9e6c-88afb4b6baaa",
+          "name": "Update notification by isRead",
+          "request": {
+            "name": "Update notification by isRead",
+            "description": {
+              "content": "Update notification by isRead",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "notifications"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"markAllRead\": false,\n  \"batchRead\": [\n    \"86c12e2a-30c2-43b2-aa6d-df3987984f8e\",\n    \"0705b264-fc7a-4f2e-bb4f-4bc04b425d49\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "name": "200 notifications mark batch",
+              "originalRequest": {
+                "name": "Update notification by isRead",
+                "description": {
+                  "content": "Update notification by isRead",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "notifications"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"markAllRead\": false,\n  \"batchRead\": [\n    \"86c12e2a-30c2-43b2-aa6d-df3987984f8e\",\n    \"0705b264-fc7a-4f2e-bb4f-4bc04b425d49\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"count\": 2\n}"
+            },
+            {
+              "name": "400 notifications mark batch empty",
+              "originalRequest": {
+                "name": "Update notification by isRead",
+                "description": {
+                  "content": "Update notification by isRead",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "notifications"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "PATCH",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"markAllRead\": false,\n  \"batchRead\": []\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": [\n    \"batchRead should not be empty\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Dashboard",
+      "description": "",
+      "item": [
+        {
+          "id": "2e04fb78-aa8e-4773-8829-6c484a3cc581",
           "name": "Get dashboard data based on user role and date range",
           "request": {
             "name": "Get dashboard data based on user role and date range",
@@ -7145,22 +7437,23 @@
       ]
     },
     {
-      "name": "Enhancements",
+      "name": "10. File",
       "description": "",
       "item": [
         {
-          "id": "930d591f-3870-46f5-ad53-47070e4d89ad",
-          "name": "Create an enhancement",
+          "id": "1efda235-4146-4a9b-8867-d1a0ba54551b",
+          "name": "Upload a single file",
           "request": {
-            "name": "Create an enhancement",
+            "name": "Upload a single file",
             "description": {
-              "content": "Create an enhancement",
+              "content": "Upload a single file",
               "type": "text/plain"
             },
             "url": {
               "path": [
                 "v1",
-                "enhancements"
+                "file",
+                "upload"
               ],
               "host": [
                 "{{baseUrl}}"
@@ -7171,7 +7464,7 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "multipart/form-data"
               },
               {
                 "key": "Accept",
@@ -7180,30 +7473,43 @@
             ],
             "method": "POST",
             "body": {
-              "mode": "raw",
-              "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"numberOfDays\": 3,\n  \"doctorName\": \"Dr. Mehta\",\n  \"notes\": \"Extra 3 days\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"ENHANCEMENT_ESTIMATE\"\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "headerFamily": "json",
-                  "language": "json"
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "file",
+                  "type": "file"
+                },
+                {
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "folder",
+                  "value": "claims",
+                  "type": "text"
                 }
-              }
+              ]
             },
             "auth": null
           },
           "response": [
             {
-              "name": "201 enhancements create",
+              "name": "201 file upload png claims",
               "originalRequest": {
-                "name": "Create an enhancement",
+                "name": "Upload a single file",
                 "description": {
-                  "content": "Create an enhancement",
+                  "content": "Upload a single file",
                   "type": "text/plain"
                 },
                 "url": {
                   "path": [
                     "v1",
-                    "enhancements"
+                    "file",
+                    "upload"
                   ],
                   "host": [
                     "{{baseUrl}}"
@@ -7214,7 +7520,7 @@
                 "header": [
                   {
                     "key": "Content-Type",
-                    "value": "application/json"
+                    "value": "multipart/form-data"
                   },
                   {
                     "key": "Accept",
@@ -7223,14 +7529,26 @@
                 ],
                 "method": "POST",
                 "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"numberOfDays\": 3,\n  \"doctorName\": \"Dr. Mehta\",\n  \"notes\": \"Extra 3 days\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"ENHANCEMENT_ESTIMATE\"\n    }\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "file",
+                      "type": "file"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "folder",
+                      "value": "claims",
+                      "type": "text"
                     }
-                  }
+                  ]
                 },
                 "auth": null
               },
@@ -7243,20 +7561,21 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"ca345c1e-4672-4433-9838-b7fe06f3b1ee\",\n  \"refNumber\": \"CLM-00001\",\n  \"numberofDays\": 3,\n  \"status\": \"PENDING\",\n  \"notes\": \"Extra 3 days\",\n  \"documents\": [\n    {\n      \"id\": \"f61e2513-28ac-444c-b66b-c5227447c541\",\n      \"insuranceRequestId\": \"d75436b0-5acd-4479-b10e-a9e0d4ddf1c4\",\n      \"enhancementId\": \"ca345c1e-4672-4433-9838-b7fe06f3b1ee\",\n      \"fileName\": \"claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp\",\n      \"type\": \"ENHANCEMENT_ESTIMATE\"\n    }\n  ]\n}"
+              "body": "{\n  \"key\": \"claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp\"\n}"
             },
             {
-              "name": "400 enhancements create with status",
+              "name": "400 file upload bad folder",
               "originalRequest": {
-                "name": "Create an enhancement",
+                "name": "Upload a single file",
                 "description": {
-                  "content": "Create an enhancement",
+                  "content": "Upload a single file",
                   "type": "text/plain"
                 },
                 "url": {
                   "path": [
                     "v1",
-                    "enhancements"
+                    "file",
+                    "upload"
                   ],
                   "host": [
                     "{{baseUrl}}"
@@ -7267,7 +7586,7 @@
                 "header": [
                   {
                     "key": "Content-Type",
-                    "value": "application/json"
+                    "value": "multipart/form-data"
                   },
                   {
                     "key": "Accept",
@@ -7276,14 +7595,26 @@
                 ],
                 "method": "POST",
                 "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"numberOfDays\": 1,\n  \"status\": \"APPROVED\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "file",
+                      "type": "file"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "folder",
+                      "value": "claims",
+                      "type": "text"
                     }
-                  }
+                  ]
                 },
                 "auth": null
               },
@@ -7296,20 +7627,21 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": \"No status are allowed on create!\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+              "body": "{\n  \"message\": \"Invalid folder. Only \\\"profiles\\\", \\\"claims\\\" or \\\"hospitals\\\" allowed.\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
             },
             {
-              "name": "500 enhancements create on draft claim",
+              "name": "413 file upload too large",
               "originalRequest": {
-                "name": "Create an enhancement",
+                "name": "Upload a single file",
                 "description": {
-                  "content": "Create an enhancement",
+                  "content": "Upload a single file",
                   "type": "text/plain"
                 },
                 "url": {
                   "path": [
                     "v1",
-                    "enhancements"
+                    "file",
+                    "upload"
                   ],
                   "host": [
                     "{{baseUrl}}"
@@ -7320,7 +7652,7 @@
                 "header": [
                   {
                     "key": "Content-Type",
-                    "value": "application/json"
+                    "value": "multipart/form-data"
                   },
                   {
                     "key": "Accept",
@@ -7329,19 +7661,31 @@
                 ],
                 "method": "POST",
                 "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"numberOfDays\": 2,\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"ENHANCEMENT_ESTIMATE\"\n    }\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "file",
+                      "type": "file"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "folder",
+                      "value": "claims",
+                      "type": "text"
                     }
-                  }
+                  ]
                 },
                 "auth": null
               },
-              "status": "Internal Server Error",
-              "code": 500,
+              "status": "Payload Too Large",
+              "code": 413,
               "_postman_previewlanguage": "json",
               "header": [
                 {
@@ -7349,7 +7693,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"statusCode\": 500,\n  \"message\": \"Internal server error\"\n}"
+              "body": "{\n  \"message\": \"File too large\",\n  \"error\": \"Payload Too Large\",\n  \"statusCode\": 413\n}"
             }
           ],
           "event": [
@@ -7359,7 +7703,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "if (pm.response.code < 300) { pm.collectionVariables.set('enhancementId', pm.response.json().id); }"
+                  "if (pm.response.code < 300) { pm.collectionVariables.set('fileKey', pm.response.json().key); }"
                 ]
               }
             }
@@ -7369,226 +7713,19 @@
           }
         },
         {
-          "id": "92a066f8-9632-4a44-b620-39dbea969cee",
-          "name": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+          "id": "2da9c9b2-4772-475b-8a91-dcf203f30ae3",
+          "name": "Upload multiple files (max 6)",
           "request": {
-            "name": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+            "name": "Upload multiple files (max 6)",
             "description": {
-              "content": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
+              "content": "Upload multiple files (max 6)",
               "type": "text/plain"
             },
             "url": {
               "path": [
                 "v1",
-                "enhancements",
-                ":id"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "type": "any",
-                  "value": "{{enhancementId}}",
-                  "key": "id",
-                  "disabled": false,
-                  "description": {
-                    "content": "(Required) ",
-                    "type": "text/plain"
-                  }
-                }
-              ]
-            },
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "method": "PATCH",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"APPROVED\"\n}",
-              "options": {
-                "raw": {
-                  "headerFamily": "json",
-                  "language": "json"
-                }
-              }
-            },
-            "auth": null
-          },
-          "response": [
-            {
-              "name": "200 enhancements update status",
-              "originalRequest": {
-                "name": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
-                "description": {
-                  "content": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "enhancements",
-                    ":id"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "type": "any",
-                      "value": "{{enhancementId}}",
-                      "key": "id",
-                      "disabled": false,
-                      "description": {
-                        "content": "(Required) ",
-                        "type": "text/plain"
-                      }
-                    }
-                  ]
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "PATCH",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"status\": \"APPROVED\"\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "auth": null
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"id\": \"ca345c1e-4672-4433-9838-b7fe06f3b1ee\",\n  \"refNumber\": \"CLM-00001\",\n  \"numberofDays\": 3,\n  \"status\": \"APPROVED\",\n  \"notes\": \"Extra 3 days\"\n}"
-            },
-            {
-              "name": "400 enhancements update invalid status",
-              "originalRequest": {
-                "name": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
-                "description": {
-                  "content": "Update an enhancement by uuid, consider Create schema with all fields as optional.",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "enhancements",
-                    ":id"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "type": "any",
-                      "value": "{{enhancementId}}",
-                      "key": "id",
-                      "disabled": false,
-                      "description": {
-                        "content": "(Required) ",
-                        "type": "text/plain"
-                      }
-                    }
-                  ]
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "PATCH",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"status\": \"SETTLED\"\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "auth": null
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"message\": [\n    \"SENT_TO_TPA,QUERIED,APPROVED,DENIED are allowed!\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
-            }
-          ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
-                ]
-              }
-            }
-          ],
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "Queries",
-      "description": "",
-      "item": [
-        {
-          "id": "364612db-0679-4888-b395-c444b23e9766",
-          "name": "Create a Query",
-          "request": {
-            "name": "Create a Query",
-            "description": {
-              "content": "Create a Query",
-              "type": "text/plain"
-            },
-            "url": {
-              "path": [
-                "v1",
-                "queries"
+                "file",
+                "bulkUpload"
               ],
               "host": [
                 "{{baseUrl}}"
@@ -7599,7 +7736,7 @@
             "header": [
               {
                 "key": "Content-Type",
-                "value": "application/json"
+                "value": "multipart/form-data"
               },
               {
                 "key": "Accept",
@@ -7608,30 +7745,44 @@
             ],
             "method": "POST",
             "body": {
-              "mode": "raw",
-              "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"notes\": \"Need discharge card\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "headerFamily": "json",
-                  "language": "json"
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "files",
+                  "value": "<binary>,<binary>",
+                  "type": "text"
+                },
+                {
+                  "description": {
+                    "content": "",
+                    "type": "text/plain"
+                  },
+                  "key": "folder",
+                  "value": "hospitals",
+                  "type": "text"
                 }
-              }
+              ]
             },
             "auth": null
           },
           "response": [
             {
-              "name": "201 queries create",
+              "name": "201 file bulk upload two",
               "originalRequest": {
-                "name": "Create a Query",
+                "name": "Upload multiple files (max 6)",
                 "description": {
-                  "content": "Create a Query",
+                  "content": "Upload multiple files (max 6)",
                   "type": "text/plain"
                 },
                 "url": {
                   "path": [
                     "v1",
-                    "queries"
+                    "file",
+                    "bulkUpload"
                   ],
                   "host": [
                     "{{baseUrl}}"
@@ -7642,7 +7793,7 @@
                 "header": [
                   {
                     "key": "Content-Type",
-                    "value": "application/json"
+                    "value": "multipart/form-data"
                   },
                   {
                     "key": "Accept",
@@ -7651,14 +7802,27 @@
                 ],
                 "method": "POST",
                 "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"notes\": \"Need discharge card\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "files",
+                      "value": "<binary>,<binary>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "folder",
+                      "value": "hospitals",
+                      "type": "text"
                     }
-                  }
+                  ]
                 },
                 "auth": null
               },
@@ -7671,20 +7835,21 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": \"b49df9bb-b4e7-4ff1-a181-8bb7bc4d0c03\",\n  \"refNumber\": \"CLM-00001\",\n  \"notes\": \"Need discharge card\",\n  \"documents\": [\n    {\n      \"id\": \"8c351e38-ae3f-4c92-a63f-8c3ff0aaf5c2\",\n      \"insuranceRequestId\": \"d75436b0-5acd-4479-b10e-a9e0d4ddf1c4\",\n      \"enhancementId\": null,\n      \"fileName\": \"claims/Admin_Scan_088d032d-5d1f-4825-a47a-cc56900af5ff.webp\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}"
+              "body": "[\n  {\n    \"key\": \"claims/b1_5f3bfe7f-0a77-452f-895c-a907c56c08aa.webp\"\n  }\n]"
             },
             {
-              "name": "400 queries create resolved on create",
+              "name": "400 file bulk upload seven",
               "originalRequest": {
-                "name": "Create a Query",
+                "name": "Upload multiple files (max 6)",
                 "description": {
-                  "content": "Create a Query",
+                  "content": "Upload multiple files (max 6)",
                   "type": "text/plain"
                 },
                 "url": {
                   "path": [
                     "v1",
-                    "queries"
+                    "file",
+                    "bulkUpload"
                   ],
                   "host": [
                     "{{baseUrl}}"
@@ -7695,7 +7860,7 @@
                 "header": [
                   {
                     "key": "Content-Type",
-                    "value": "application/json"
+                    "value": "multipart/form-data"
                   },
                   {
                     "key": "Accept",
@@ -7704,14 +7869,27 @@
                 ],
                 "method": "POST",
                 "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"insuranceRequestId\": \"{{claimId}}\",\n  \"isResolved\": true,\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"OTHER\"\n    }\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "files",
+                      "value": "<binary>,<binary>",
+                      "type": "text"
+                    },
+                    {
+                      "description": {
+                        "content": "",
+                        "type": "text/plain"
+                      },
+                      "key": "folder",
+                      "value": "hospitals",
+                      "type": "text"
                     }
-                  }
+                  ]
                 },
                 "auth": null
               },
@@ -7724,7 +7902,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": \"Resolved details can't be added on create!\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+              "body": "{\n  \"message\": \"Too many files\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
             }
           ],
           "event": [
@@ -7734,7 +7912,7 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));",
-                  "if (pm.response.code < 300) { pm.collectionVariables.set('queryId', pm.response.json().id); }"
+                  "if (pm.response.code < 300) { pm.collectionVariables.set('fileKey', pm.response.json()[0].key); }"
                 ]
               }
             }
@@ -7744,284 +7922,32 @@
           }
         },
         {
-          "id": "f1d848ed-c028-4e57-bc32-371d18cddfb4",
-          "name": "Update query by uuid, consider Create schema with all fields as optional.",
+          "id": "07cdc1f8-e0c9-44eb-bc1d-6f8cd647c6b2",
+          "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
           "request": {
-            "name": "Update query by uuid, consider Create schema with all fields as optional.",
+            "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
             "description": {
-              "content": "Update query by uuid, consider Create schema with all fields as optional.",
+              "content": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
               "type": "text/plain"
             },
             "url": {
               "path": [
                 "v1",
-                "queries",
-                ":id"
-              ],
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "query": [],
-              "variable": [
-                {
-                  "type": "any",
-                  "value": "{{queryId}}",
-                  "key": "id",
-                  "disabled": false,
-                  "description": {
-                    "content": "(Required) ",
-                    "type": "text/plain"
-                  }
-                }
-              ]
-            },
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              },
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "method": "PATCH",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"isResolved\": true,\n  \"resolvedRemarks\": \"Card attached\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"DISCHARGE_SUMMARY\"\n    }\n  ]\n}",
-              "options": {
-                "raw": {
-                  "headerFamily": "json",
-                  "language": "json"
-                }
-              }
-            },
-            "auth": null
-          },
-          "response": [
-            {
-              "name": "200 queries update resolve",
-              "originalRequest": {
-                "name": "Update query by uuid, consider Create schema with all fields as optional.",
-                "description": {
-                  "content": "Update query by uuid, consider Create schema with all fields as optional.",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "queries",
-                    ":id"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "type": "any",
-                      "value": "{{queryId}}",
-                      "key": "id",
-                      "disabled": false,
-                      "description": {
-                        "content": "(Required) ",
-                        "type": "text/plain"
-                      }
-                    }
-                  ]
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "PATCH",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"isResolved\": true,\n  \"resolvedRemarks\": \"Card attached\",\n  \"documents\": [\n    {\n      \"fileName\": \"{{fileKey}}\",\n      \"type\": \"DISCHARGE_SUMMARY\"\n    }\n  ]\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "auth": null
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"id\": \"b49df9bb-b4e7-4ff1-a181-8bb7bc4d0c03\",\n  \"refNumber\": \"CLM-00001\",\n  \"notes\": \"Need discharge card\",\n  \"documents\": [\n    {\n      \"id\": \"b9592bad-5734-4137-85f8-ff03a93bfa88\",\n      \"insuranceRequestId\": \"d75436b0-5acd-4479-b10e-a9e0d4ddf1c4\",\n      \"enhancementId\": null,\n      \"fileName\": \"claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\",\n      \"type\": \"DISCHARGE_SUMMARY\"\n    }\n  ]\n}"
-            },
-            {
-              "name": "400 queries update other hospital",
-              "originalRequest": {
-                "name": "Update query by uuid, consider Create schema with all fields as optional.",
-                "description": {
-                  "content": "Update query by uuid, consider Create schema with all fields as optional.",
-                  "type": "text/plain"
-                },
-                "url": {
-                  "path": [
-                    "v1",
-                    "queries",
-                    ":id"
-                  ],
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "query": [],
-                  "variable": [
-                    {
-                      "type": "any",
-                      "value": "{{queryId}}",
-                      "key": "id",
-                      "disabled": false,
-                      "description": {
-                        "content": "(Required) ",
-                        "type": "text/plain"
-                      }
-                    }
-                  ]
-                },
-                "header": [
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json"
-                  },
-                  {
-                    "key": "Accept",
-                    "value": "application/json"
-                  }
-                ],
-                "method": "PATCH",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"notes\": \"x\"\n}",
-                  "options": {
-                    "raw": {
-                      "headerFamily": "json",
-                      "language": "json"
-                    }
-                  }
-                },
-                "auth": null
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"message\": \"Invalid query ID\",\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
-            }
-          ],
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
-                ]
-              }
-            }
-          ],
-          "protocolProfileBehavior": {
-            "disableBodyPruning": true
-          }
-        }
-      ]
-    },
-    {
-      "name": "Notifications",
-      "description": "",
-      "item": [
-        {
-          "id": "83e6a086-11aa-494c-899d-f4d45a37deaa",
-          "name": "Get paginated list of notifications",
-          "request": {
-            "name": "Get paginated list of notifications",
-            "description": {
-              "content": "Get paginated list of notifications",
-              "type": "text/plain"
-            },
-            "url": {
-              "path": [
-                "v1",
-                "notifications"
+                "file",
+                "download-url"
               ],
               "host": [
                 "{{baseUrl}}"
               ],
               "query": [
                 {
-                  "disabled": true,
+                  "disabled": false,
                   "description": {
-                    "content": "",
+                    "content": "(Required) Stored file key of a claim document",
                     "type": "text/plain"
                   },
-                  "key": "skip",
-                  "value": "<number>"
-                },
-                {
-                  "disabled": true,
-                  "description": {
-                    "content": "",
-                    "type": "text/plain"
-                  },
-                  "key": "take",
-                  "value": "<number>"
-                },
-                {
-                  "disabled": true,
-                  "description": {
-                    "content": "",
-                    "type": "text/plain"
-                  },
-                  "key": "sortBy",
-                  "value": "<string>"
-                },
-                {
-                  "disabled": true,
-                  "description": {
-                    "content": "",
-                    "type": "text/plain"
-                  },
-                  "key": "cursor",
-                  "value": "<string>"
-                },
-                {
-                  "disabled": true,
-                  "description": {
-                    "content": " (This can only be one of asc,desc)",
-                    "type": "text/plain"
-                  },
-                  "key": "sortOrder",
-                  "value": "desc"
-                },
-                {
-                  "disabled": true,
-                  "description": {
-                    "content": "",
-                    "type": "text/plain"
-                  },
-                  "key": "isRead",
-                  "value": "<string>"
+                  "key": "key",
+                  "value": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp"
                 }
               ],
               "variable": []
@@ -8038,75 +7964,31 @@
           },
           "response": [
             {
-              "name": "200 notifications list admin",
+              "name": "200 file download url own",
               "originalRequest": {
-                "name": "Get paginated list of notifications",
+                "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
                 "description": {
-                  "content": "Get paginated list of notifications",
+                  "content": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
                   "type": "text/plain"
                 },
                 "url": {
                   "path": [
                     "v1",
-                    "notifications"
+                    "file",
+                    "download-url"
                   ],
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "query": [
                     {
-                      "disabled": true,
+                      "disabled": false,
                       "description": {
-                        "content": "",
+                        "content": "(Required) Stored file key of a claim document",
                         "type": "text/plain"
                       },
-                      "key": "skip",
-                      "value": "<number>"
-                    },
-                    {
-                      "disabled": true,
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "take",
-                      "value": "<number>"
-                    },
-                    {
-                      "disabled": true,
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "sortBy",
-                      "value": "<string>"
-                    },
-                    {
-                      "disabled": true,
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "cursor",
-                      "value": "<string>"
-                    },
-                    {
-                      "disabled": true,
-                      "description": {
-                        "content": " (This can only be one of asc,desc)",
-                        "type": "text/plain"
-                      },
-                      "key": "sortOrder",
-                      "value": "desc"
-                    },
-                    {
-                      "disabled": true,
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "isRead",
-                      "value": "<string>"
+                      "key": "key",
+                      "value": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp"
                     }
                   ],
                   "variable": []
@@ -8130,78 +8012,85 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"total\": 20,\n  \"data\": [\n    {\n      \"id\": \"86c12e2a-30c2-43b2-aa6d-df3987984f8e\",\n      \"userId\": \"5f4c13cf-bf9f-4e86-b0f2-bf062dfb5323\",\n      \"message\": \"Larisha Hospital has marked enhancement query as resolved for claim CLM-00001\",\n      \"isRead\": false,\n      \"createdAt\": \"2026-12-03T15:40:41.319Z\"\n    }\n  ]\n}"
+              "body": "{\n  \"url\": \"http://localhost:9090/larisha-test/claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261203%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20261203T154041Z&X-Amz-Expires=300&X-Amz-Signature=3db315b396770a013821044598644df9577a592738a61a784f30581d17f2111e&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22Scan_One.webp%22%3B%20filename%2A%3DUTF-8%27%27Scan_One.webp&x-amz-checksum-mode=ENABLED&x-id=GetObject\",\n  \"fileName\": \"Scan_One.webp\"\n}"
             },
             {
-              "name": "400 notifications list bad isRead",
+              "name": "404 file download url other hospital",
               "originalRequest": {
-                "name": "Get paginated list of notifications",
+                "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
                 "description": {
-                  "content": "Get paginated list of notifications",
+                  "content": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
                   "type": "text/plain"
                 },
                 "url": {
                   "path": [
                     "v1",
-                    "notifications"
+                    "file",
+                    "download-url"
                   ],
                   "host": [
                     "{{baseUrl}}"
                   ],
                   "query": [
                     {
-                      "disabled": true,
+                      "disabled": false,
                       "description": {
-                        "content": "",
+                        "content": "(Required) Stored file key of a claim document",
                         "type": "text/plain"
                       },
-                      "key": "skip",
-                      "value": "<number>"
-                    },
+                      "key": "key",
+                      "value": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET",
+                "body": {},
+                "auth": null
+              },
+              "status": "Not Found",
+              "code": 404,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Document not found\",\n  \"error\": \"Not Found\",\n  \"statusCode\": 404\n}"
+            },
+            {
+              "name": "400 file download url missing key",
+              "originalRequest": {
+                "name": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
+                "description": {
+                  "content": "Get a short-lived link that downloads a claim document (caller must be able to see the claim)",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "file",
+                    "download-url"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
                     {
-                      "disabled": true,
+                      "disabled": false,
                       "description": {
-                        "content": "",
+                        "content": "(Required) Stored file key of a claim document",
                         "type": "text/plain"
                       },
-                      "key": "take",
-                      "value": "<number>"
-                    },
-                    {
-                      "disabled": true,
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "sortBy",
-                      "value": "<string>"
-                    },
-                    {
-                      "disabled": true,
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "cursor",
-                      "value": "<string>"
-                    },
-                    {
-                      "disabled": true,
-                      "description": {
-                        "content": " (This can only be one of asc,desc)",
-                        "type": "text/plain"
-                      },
-                      "key": "sortOrder",
-                      "value": "desc"
-                    },
-                    {
-                      "disabled": true,
-                      "description": {
-                        "content": "",
-                        "type": "text/plain"
-                      },
-                      "key": "isRead",
-                      "value": "<string>"
+                      "key": "key",
+                      "value": "claims/Scan_One_1ac74f03-1656-4a3a-8251-61936ac7925f.webp"
                     }
                   ],
                   "variable": []
@@ -8225,7 +8114,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": [\n    \"isRead must be a boolean string\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+              "body": "{\n  \"message\": [\n    \"key must be shorter than or equal to 512 characters\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
             }
           ],
           "event": [
@@ -8244,18 +8133,19 @@
           }
         },
         {
-          "id": "77b07268-a047-4cbc-addd-21f7c8c2f63e",
-          "name": "Update notification by isRead",
+          "id": "39a55d5f-1efb-4cd7-ac7e-92ca63ec602f",
+          "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
           "request": {
-            "name": "Update notification by isRead",
+            "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
             "description": {
-              "content": "Update notification by isRead",
+              "content": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
               "type": "text/plain"
             },
             "url": {
               "path": [
                 "v1",
-                "notifications"
+                "file",
+                "bulkDelete"
               ],
               "host": [
                 "{{baseUrl}}"
@@ -8273,10 +8163,10 @@
                 "value": "application/json"
               }
             ],
-            "method": "PATCH",
+            "method": "DELETE",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"markAllRead\": false,\n  \"batchRead\": [\n    \"86c12e2a-30c2-43b2-aa6d-df3987984f8e\",\n    \"0705b264-fc7a-4f2e-bb4f-4bc04b425d49\"\n  ]\n}",
+              "raw": "{\n  \"fileNames\": [\n    \"claims/report_54d33c01-94e4-4669-a175-99d361f449d0.xlsx\"\n  ]\n}",
               "options": {
                 "raw": {
                   "headerFamily": "json",
@@ -8288,17 +8178,18 @@
           },
           "response": [
             {
-              "name": "200 notifications mark batch",
+              "name": "200 file bulk delete own",
               "originalRequest": {
-                "name": "Update notification by isRead",
+                "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
                 "description": {
-                  "content": "Update notification by isRead",
+                  "content": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
                   "type": "text/plain"
                 },
                 "url": {
                   "path": [
                     "v1",
-                    "notifications"
+                    "file",
+                    "bulkDelete"
                   ],
                   "host": [
                     "{{baseUrl}}"
@@ -8316,10 +8207,10 @@
                     "value": "application/json"
                   }
                 ],
-                "method": "PATCH",
+                "method": "DELETE",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"markAllRead\": false,\n  \"batchRead\": [\n    \"86c12e2a-30c2-43b2-aa6d-df3987984f8e\",\n    \"0705b264-fc7a-4f2e-bb4f-4bc04b425d49\"\n  ]\n}",
+                  "raw": "{\n  \"fileNames\": [\n    \"claims/report_54d33c01-94e4-4669-a175-99d361f449d0.xlsx\"\n  ]\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -8338,20 +8229,21 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"count\": 2\n}"
+              "body": "{\n  \"deletedFiles\": [\n    \"claims/report_5c2f0a3e-8f0e-4c6e-9d51-0d7a1d6a7e11.pdf\"\n  ]\n}"
             },
             {
-              "name": "400 notifications mark batch empty",
+              "name": "403 file bulk delete other hospital",
               "originalRequest": {
-                "name": "Update notification by isRead",
+                "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
                 "description": {
-                  "content": "Update notification by isRead",
+                  "content": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
                   "type": "text/plain"
                 },
                 "url": {
                   "path": [
                     "v1",
-                    "notifications"
+                    "file",
+                    "bulkDelete"
                   ],
                   "host": [
                     "{{baseUrl}}"
@@ -8369,10 +8261,64 @@
                     "value": "application/json"
                   }
                 ],
-                "method": "PATCH",
+                "method": "DELETE",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"markAllRead\": false,\n  \"batchRead\": []\n}",
+                  "raw": "{\n  \"fileNames\": [\n    \"claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\"\n  ]\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": null
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"message\": \"Not allowed to delete file: claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\",\n  \"error\": \"Forbidden\",\n  \"statusCode\": 403\n}"
+            },
+            {
+              "name": "400 file bulk delete duplicates",
+              "originalRequest": {
+                "name": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
+                "description": {
+                  "content": "Delete multiple files by file name; non-admins can only delete their own hospital's files",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "v1",
+                    "file",
+                    "bulkDelete"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "DELETE",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fileNames\": [\n    \"claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\",\n    \"claims/discharge_summary_518f0d08-26a4-45ed-a7ff-e80763226058.pdf\"\n  ]\n}",
                   "options": {
                     "raw": {
                       "headerFamily": "json",
@@ -8391,7 +8337,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"message\": [\n    \"batchRead should not be empty\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
+              "body": "{\n  \"message\": [\n    \"Duplicate file names are not allowed.\"\n  ],\n  \"error\": \"Bad Request\",\n  \"statusCode\": 400\n}"
             }
           ],
           "event": [
@@ -8412,11 +8358,11 @@
       ]
     },
     {
-      "name": "Leads",
+      "name": "11. Leads",
       "description": "",
       "item": [
         {
-          "id": "21f8529d-60d8-4b12-998d-47281b084bb8",
+          "id": "6ed5ccd6-0ba2-4b52-a69b-f527225770b9",
           "name": "Create a lead from the website contact form",
           "request": {
             "name": "Create a lead from the website contact form",
@@ -8680,7 +8626,7 @@
           }
         },
         {
-          "id": "a7ee3815-1e21-4b4f-a50a-9960f0e0fdb4",
+          "id": "1ba26afc-cea7-4263-bd1c-9d85b7759fbd",
           "name": "Get paginated list of website leads",
           "request": {
             "name": "Get paginated list of website leads",
@@ -8749,7 +8695,7 @@
                     "type": "text/plain"
                   },
                   "key": "status",
-                  "value": "CLOSED"
+                  "value": "NEW"
                 },
                 {
                   "disabled": true,
@@ -8843,7 +8789,7 @@
                         "type": "text/plain"
                       },
                       "key": "status",
-                      "value": "CLOSED"
+                      "value": "NEW"
                     },
                     {
                       "disabled": true,
@@ -8947,7 +8893,7 @@
                         "type": "text/plain"
                       },
                       "key": "status",
-                      "value": "CLOSED"
+                      "value": "NEW"
                     },
                     {
                       "disabled": true,
@@ -9051,7 +8997,7 @@
                         "type": "text/plain"
                       },
                       "key": "status",
-                      "value": "CLOSED"
+                      "value": "NEW"
                     },
                     {
                       "disabled": true,
@@ -9103,7 +9049,7 @@
           }
         },
         {
-          "id": "09e0fa4e-ef3d-4541-adb5-9ddcc8156b58",
+          "id": "3cf72138-a0cf-4485-9e1a-153aac5c2de5",
           "name": "Update a lead status",
           "request": {
             "name": "Update a lead status",
@@ -9370,6 +9316,139 @@
           }
         }
       ]
+    },
+    {
+      "name": "12. Health",
+      "description": "",
+      "item": [
+        {
+          "id": "bb918b4b-0d85-49e2-8abc-12c3558aee90",
+          "name": "Health check (public)",
+          "request": {
+            "name": "Health check (public)",
+            "description": {
+              "content": "Used by load balancers and deployments.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "actuator",
+                "health"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "dfccb5a5-4433-4a91-a36d-16507519d00a",
+          "name": "Service name, version and database time (public)",
+          "request": {
+            "name": "Service name, version and database time (public)",
+            "description": {
+              "content": "Service name, version and database time (public)",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "v1",
+                "system",
+                "info"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('status is 2xx', () => pm.expect(pm.response.code).to.be.within(200, 299));"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Log in by itself when there is no token (not for the public routes).",
+          "const path = pm.request.url.getPath();",
+          "const isPublic = path.endsWith('/auth/login') || path.includes('/actuator') || path.endsWith('/system/info') || (pm.request.method === 'POST' && path.endsWith('/leads'));",
+          "if (isPublic || pm.collectionVariables.get('token')) return;",
+          "const base = pm.collectionVariables.get('baseUrl');",
+          "pm.sendRequest({ url: base + '/v1/auth/login', method: 'POST', header: { 'Content-Type': 'application/json' },",
+          "  body: { mode: 'raw', raw: JSON.stringify({ email: pm.variables.get('email'), password: pm.variables.get('password') }) } }, (err, res) => {",
+          "  if (!err && res.code === 201) pm.collectionVariables.set('token', res.json().access_token);",
+          "  else console.warn('Automatic login failed: set email and password in the environment, or run a login in 0. Start here.');",
+          "});"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// A rejected token is cleared, so the next Send logs in again.",
+          "if (pm.response.code === 401 && !pm.request.url.getPath().endsWith('/auth/login')) { pm.collectionVariables.set('token', ''); }"
+        ]
+      }
     }
   ],
   "variable": [
@@ -9379,6 +9458,10 @@
     },
     {
       "key": "token",
+      "value": ""
+    },
+    {
+      "key": "role",
       "value": ""
     },
     {
@@ -9419,12 +9502,12 @@
     }
   ],
   "info": {
-    "_postman_id": "6ebc3ba1-1d01-4a69-8c8b-bce3909e4e36",
+    "_postman_id": "6f9012ad-078b-44a9-a5a3-2b9d859f77e4",
     "name": "OSpital API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": {
       "type": "text/plain",
-      "content": "Generated from contracts/openapi.yaml and recorded PoC traffic (test/golden). Do not edit by hand: run `node test/golden/tools/build-postman.mjs`. Import the environment \"OSpital local\" too, run Auth > login first, then any request. See docs/api/README.md."
+      "content": "OSpital API. Generated from contracts/openapi.yaml and recorded traffic (test/golden): do not edit by hand, run node test/golden/tools/build-postman.mjs. Quick start: import this collection and the environment OSpital local, fill the passwords of the seeded users in the environment, run one login in 0. Start here (or just send any request: the collection logs in by itself when there is no token). Created ids (userId, hospitalId, patientId, claimId, refNumber, enhancementId, queryId, fileKey) are saved in collection variables and used by the next requests. See docs/api/README.md."
     }
   },
   "auth": {

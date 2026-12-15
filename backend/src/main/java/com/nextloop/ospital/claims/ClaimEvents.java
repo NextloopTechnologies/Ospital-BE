@@ -47,6 +47,56 @@ public final class ClaimEvents {
       int documentsAdded,
       int documentsModified) {}
 
+  /** An enhancement was raised on a claim. {@code assigneeId} is null when nobody is assigned. */
+  public record EnhancementRaised(
+      UUID enhancementId,
+      UUID claimId,
+      String refNumber,
+      UUID hospitalId,
+      Actor actor,
+      UUID assigneeId,
+      int documentCount) {}
+
+  /** An enhancement was edited; status values are null when the status did not change. */
+  public record EnhancementUpdated(
+      UUID enhancementId,
+      UUID claimId,
+      String refNumber,
+      UUID hospitalId,
+      Actor actor,
+      UUID assigneeId,
+      String oldStatus,
+      String newStatus,
+      int documentsAdded,
+      int documentsModified) {}
+
+  /** A query was raised on a claim or on one of its enhancements. */
+  public record QueryRaised(
+      UUID queryId,
+      UUID claimId,
+      String refNumber,
+      UUID hospitalId,
+      Actor actor,
+      UUID assigneeId,
+      boolean forEnhancement,
+      int documentCount) {}
+
+  /**
+   * A query was edited; {@code resolved} is true when the request marked it resolved. The PoC logs
+   * query edits under the target type "Enhancement" (decision Q9); audit keeps that label.
+   */
+  public record QueryUpdated(
+      UUID queryId,
+      UUID claimId,
+      String refNumber,
+      UUID hospitalId,
+      Actor actor,
+      UUID assigneeId,
+      boolean forEnhancement,
+      boolean resolved,
+      int documentsAdded,
+      int documentsModified) {}
+
   /** A draft claim was deleted. */
   public record Deleted(UUID claimId, String refNumber, UUID hospitalId, Actor actor) {}
 }

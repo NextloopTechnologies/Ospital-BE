@@ -43,9 +43,24 @@ public class Enhancement extends BaseEntity {
 
   protected Enhancement() {}
 
+  public Enhancement(
+      UUID claimId,
+      int numberOfDays,
+      String doctorName,
+      String notes,
+      String dischargeSummary,
+      String settlementSummary) {
+    this.claimId = claimId;
+    this.numberOfDays = numberOfDays;
+    this.doctorName = doctorName;
+    this.notes = notes;
+    this.dischargeSummary = dischargeSummary;
+    this.settlementSummary = settlementSummary;
+  }
+
   @PrePersist
   void onCreate() {
-    raisedAt = Instant.now();
+    raisedAt = com.nextloop.ospital.platform.time.MonotonicClock.now();
   }
 
   public UUID getClaimId() {
@@ -82,5 +97,29 @@ public class Enhancement extends BaseEntity {
 
   public ClaimStatus getStatus() {
     return status;
+  }
+
+  public void setNumberOfDays(int value) {
+    this.numberOfDays = value;
+  }
+
+  public void setDoctorName(String value) {
+    this.doctorName = value;
+  }
+
+  public void setNotes(String value) {
+    this.notes = value;
+  }
+
+  public void setDischargeSummary(String value) {
+    this.dischargeSummary = value;
+  }
+
+  public void setSettlementSummary(String value) {
+    this.settlementSummary = value;
+  }
+
+  public void setStatus(ClaimStatus value) {
+    this.status = value;
   }
 }

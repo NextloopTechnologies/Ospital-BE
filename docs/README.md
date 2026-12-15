@@ -15,6 +15,7 @@ Keep documents here in the same pull request as the code they describe.
 | `api/README.md` | OpenAPI as source of truth, generated Postman collection, how to import and regenerate |
 | `api-conventions.md` | Error body, list/paging rules, date format and headers the Java service must keep |
 | `configuration.md` | How environment variables and `.env` work in Java, mapping from the NestJS variables, list of keys |
+| `modules/`| One page per module: identity, hospitals, claims, files, comms and audit |
 | `migration/data-import.md` | How the PoC data moves into the Java schemas: Neon dump steps, running the tool, table mapping, money rules |
 | `migration/schema-and-sample-data.md` | Table ownership, relationships and sample rows of the Java schema |
 | `migration/schema-changes.md` | How a schema change becomes a Flyway migration and who may run migrate on a shared database |

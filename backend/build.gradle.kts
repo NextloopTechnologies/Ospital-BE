@@ -54,6 +54,7 @@ tasks.withType<Test> {
 
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
+    options.encoding = "UTF-8"
 }
 
 spotless {

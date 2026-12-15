@@ -1,13 +1,19 @@
 package com.nextloop.ospital.files.internal.service;
 
+import com.nextloop.ospital.files.ClaimDocumentAccess;
+import com.nextloop.ospital.files.FileOwners;
+import com.nextloop.ospital.files.FileRecords;
 import com.nextloop.ospital.platform.error.ApiException;
 import com.nextloop.ospital.platform.security.AuthenticatedUser;
 import com.nextloop.ospital.platform.storage.FileStorage;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 
 /** Upload rules of the PoC: folders, allowed types, size, key naming, WebP and PDF compression. */
@@ -37,14 +43,80 @@ public class FileService {
 
   public static final String ADMIN_OWNER_SCOPE = "admin";
 
+  /** A download link and the name the file should be saved under. */
+  public record DownloadLink(String url, String fileName) {}
+
+  /** Short on purpose: the link is fetched right when the user presses Download. */
+  private static final Duration DOWNLOAD_LINK_LIFETIME = Duration.ofSeconds(300);
+
   private final FileStorage storage;
   private final ImageCompressor images;
   private final PdfCompressor pdfs;
+  private final ClaimDocumentAccess claimDocuments;
+  private final List<FileOwners> owners;
+  private final List<FileRecords> records;
 
-  FileService(FileStorage storage, ImageCompressor images, PdfCompressor pdfs) {
+  FileService(
+      FileStorage storage,
+      ImageCompressor images,
+      PdfCompressor pdfs,
+      ClaimDocumentAccess claimDocuments,
+      List<FileOwners> owners,
+      List<FileRecords> records) {
     this.storage = storage;
     this.images = images;
     this.pdfs = pdfs;
+    this.claimDocuments = claimDocuments;
+    this.owners = owners;
+    this.records = records;
+  }
+
+  /**
+   * Link for a claim document the caller can already see; anything else is a 404, so the existence
+   * of other files is not revealed.
+   */
+  public DownloadLink downloadLink(AuthenticatedUser caller, String key) {
+    if (!claimDocuments.canDownload(key, scopeOf(caller))) {
+      throw new ApiException(HttpStatus.NOT_FOUND, "Document not found");
+    }
+    String name = FileNames.downloadName(key);
+    String url = storage.downloadUrl(key, DOWNLOAD_LINK_LIFETIME, name);
+    if (url == null) {
+      throw ApiException.unavailable("File storage is not configured");
+    }
+    return new DownloadLink(url, name);
+  }
+
+  /**
+   * Admins may delete any file. Hospital users only files their hospital uploaded or that one of
+   * their own records points at (403 otherwise). Deleted files lose their document records too.
+   */
+  public List<String> delete(AuthenticatedUser caller, List<String> keys) {
+    Optional<UUID> scope = scopeOf(caller);
+    if (scope.isPresent()) {
+      for (String key : keys) {
+        boolean uploadedByTheirHospital =
+            storage
+                .metadata(key)
+                .map(m -> scope.get().toString().equals(m.get(OWNER_SCOPE)))
+                .orElse(false);
+        boolean referenced =
+            owners.stream().anyMatch(o -> o.isReferencedBy(key, scope.get(), caller.id()));
+        if (!uploadedByTheirHospital && !referenced) {
+          throw ApiException.forbidden("Not allowed to delete file: " + key);
+        }
+      }
+    }
+    storage.delete(keys);
+    records.forEach(r -> r.forget(keys));
+    return keys;
+  }
+
+  private static Optional<UUID> scopeOf(AuthenticatedUser caller) {
+    if (caller.isManagerWithoutHospital()) {
+      throw ApiException.forbidden("No hospital assigned to this user");
+    }
+    return caller.hospitalScope();
   }
 
   public StoredFile upload(AuthenticatedUser caller, String folder, IncomingFile file) {

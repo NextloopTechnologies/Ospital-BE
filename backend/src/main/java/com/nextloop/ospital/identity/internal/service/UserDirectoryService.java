@@ -51,11 +51,19 @@ class UserDirectoryService implements UserDirectory {
 
   @Override
   @Transactional(readOnly = true)
+  public Set<UUID> adminIds() {
+    return users.findByRoleIn(java.util.List.of(Role.SUPER_ADMIN, Role.ADMIN)).stream()
+        .map(AppUser::getId)
+        .collect(Collectors.toCollection(LinkedHashSet::new));
+  }
+
+  @Override
+  @Transactional(readOnly = true)
   public Optional<UUID> superAdminId() {
     return users.findFirstByRoleOrderByCreatedAtAsc(Role.SUPER_ADMIN).map(AppUser::getId);
   }
 
   private static UserName name(AppUser u) {
-    return new UserName(u.getId(), u.getName());
+    return new UserName(u.getId(), u.getName(), u.getRole(), u.getProfileUrl());
   }
 }

@@ -21,4 +21,6 @@ public interface AppUserRepository
       org.springframework.data.domain.Pageable limit);
 
   Optional<AppUser> findFirstByRoleOrderByCreatedAtAsc(Role role);
+
+  java.util.List<AppUser> findByRoleIn(java.util.Collection<Role> roles);
 }

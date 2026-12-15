@@ -19,10 +19,9 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
- * Replays the PoC's recorded claim calls (092 to 136, 217 to 219, 224, 225) together with what they
+ * Replays the PoC's recorded claim calls (092 to 157, 198 to 219, 224, 225) together with what they
  * depend on: the logins and user creates, the uploads (054 to 064, 066 to 069), the patient calls
- * and the patient deletes that need claims (223, 226 to 228). Enhancement and query dependent
- * recordings (137 to 156, 157) are replayed with those modules. Differences decided on purpose are
+ * and the patient deletes that need claims (223, 226 to 228). Differences decided on purpose are
  * listed in {@link #DECIDED}.
  */
 @SpringBootTest
@@ -30,7 +29,8 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Import({TestcontainersConfig.class, FakeStorageConfig.class})
 @TestPropertySource(properties = "golden.replay=claims")
 class ClaimsGoldenReplayTests {
-  static final Set<String> SETUP = Set.of("007", "008", "009", "011", "012", "021", "022", "040");
+  static final Set<String> SETUP =
+      Set.of("007", "008", "009", "011", "012", "021", "022", "040", "042");
 
   /**
    * Recordings 100 and 130 send a date alone, which the PoC answers with a 500 and Java accepts
@@ -39,11 +39,28 @@ class ClaimsGoldenReplayTests {
    */
   static final Set<String> SKIPPED = Set.of("100", "130");
 
+  private static final String ORPHAN_NEWS =
+      "D2: the PoC wrote notifications and chat lines for claims and enhancements whose creation then"
+          + " failed (097, 140); Java rolls everything back, so counts are lower. Messages are equal";
+
   /** Recording id to the reason Java answers differently on purpose. */
-  static final Map<String, String> DECIDED =
-      Map.of(
-          "115", "D5: an unknown sortBy is a 400 with a message, not a 500",
-          "228", "another hospital's patient is a 404, not a hint that it has claims");
+  static final Map<String, String> DECIDED = new java.util.LinkedHashMap<>();
+
+  static {
+    DECIDED.put("115", "D5: an unknown sortBy is a 400 with a message, not a 500");
+    DECIDED.put("142", "D15: an enhancement on an unassigned claim works; the PoC answered 500");
+    DECIDED.put(
+        "156",
+        "detail: the PoC kept an empty enhancement from a failed create (D2) and listed rows in"
+            + " storage order; Java lists documents and enhancements by time. Fields are equal");
+    DECIDED.put("157", "Q10: deleting a draft that has enhancements is a 409, not a 500");
+    for (String id : new String[] {"188", "189", "190", "196", "197"}) {
+      DECIDED.put(id, ORPHAN_NEWS);
+    }
+    DECIDED.put("215", "Q15: bulk delete answers {deletedFiles: [keys]}, not the raw AWS result");
+    DECIDED.put("216", "Q15: bulk delete answers {deletedFiles: [keys]}, not the raw AWS result");
+    DECIDED.put("228", "another hospital's patient is a 404, not a hint that it has claims");
+  }
 
   @Autowired MockMvc mvc;
   @Autowired JdbcClient jdbc;
@@ -91,7 +108,8 @@ class ClaimsGoldenReplayTests {
                   }
                   return SETUP.contains(id)
                       || upload
-                      || (n >= 70 && n <= 136)
+                      || (n >= 70 && n <= 197)
+                      || (n >= 198 && n <= 216)
                       || (n >= 217 && n <= 219)
                       || (n >= 220 && n <= 228);
                 });

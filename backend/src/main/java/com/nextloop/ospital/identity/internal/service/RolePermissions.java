@@ -9,6 +9,7 @@ public final class RolePermissions {
 
   private static final Set<String> SUPER_ADMIN =
       Set.of(
+          "COMMENT_MARK_CLAIM_READ",
           "USER_CREATE",
           "USER_READ",
           "USER_LIST",
@@ -46,6 +47,7 @@ public final class RolePermissions {
 
   private static final Set<String> ADMIN =
       Set.of(
+          "COMMENT_MARK_CLAIM_READ",
           "USER_CREATE",
           "USER_READ",
           "USER_LIST",
@@ -83,6 +85,7 @@ public final class RolePermissions {
 
   private static final Set<String> HOSPITAL =
       Set.of(
+          "COMMENT_MARK_CLAIM_READ",
           "USER_READ",
           "PATIENT_CREATE",
           "PATIENT_READ",
@@ -110,6 +113,7 @@ public final class RolePermissions {
 
   private static final Set<String> HOSPITAL_MANAGER =
       Set.of(
+          "COMMENT_MARK_CLAIM_READ",
           "USER_READ",
           "PATIENT_CREATE",
           "PATIENT_READ",

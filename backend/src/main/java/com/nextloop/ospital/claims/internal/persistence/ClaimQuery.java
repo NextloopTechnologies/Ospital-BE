@@ -31,9 +31,15 @@ public class ClaimQuery extends BaseEntity {
 
   protected ClaimQuery() {}
 
+  public ClaimQuery(UUID claimId, UUID enhancementId, String notes) {
+    this.claimId = claimId;
+    this.enhancementId = enhancementId;
+    this.notes = notes;
+  }
+
   @PrePersist
   void onCreate() {
-    raisedAt = Instant.now();
+    raisedAt = com.nextloop.ospital.platform.time.MonotonicClock.now();
   }
 
   public UUID getClaimId() {
@@ -58,5 +64,17 @@ public class ClaimQuery extends BaseEntity {
 
   public Instant getRaisedAt() {
     return raisedAt;
+  }
+
+  public void setNotes(String value) {
+    this.notes = value;
+  }
+
+  public void setResolvedRemarks(String value) {
+    this.resolvedRemarks = value;
+  }
+
+  public void setResolved(boolean value) {
+    this.resolved = value;
   }
 }

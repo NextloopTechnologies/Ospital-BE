@@ -39,9 +39,9 @@ Integration tests from the inventory behaviour notes (scope, every validation me
 | PR | State |
 |---|---|
 | A. claims core | Built: six routes, ref sequence (V9), events, claim counts for the patient list, name search through other modules (option A, cap 5,000 ids) |
-| B. file routes | Not built |
-| C. enhancements and queries | Not built (their tables and entities exist and are read by the claim detail) |
-| D. dashboard | Not built |
+| B. file routes | Built (16 Dec 2026): `GET /file/download-url`, `DELETE /file/bulkDelete` through the ports `ClaimDocumentAccess`, `FileOwners` and `FileRecords` that the files module defines |
+| C. enhancements and queries | Built: `POST/PATCH /enhancements`, `POST/PATCH /queries`, events for comms and audit |
+| D. dashboard | Built: `GET /dashboard` (admin and hospital variants) |
 
 ## Differences from the PoC found while building PR A (all intended)
 - **Money** is checked: digits with optional decimals, no commas (400 otherwise, naming the field). It is stored as numeric(14,2) and returned as text with two decimals (`120000` becomes `120000.00`).
@@ -53,3 +53,13 @@ Integration tests from the inventory behaviour notes (scope, every validation me
 
 ## Tests
 `ClaimIntegrationTests` (14 tests: create, scope, validation, dates and money, filters, detail, assign, update, delete, patient counts, events) and `ClaimsGoldenReplayTests` (recordings 054 to 136 and 217 to 228 with the setup they need; decided differences 115 and 228 are asserted; 100 and 130 are covered by the integration tests; 097's leftover claim is added to the replay data so later lists compare).
+
+## Added with PRs B, C and D
+- **Download link:** only for a document of a claim the caller can see (admins: any claim document), otherwise 404 "Document not found". The link lasts 300 seconds and saves the file under its original name. With no storage configured the answer is 503.
+- **Bulk delete:** 1 to 10 different keys. Hospital users may delete a file their hospital uploaded or that one of their records points at (403 "Not allowed to delete file: key" otherwise); admins any. The matching document records go too. The answer is `{ "deletedFiles": [keys] }` (decision Q15).
+- **Enhancements and queries:** the PoC's rules and messages; an enhancement on an unassigned claim is created and announced without an assignee (D15); the "Enhancement" activity label for queries stays with audit (Q9). The response keeps the PoC spelling `numberofDays`.
+- **Dashboard:** admin and hospital variants as in the inventory; percentages are text with two decimals; the month buckets use JavaScript's month arithmetic (31 March minus one month is 3 March); a date alone is midnight UTC here (as the PoC), unlike the claim date fields (D16). A manager without a hospital gets 400 "Invalid HospitalID!".
+- **Ordering:** rows created together (the documents of one request) keep their order because their times never repeat (`MonotonicClock`).
+
+## Replay results
+`ClaimsGoldenReplayTests` now covers recordings 054 to 157, 198 to 228 (claims, enhancements, queries, dashboard, file download and delete). Decided differences, each asserted: 115 (unknown sortBy), 142 (enhancement on an unassigned claim), 156 (claim detail: the PoC kept an empty enhancement from a failed create and listed rows in storage order), 157 (draft with enhancements: 409), 215 and 216 (bulk delete answer), 228 (another hospital's patient).

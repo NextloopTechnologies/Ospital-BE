@@ -51,9 +51,23 @@ public class ClaimDocument extends BaseEntity {
     this.claimId = claimId;
   }
 
+  /** A document of an enhancement or a query; it also belongs to the claim. */
+  public ClaimDocument(
+      String fileName,
+      DocumentType type,
+      String remark,
+      UUID uploadedBy,
+      UUID claimId,
+      UUID enhancementId,
+      UUID queryId) {
+    this(fileName, type, remark, uploadedBy, claimId);
+    this.enhancementId = enhancementId;
+    this.queryId = queryId;
+  }
+
   @PrePersist
   void onCreate() {
-    uploadedAt = Instant.now();
+    uploadedAt = com.nextloop.ospital.platform.time.MonotonicClock.now();
   }
 
   public String getUrl() {

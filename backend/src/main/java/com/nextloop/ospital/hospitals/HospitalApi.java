@@ -25,6 +25,9 @@ public interface HospitalApi {
   /** Ids of hospitals whose name contains the text (case-insensitive), at most {@code limit}. */
   java.util.Set<UUID> idsByNameContaining(String text, int limit);
 
+  /** How many hospitals were created between the two instants, both included. */
+  long countCreatedBetween(java.time.Instant from, java.time.Instant to);
+
   /** Changes only what is not null. */
   void update(UUID id, String name, String hospitalName, List<String> rateListFileNames);
 }

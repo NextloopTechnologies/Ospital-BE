@@ -12,6 +12,9 @@ public interface PatientApi {
 
   Optional<PatientView> find(UUID id);
 
+  /** Patients created between the two instants (both included); one hospital, or all when null. */
+  long countCreatedBetween(UUID hospitalId, java.time.Instant from, java.time.Instant to);
+
   /** One query for many ids; unknown ids are missing from the map. */
   Map<UUID, PatientView> findAll(Collection<UUID> ids);
 

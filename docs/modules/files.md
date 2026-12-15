@@ -1,6 +1,6 @@
 # Module: files
 
-No tables: files live in the storage provider (ADR-023); other modules keep only file names (keys) in their own tables. Ported from PoC routes 35 and 36; routes 37 (download link) and 38 (bulk delete) need claim documents and arrive with the claims module.
+No tables: files live in the storage provider (ADR-023); other modules keep only file names (keys) in their own tables. Ported from PoC routes 35 to 38.
 
 ## Routes (built)
 | Route | Permission | Notes |
@@ -15,8 +15,13 @@ No tables: files live in the storage provider (ADR-023); other modules keep only
 - Every file records `owner-scope` metadata: the uploader's hospital id, or `admin`. It is checked on delete.
 - A manager without a hospital cannot upload (403 "No hospital assigned to this user").
 
-## Not built yet
-Downloads of claim documents (`GET /file/download-url`) and `DELETE /file/bulkDelete` (which also removes the matching document rows) come with claims. Bulk delete will return `{ "deletedFiles": [keys] }` (decision Q15).
+## Routes added with claims
+| Route | Permission | Notes |
+|---|---|---|
+| `GET /v1/file/download-url?key=` | `CLAIM_READ` | A 300-second link that saves a claim document under its original name; 404 unless the caller can see that claim. |
+| `DELETE /v1/file/bulkDelete` | `FILE_SINGLE_UPLOAD` | Body `{fileNames: [1 to 10 different keys]}`; answers `{deletedFiles: [keys]}` (Q15). Hospital users: only their own hospital's files (403 otherwise). Document records of deleted files are removed. |
+
+The files module asks other modules through three ports it defines (`ClaimDocumentAccess`, `FileOwners`, `FileRecords`); claims, hospitals and identity implement them.
 
 ## Testing
-`FileUploadIntegrationTests` covers PoC recordings 054 to 069 (the multipart sizes in the recordings cannot be replayed byte for byte), `FileNamingTests`, `S3StorageProviderTests` (S3Mock container), `LocalStorageProviderTests`, `StorageSelectionTests`.
+`FileDownloadAndDeleteIntegrationTests` covers recordings 206 to 216; `FileUploadIntegrationTests` covers PoC recordings 054 to 069 (the multipart sizes in the recordings cannot be replayed byte for byte), `FileNamingTests`, `S3StorageProviderTests` (S3Mock container), `LocalStorageProviderTests`, `StorageSelectionTests`.

@@ -72,6 +72,16 @@ class S3StorageProviderTests {
   }
 
   @Test
+  void quotesAroundValuesFromAnEnvFileAreIgnored() {
+    S3Properties p =
+        new S3Properties("\"ospital-mock\"", " ap-south-1 ", "", "'AKIAEXAMPLE'", "\"secret\"");
+    assertThat(p.bucket()).isEqualTo("ospital-mock");
+    assertThat(p.region()).isEqualTo("ap-south-1");
+    assertThat(p.accessKey()).isEqualTo("AKIAEXAMPLE");
+    assertThat(p.secretKey()).isEqualTo("secret");
+  }
+
+  @Test
   void awsStylePublicUrlWithoutACustomEndpoint() {
     FileStorage aws =
         new S3StorageProvider(new S3Properties("ospital-mock", "ap-south-1", null, "k", "s"))
