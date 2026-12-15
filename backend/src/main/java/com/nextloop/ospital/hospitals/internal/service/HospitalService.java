@@ -24,8 +24,8 @@ class HospitalService implements HospitalApi {
 
   @Override
   @Transactional
-  public void create(UUID id, String name, List<String> rateListFileNames) {
-    repository.saveAndFlush(new Hospital(id, name, rateListFileNames));
+  public void create(UUID id, String name, String hospitalName, List<String> rateListFileNames) {
+    repository.saveAndFlush(new Hospital(id, name, hospitalName, rateListFileNames));
   }
 
   @Override
@@ -46,11 +46,23 @@ class HospitalService implements HospitalApi {
   }
 
   @Override
+  @Transactional(readOnly = true)
+  public java.util.Set<UUID> idsByNameContaining(String text, int limit) {
+    return new java.util.LinkedHashSet<>(
+        repository.idsByNamePattern(
+            com.nextloop.ospital.platform.persistence.Like.contains(text),
+            org.springframework.data.domain.PageRequest.of(0, limit)));
+  }
+
+  @Override
   @Transactional
-  public void update(UUID id, String name, List<String> rateListFileNames) {
+  public void update(UUID id, String name, String hospitalName, List<String> rateListFileNames) {
     Hospital hospital = repository.findById(id).orElseThrow(RecordNotFoundException::new);
     if (name != null) {
       hospital.setName(name);
+    }
+    if (hospitalName != null) {
+      hospital.setHospitalName(hospitalName);
     }
     if (rateListFileNames != null) {
       hospital.setRateListFileNames(rateListFileNames);
@@ -59,6 +71,7 @@ class HospitalService implements HospitalApi {
   }
 
   private static HospitalView view(Hospital h) {
-    return new HospitalView(h.getId(), h.getName(), List.copyOf(h.getRateListFileNames()));
+    return new HospitalView(
+        h.getId(), h.getName(), h.getHospitalName(), List.copyOf(h.getRateListFileNames()));
   }
 }

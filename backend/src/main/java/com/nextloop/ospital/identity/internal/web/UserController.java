@@ -9,7 +9,7 @@ import com.nextloop.ospital.identity.internal.service.UserView;
 import com.nextloop.ospital.platform.paging.PagedResult;
 import com.nextloop.ospital.platform.security.AuthenticatedUser;
 import com.nextloop.ospital.platform.security.Role;
-import com.nextloop.ospital.platform.storage.FileUrlProvider;
+import com.nextloop.ospital.platform.storage.FileStorage;
 import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Objects;
@@ -32,9 +32,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/v1/users")
 class UserController {
   private final UserService service;
-  private final FileUrlProvider files;
+  private final FileStorage files;
 
-  UserController(UserService service, FileUrlProvider files) {
+  UserController(UserService service, FileStorage files) {
     this.service = service;
     this.files = files;
   }

@@ -12,6 +12,7 @@ import com.nextloop.ospital.platform.paging.PagedResult;
 import com.nextloop.ospital.platform.persistence.Like;
 import com.nextloop.ospital.platform.security.AuthenticatedUser;
 import com.nextloop.ospital.platform.security.Role;
+import com.nextloop.ospital.platform.storage.FileStorage;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -19,6 +20,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
@@ -61,9 +64,17 @@ public class UserService {
 
   private final AppUserRepository users;
   private final HospitalApi hospitals;
-  private final PasswordEncoder passwordEncoder;
+  private static final Logger log = LoggerFactory.getLogger(UserService.class);
 
-  UserService(AppUserRepository users, HospitalApi hospitals, PasswordEncoder passwordEncoder) {
+  private final PasswordEncoder passwordEncoder;
+  private final FileStorage storage;
+
+  UserService(
+      AppUserRepository users,
+      HospitalApi hospitals,
+      PasswordEncoder passwordEncoder,
+      FileStorage storage) {
+    this.storage = storage;
     this.users = users;
     this.hospitals = hospitals;
     this.passwordEncoder = passwordEncoder;
@@ -92,7 +103,8 @@ public class UserService {
       // the hospital row comes first: the login points at it (V7)
       hospitals.create(
           id,
-          in.hospitalName() != null ? in.hospitalName() : in.name(),
+          in.name(),
+          in.hospitalName(),
           in.rateListFileNames() == null ? List.of() : in.rateListFileNames());
       user.setHospitalId(id);
     } else if (managerHospital != null) {
@@ -210,7 +222,7 @@ public class UserService {
       throw ApiException.badRequest("hospitalId must be provided if role is HOSPITAL_MANAGER");
     }
     if (user.getRole() == Role.HOSPITAL) {
-      hospitals.update(user.getId(), in.hospitalName(), in.rateListFileNames());
+      hospitals.update(user.getId(), in.name(), in.hospitalName(), in.rateListFileNames());
     }
     users.saveAndFlush(user);
     return viewOf(user);
@@ -226,7 +238,24 @@ public class UserService {
     UserView view = viewOf(user);
     users.delete(user);
     users.flush();
+    removeFiles(view);
     return view;
+  }
+
+  /** Removes the profile picture and rate lists from storage; a storage failure is only logged. */
+  private void removeFiles(UserView deleted) {
+    List<String> keys = new ArrayList<>(deleted.rateListFileNames());
+    if (deleted.profileFileName() != null) {
+      keys.add(deleted.profileFileName());
+    }
+    if (keys.isEmpty()) {
+      return;
+    }
+    try {
+      storage.delete(keys);
+    } catch (RuntimeException e) {
+      log.error("Could not delete the files of user {}: {}", deleted.id(), e.getMessage());
+    }
   }
 
   private UUID hospitalIdOrNotFound(String text) {
@@ -265,7 +294,7 @@ public class UserService {
         u.getName(),
         u.getEmail(),
         u.getAddress(),
-        own == null ? null : own.name(),
+        own == null ? null : own.hospitalName(),
         u.getProfileFileName(),
         u.getProfileUrl(),
         own == null ? new ArrayList<>() : own.rateListFileNames(),

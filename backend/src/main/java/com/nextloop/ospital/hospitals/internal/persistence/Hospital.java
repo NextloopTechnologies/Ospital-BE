@@ -16,6 +16,9 @@ public class Hospital extends AuditedEntity {
   @Column(nullable = false)
   private String name;
 
+  @Column(name = "hospital_name")
+  private String hospitalName;
+
   @JdbcTypeCode(SqlTypes.ARRAY)
   @Column(name = "rate_list_file_names", nullable = false)
   private List<String> rateListFileNames = new ArrayList<>();
@@ -25,9 +28,10 @@ public class Hospital extends AuditedEntity {
 
   protected Hospital() {}
 
-  public Hospital(UUID id, String name, List<String> rateListFileNames) {
+  public Hospital(UUID id, String name, String hospitalName, List<String> rateListFileNames) {
     super(id);
     this.name = name;
+    this.hospitalName = hospitalName;
     this.rateListFileNames =
         rateListFileNames == null ? new ArrayList<>() : new ArrayList<>(rateListFileNames);
   }
@@ -38,6 +42,14 @@ public class Hospital extends AuditedEntity {
 
   public void setName(String name) {
     this.name = name;
+  }
+
+  public String getHospitalName() {
+    return hospitalName;
+  }
+
+  public void setHospitalName(String hospitalName) {
+    this.hospitalName = hospitalName;
   }
 
   public List<String> getRateListFileNames() {

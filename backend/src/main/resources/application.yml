@@ -1,4 +1,9 @@
 spring:
+  servlet:
+    multipart:
+      # one file up to 10 MB (checked again in code); a bulk upload carries up to 6
+      max-file-size: 10MB
+      max-request-size: 70MB
   application:
     name: ospital-api
   autoconfigure:
@@ -60,7 +65,10 @@ hms:
     hospital-password: ${HMS_SEED_HOSPITAL_PASSWORD:}
     hospital-name: ${HMS_SEED_HOSPITAL_NAME:}
   storage:
-    provider: ${HMS_STORAGE_PROVIDER:NONE}
+    # name of the storage provider: none, local or s3 (a provider is a bean, see StorageProvider)
+    provider: ${HMS_STORAGE_PROVIDER:none}
+    local:
+      directory: ${HMS_STORAGE_LOCAL_DIR:./local-storage}
     s3:
       bucket: ${HMS_STORAGE_S3_BUCKET:}
       region: ${AWS_REGION:}

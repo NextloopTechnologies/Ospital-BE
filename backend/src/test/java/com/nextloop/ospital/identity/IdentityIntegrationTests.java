@@ -40,7 +40,7 @@ import org.springframework.test.web.servlet.ResultActions;
  */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(TestcontainersConfig.class)
+@Import({TestcontainersConfig.class, com.nextloop.ospital.FakeStorageConfig.class})
 @ActiveProfiles("test")
 class IdentityIntegrationTests {
   static final String PW = "secret1";
@@ -364,7 +364,8 @@ class IdentityIntegrationTests {
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.total").value(2))
         .andExpect(jsonPath("$.data[0].name").value("Alpha Hospital"))
-        .andExpect(jsonPath("$.data[0].rateListUrls").isEmpty());
+        .andExpect(
+            jsonPath("$.data[0].rateListUrls[0]").value("http://files.test/hospitals/a.pdf"));
     as(admin, get("/v1/users").param("name", "ZE")).andExpect(jsonPath("$.total").value(1));
     as(admin, get("/v1/users").param("name", "%")).andExpect(jsonPath("$.total").value(0));
     as(admin, get("/v1/users").param("take", "0"))
@@ -477,6 +478,8 @@ class IdentityIntegrationTests {
     jdbc.sql("insert into hospitals.patient (id, name, age, hospital_id) values (?, 'P', 40, ?)")
         .params(UUID.randomUUID(), UUID.fromString(a))
         .update();
+    com.nextloop.ospital.FakeStorageConfig.STORAGE.put(
+        "hospitals/a.pdf", new byte[1], "application/pdf", java.util.Map.of());
     as(admin, delete("/v1/users/" + a))
         .andExpect(status().isOk())
         .andExpect(jsonPath("$.id").value(a))

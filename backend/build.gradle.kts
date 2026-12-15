@@ -18,6 +18,7 @@ dependencies {
     implementation("org.springframework.security:spring-security-oauth2-jose")
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
     implementation(platform(libs.modulith.bom))
+    implementation(platform(libs.aws.bom))
 
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-validation")
@@ -30,6 +31,8 @@ dependencies {
 
     implementation("org.springframework.modulith:spring-modulith-starter-core")
     implementation(libs.springdoc.webmvc.ui)
+    implementation("software.amazon.awssdk:s3")
+    implementation(libs.webp.imageio)
     implementation(libs.mapstruct)
     annotationProcessor(libs.mapstruct.processor)
 
@@ -40,7 +43,6 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-junit-jupiter")
     testImplementation("org.springframework.modulith:spring-modulith-starter-test")
     testImplementation(libs.archunit)
-    testImplementation("com.github.usefulness:webp-imageio:0.11.0")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 

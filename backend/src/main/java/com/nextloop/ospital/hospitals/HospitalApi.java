@@ -12,16 +12,19 @@ import java.util.UUID;
  */
 public interface HospitalApi {
   /** Hospital data other modules may read. */
-  record HospitalView(UUID id, String name, List<String> rateListFileNames) {}
+  record HospitalView(UUID id, String name, String hospitalName, List<String> rateListFileNames) {}
 
   /** Creates the hospital row. Call it before inserting the login that points at it. */
-  void create(UUID id, String name, List<String> rateListFileNames);
+  void create(UUID id, String name, String hospitalName, List<String> rateListFileNames);
 
   Optional<HospitalView> find(UUID id);
 
   /** One query for many ids; unknown ids are missing from the map. */
   Map<UUID, HospitalView> findAll(Collection<UUID> ids);
 
+  /** Ids of hospitals whose name contains the text (case-insensitive), at most {@code limit}. */
+  java.util.Set<UUID> idsByNameContaining(String text, int limit);
+
   /** Changes only what is not null. */
-  void update(UUID id, String name, List<String> rateListFileNames);
+  void update(UUID id, String name, String hospitalName, List<String> rateListFileNames);
 }

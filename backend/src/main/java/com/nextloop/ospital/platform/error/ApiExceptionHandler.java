@@ -35,6 +35,11 @@ class ApiExceptionHandler {
     return body(e.status(), e.getMessage(), null);
   }
 
+  @ExceptionHandler(ValidationException.class)
+  ResponseEntity<ErrorBody> validation(ValidationException e) {
+    return body(HttpStatus.BAD_REQUEST, e.messages(), null);
+  }
+
   @ExceptionHandler(RecordNotFoundException.class)
   ResponseEntity<ErrorBody> notFound(RecordNotFoundException e, HttpServletRequest request) {
     return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -106,6 +111,16 @@ class ApiExceptionHandler {
           List.of(field + " must be one of the following values: " + values),
           null);
     }
+    if (cause instanceof MismatchedInputException whole
+        && whole.getTargetType() != null
+        && (whole.getTargetType() == Integer.class
+            || whole.getTargetType() == int.class
+            || whole.getTargetType() == Long.class
+            || whole.getTargetType() == long.class)
+        && !whole.getPath().isEmpty()) {
+      String field = whole.getPath().get(whole.getPath().size() - 1).getPropertyName();
+      return body(HttpStatus.BAD_REQUEST, List.of(field + " must be an integer number"), null);
+    }
     if (cause instanceof MismatchedInputException mismatch
         && mismatch.getTargetType() == String.class
         && !mismatch.getPath().isEmpty()) {
@@ -118,6 +133,12 @@ class ApiExceptionHandler {
   @ExceptionHandler(AccessDeniedException.class)
   ResponseEntity<ErrorBody> denied(AccessDeniedException e) {
     return body(HttpStatus.FORBIDDEN, "Access denied: insufficient permission", null);
+  }
+
+  @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
+  ResponseEntity<ErrorBody> uploadTooLarge(
+      org.springframework.web.multipart.MaxUploadSizeExceededException e) {
+    return body(HttpStatus.PAYLOAD_TOO_LARGE, "File too large", null);
   }
 
   @ExceptionHandler(NoResourceFoundException.class)
@@ -143,21 +164,54 @@ class ApiExceptionHandler {
         .body(new ErrorBody(500, "Internal server error", null, null));
   }
 
+  /** Messages in the order the request's fields are declared (as class-validator), then by text. */
   private static List<String> fieldMessages(BindException e) {
+    List<String> fieldOrder = fieldOrder(e.getBindingResult().getTarget());
+    java.util.function.ToIntFunction<org.springframework.validation.ObjectError> position =
+        err -> {
+          if (!(err instanceof FieldError f)) {
+            return Integer.MAX_VALUE;
+          }
+          String root = f.getField().split("[.\\[]")[0];
+          int i = fieldOrder.indexOf(root);
+          return i < 0 ? Integer.MAX_VALUE : i;
+        };
     return e.getBindingResult().getAllErrors().stream()
-        .map(
-            err -> {
-              if (err instanceof FieldError f && f.isBindingFailure()) {
-                Class<?> target = bindingTarget(f);
-                if (target != null && target.isEnum()) {
-                  return enumMessage(f.getField(), target);
-                }
-                return f.getField() + " must be a valid value";
-              }
-              return err.getDefaultMessage();
-            })
-        .sorted()
+        .map(err -> new Ordered(position.applyAsInt(err), messageOf(err)))
+        .sorted(
+            java.util.Comparator.comparingInt(Ordered::position).thenComparing(Ordered::message))
+        .map(Ordered::message)
         .toList();
+  }
+
+  private record Ordered(int position, String message) {}
+
+  private static String messageOf(org.springframework.validation.ObjectError err) {
+    if (err instanceof FieldError f && f.isBindingFailure()) {
+      Class<?> target = bindingTarget(f);
+      if (target != null && target.isEnum()) {
+        return enumMessage(f.getField(), target);
+      }
+      if (target == Integer.class || target == Long.class) {
+        return f.getField() + " must be an integer number";
+      }
+      return f.getField() + " must be a valid value";
+    }
+    String message = err.getDefaultMessage();
+    if (message != null && message.startsWith("~") && err instanceof FieldError nested) {
+      // nested request items write "~ must be ..." and get their path: documents.0.type must be ...
+      return nested.getField().replaceAll("\\[(\\d+)\\]", ".$1") + message.substring(1);
+    }
+    return message;
+  }
+
+  private static List<String> fieldOrder(Object target) {
+    if (target != null && target.getClass().isRecord()) {
+      return java.util.Arrays.stream(target.getClass().getRecordComponents())
+          .map(java.lang.reflect.RecordComponent::getName)
+          .toList();
+    }
+    return List.of();
   }
 
   private static Class<?> bindingTarget(FieldError f) {

@@ -13,4 +13,12 @@ public interface AppUserRepository
   boolean existsByEmail(String email);
 
   boolean existsByHospitalIdAndRole(UUID hospitalId, Role role);
+
+  @org.springframework.data.jpa.repository.Query(
+      "select u.id from AppUser u where lower(u.name) like :pattern escape '\\'")
+  java.util.List<UUID> idsByNamePattern(
+      @org.springframework.data.repository.query.Param("pattern") String pattern,
+      org.springframework.data.domain.Pageable limit);
+
+  Optional<AppUser> findFirstByRoleOrderByCreatedAtAsc(Role role);
 }
