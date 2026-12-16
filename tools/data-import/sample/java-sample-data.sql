@@ -3,8 +3,8 @@
 -- Flyway-migrated database to try queries by hand. SchemaAndSeedTests loads it and rolls back.
 -- The password hash is a made-up bcrypt-looking string: nobody can log in with it.
 -- Run it in ONE transaction (psql --single-transaction): the hospital/login keys are checked at commit.
-insert into hospitals.hospital (id, name, rate_list_file_names) values
- ('33333333-3333-4333-8333-333333333333', 'City Care Hospital', '{rates1.pdf,rates2.pdf}');
+insert into hospitals.hospital (id, name, hospital_name, rate_list_file_names) values
+ ('33333333-3333-4333-8333-333333333333', 'City Care Login', 'City Care Hospital', '{rates1.pdf,rates2.pdf}');
 
 insert into identity.app_user (id, email, password_hash, name, role, hospital_id) values
  ('11111111-1111-4111-8111-111111111111', 'super@example.test', '$2b$10$abcdefghijklmnopqrstuuABCDEFGHIJKLMNOPQRSTUVWXYZ012', 'Super Admin', 'SUPER_ADMIN', null),

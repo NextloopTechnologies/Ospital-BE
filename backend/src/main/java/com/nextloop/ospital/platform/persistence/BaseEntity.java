@@ -15,9 +15,18 @@ import org.springframework.data.domain.Persistable;
  */
 @MappedSuperclass
 public abstract class BaseEntity implements Persistable<UUID> {
-  @Id private UUID id = UUID.randomUUID();
+  @Id private UUID id;
 
   @Transient private boolean isNew = true;
+
+  protected BaseEntity() {
+    this(UUID.randomUUID());
+  }
+
+  /** For rows whose id is decided elsewhere (a hospital shares the id of its login). */
+  protected BaseEntity(UUID id) {
+    this.id = id;
+  }
 
   @Override
   public UUID getId() {

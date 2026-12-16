@@ -68,11 +68,11 @@ async function main() {
       if (u.role === 'HOSPITAL') hospitalId = u.id; // V7: a hospital login points at its own hospital
       else if (u.role !== 'HOSPITAL_MANAGER' && hospitalId) { cleanup('User', u.id, 'hospitalId', `ignored for role ${u.role}`); hospitalId = null; }
       if (u.role === 'HOSPITAL') {
-        hospitals.push({ id: u.id, name: u.hospitalName || u.name, rate_list_file_names: u.rateListFileNames || [], rate_list_url: u.rateListUrl, created_at: u.createdAt, updated_at: u.updatedAt });
+        hospitals.push({ id: u.id, name: u.name, hospital_name: u.hospitalName, rate_list_file_names: u.rateListFileNames || [], rate_list_url: u.rateListUrl, created_at: u.createdAt, updated_at: u.updatedAt });
       }
       appUsers.push({ id: u.id, email, password_hash: u.password, name: u.name, address: u.address, profile_file_name: u.profileFileName, profile_url: u.profileUrl, role: u.role, hospital_id: hospitalId, created_at: u.createdAt, updated_at: u.updatedAt });
     }
-    await insert('hospitals.hospital', ['id', 'name', 'rate_list_file_names', 'rate_list_url', 'created_at', 'updated_at'], hospitals);
+    await insert('hospitals.hospital', ['id', 'name', 'hospital_name', 'rate_list_file_names', 'rate_list_url', 'created_at', 'updated_at'], hospitals);
     await insert('identity.app_user', ['id', 'email', 'password_hash', 'name', 'address', 'profile_file_name', 'profile_url', 'role', 'hospital_id', 'created_at', 'updated_at'], appUsers);
 
     const patients = await q(src, 'select * from "Patient" order by "createdAt"');
@@ -104,6 +104,116 @@ async function main() {
     const claimCols = Object.keys(claimRows[0] ?? {});
     if (claimRows.length) await insert('claims.claim', claimCols, claimRows); else report.counts['claims.claim'] = { inserted: 0 };
 
+    // V9: the claim reference sequence continues after the highest imported number
+    await dst.query("select setval('claims.claim_ref_seq', coalesce((select max(substring(ref_number from 5)::bigint) from claims.claim where ref_number ~ '^CLM-[0-9]+ ['id', 'claim_id', 'number_of_days', 'doctor_name', 'raised_at', 'responded_at', 'notes', 'discharge_summary', 'settlement_summary', 'status'],
+      (await q(src, 'select * from "Enhancement" order by "raisedAt"')).map((e) => ({ id: e.id, claim_id: e.insuranceRequestId, number_of_days: e.numberOfDays, doctor_name: e.doctorName, raised_at: e.raisedAt, responded_at: e.respondedAt, notes: e.notes, discharge_summary: e.dischargeSummary, settlement_summary: e.settlementSummary, status: e.status })));
+    await insert('claims.query', ['id', 'claim_id', 'enhancement_id', 'notes', 'resolved_remarks', 'is_resolved', 'raised_at'],
+      (await q(src, 'select * from "Query" order by "raisedAt"')).map((x) => ({ id: x.id, claim_id: x.insuranceRequestId, enhancement_id: x.enhancementId, notes: x.notes, resolved_remarks: x.resolvedRemarks, is_resolved: x.isResolved, raised_at: x.raisedAt })));
+    await insert('claims.document', ['id', 'url', 'file_name', 'type', 'remark', 'uploaded_by', 'claim_id', 'enhancement_id', 'query_id', 'uploaded_at'],
+      (await q(src, 'select * from "Document" order by "uploadedAt"')).map((d) => ({ id: d.id, url: d.url, file_name: d.fileName, type: d.type, remark: d.remark, uploaded_by: d.uploadedBy, claim_id: d.insuranceRequestId, enhancement_id: d.enhancementId, query_id: d.queryId, uploaded_at: d.uploadedAt })));
+    await insert('comms.comment', ['id', 'text', 'type', 'claim_id', 'hospital_id', 'file_url', 'is_read', 'created_by', 'created_at'],
+      (await q(src, 'select * from "Comment" order by "createdAt"')).map((c) => {
+        let h = c.hospitalId;
+        if (h && !hospitalIds.has(h)) { cleanup('Comment', c.id, 'hospitalId', `${h} is not a HOSPITAL user; set to null`); h = null; }
+        return { id: c.id, text: c.text, type: c.type, claim_id: c.insuranceRequestId, hospital_id: h, file_url: c.fileUrl, is_read: c.isRead, created_by: c.createdBy, created_at: c.createdAt };
+      }));
+    await insert('comms.notification', ['id', 'user_id', 'message', 'is_read', 'created_at'],
+      (await q(src, 'select * from "Notification" order by "createdAt"')).map((n) => ({ id: n.id, user_id: n.userId, message: n.message, is_read: n.isRead, created_at: n.createdAt })));
+    await insert('audit.activity_log', ['id', 'user_id', 'action', 'target_type', 'target_id', 'occurred_at'],
+      (await q(src, 'select * from "ActivityLog" order by "timestamp"')).map((a) => ({ id: a.id, user_id: a.userId, action: a.action, target_type: a.targetType, target_id: a.targetId, occurred_at: a.timestamp })));
+
+    const leads = [];
+    for (const l0 of await q(src, 'select * from "Lead" order by "createdAt"')) {
+      const l = fitLead(l0, report.cleanups);
+      leads.push({ id: l.id, name: l.name, hospital: l.hospital, phone: l.phone, email: l.email, city: l.city, volume: l.volume, message: l.message, source: l.source, status: l.status, created_at: l.createdAt, updated_at: l.updatedAt });
+    }
+    await insert('leads.lead', ['id', 'name', 'hospital', 'phone', 'email', 'city', 'volume', 'message', 'source', 'status', 'created_at', 'updated_at'], leads);
+
+    // verification: every source row is either in the target or listed as skipped
+    const checks = [['User', 'identity.app_user'], ['Patient', 'hospitals.patient'], ['InsuranceRequest', 'claims.claim'], ['Enhancement', 'claims.enhancement'],
+      ['Query', 'claims.query'], ['Document', 'claims.document'], ['Comment', 'comms.comment'], ['Notification', 'comms.notification'], ['ActivityLog', 'audit.activity_log'], ['Lead', 'leads.lead']];
+    let bad = 0;
+    for (const [s, t] of checks) {
+      const [{ c: a }] = await q(src, `select count(*)::int c from "${s}"`);
+      const [{ c: b }] = await q(dst, `select count(*)::int c from ${t}`);
+      const skipped = report.skipped.filter((x) => x.table === s).length;
+      report.counts[t] = { source: a, target: b, skipped };
+      if (a !== b + skipped) { bad++; console.error(`COUNT MISMATCH ${s}: source ${a}, target ${b}, skipped ${skipped}`); }
+    }
+    const [{ c: hs }] = await q(src, `select count(*)::int c from "User" where role = 'HOSPITAL'`);
+    const [{ c: ht }] = await q(dst, 'select count(*)::int c from hospitals.hospital');
+    if (hs !== ht) { bad++; console.error(`COUNT MISMATCH hospitals: ${hs} vs ${ht}`); }
+    if (bad) throw new Error('Row counts do not match; nothing was written.');
+    await dst.query(dryRun ? 'rollback' : 'commit');
+  } catch (e) {
+    await dst.query('rollback').catch(() => {});
+    report.error = String(e.message || e);
+    throw e;
+  } finally {
+    report.finishedAt = new Date().toISOString();
+    const file = new URL(`./report-${Date.now()}.json`, import.meta.url);
+    writeFileSync(file, JSON.stringify(report, null, 2));
+    console.log(JSON.stringify({ counts: report.counts, cleanups: report.cleanups.length, skipped: report.skipped.length }, null, 2));
+    console.log(`Report: ${file.pathname}`);
+    await src.end(); await dst.end();
+  }
+}
+main().then(() => console.log(dryRun ? 'Dry run finished, nothing written.' : 'Import finished.')).catch((e) => { console.error('FAILED:', e.message); process.exit(1); });
+), 1), exists (select 1 from claims.claim where ref_number ~ '^CLM-[0-9]+ ['id', 'claim_id', 'number_of_days', 'doctor_name', 'raised_at', 'responded_at', 'notes', 'discharge_summary', 'settlement_summary', 'status'],
+      (await q(src, 'select * from "Enhancement" order by "raisedAt"')).map((e) => ({ id: e.id, claim_id: e.insuranceRequestId, number_of_days: e.numberOfDays, doctor_name: e.doctorName, raised_at: e.raisedAt, responded_at: e.respondedAt, notes: e.notes, discharge_summary: e.dischargeSummary, settlement_summary: e.settlementSummary, status: e.status })));
+    await insert('claims.query', ['id', 'claim_id', 'enhancement_id', 'notes', 'resolved_remarks', 'is_resolved', 'raised_at'],
+      (await q(src, 'select * from "Query" order by "raisedAt"')).map((x) => ({ id: x.id, claim_id: x.insuranceRequestId, enhancement_id: x.enhancementId, notes: x.notes, resolved_remarks: x.resolvedRemarks, is_resolved: x.isResolved, raised_at: x.raisedAt })));
+    await insert('claims.document', ['id', 'url', 'file_name', 'type', 'remark', 'uploaded_by', 'claim_id', 'enhancement_id', 'query_id', 'uploaded_at'],
+      (await q(src, 'select * from "Document" order by "uploadedAt"')).map((d) => ({ id: d.id, url: d.url, file_name: d.fileName, type: d.type, remark: d.remark, uploaded_by: d.uploadedBy, claim_id: d.insuranceRequestId, enhancement_id: d.enhancementId, query_id: d.queryId, uploaded_at: d.uploadedAt })));
+    await insert('comms.comment', ['id', 'text', 'type', 'claim_id', 'hospital_id', 'file_url', 'is_read', 'created_by', 'created_at'],
+      (await q(src, 'select * from "Comment" order by "createdAt"')).map((c) => {
+        let h = c.hospitalId;
+        if (h && !hospitalIds.has(h)) { cleanup('Comment', c.id, 'hospitalId', `${h} is not a HOSPITAL user; set to null`); h = null; }
+        return { id: c.id, text: c.text, type: c.type, claim_id: c.insuranceRequestId, hospital_id: h, file_url: c.fileUrl, is_read: c.isRead, created_by: c.createdBy, created_at: c.createdAt };
+      }));
+    await insert('comms.notification', ['id', 'user_id', 'message', 'is_read', 'created_at'],
+      (await q(src, 'select * from "Notification" order by "createdAt"')).map((n) => ({ id: n.id, user_id: n.userId, message: n.message, is_read: n.isRead, created_at: n.createdAt })));
+    await insert('audit.activity_log', ['id', 'user_id', 'action', 'target_type', 'target_id', 'occurred_at'],
+      (await q(src, 'select * from "ActivityLog" order by "timestamp"')).map((a) => ({ id: a.id, user_id: a.userId, action: a.action, target_type: a.targetType, target_id: a.targetId, occurred_at: a.timestamp })));
+
+    const leads = [];
+    for (const l0 of await q(src, 'select * from "Lead" order by "createdAt"')) {
+      const l = fitLead(l0, report.cleanups);
+      leads.push({ id: l.id, name: l.name, hospital: l.hospital, phone: l.phone, email: l.email, city: l.city, volume: l.volume, message: l.message, source: l.source, status: l.status, created_at: l.createdAt, updated_at: l.updatedAt });
+    }
+    await insert('leads.lead', ['id', 'name', 'hospital', 'phone', 'email', 'city', 'volume', 'message', 'source', 'status', 'created_at', 'updated_at'], leads);
+
+    // verification: every source row is either in the target or listed as skipped
+    const checks = [['User', 'identity.app_user'], ['Patient', 'hospitals.patient'], ['InsuranceRequest', 'claims.claim'], ['Enhancement', 'claims.enhancement'],
+      ['Query', 'claims.query'], ['Document', 'claims.document'], ['Comment', 'comms.comment'], ['Notification', 'comms.notification'], ['ActivityLog', 'audit.activity_log'], ['Lead', 'leads.lead']];
+    let bad = 0;
+    for (const [s, t] of checks) {
+      const [{ c: a }] = await q(src, `select count(*)::int c from "${s}"`);
+      const [{ c: b }] = await q(dst, `select count(*)::int c from ${t}`);
+      const skipped = report.skipped.filter((x) => x.table === s).length;
+      report.counts[t] = { source: a, target: b, skipped };
+      if (a !== b + skipped) { bad++; console.error(`COUNT MISMATCH ${s}: source ${a}, target ${b}, skipped ${skipped}`); }
+    }
+    const [{ c: hs }] = await q(src, `select count(*)::int c from "User" where role = 'HOSPITAL'`);
+    const [{ c: ht }] = await q(dst, 'select count(*)::int c from hospitals.hospital');
+    if (hs !== ht) { bad++; console.error(`COUNT MISMATCH hospitals: ${hs} vs ${ht}`); }
+    if (bad) throw new Error('Row counts do not match; nothing was written.');
+    await dst.query(dryRun ? 'rollback' : 'commit');
+  } catch (e) {
+    await dst.query('rollback').catch(() => {});
+    report.error = String(e.message || e);
+    throw e;
+  } finally {
+    report.finishedAt = new Date().toISOString();
+    const file = new URL(`./report-${Date.now()}.json`, import.meta.url);
+    writeFileSync(file, JSON.stringify(report, null, 2));
+    console.log(JSON.stringify({ counts: report.counts, cleanups: report.cleanups.length, skipped: report.skipped.length }, null, 2));
+    console.log(`Report: ${file.pathname}`);
+    await src.end(); await dst.end();
+  }
+}
+main().then(() => console.log(dryRun ? 'Dry run finished, nothing written.' : 'Import finished.')).catch((e) => { console.error('FAILED:', e.message); process.exit(1); });
+))");
     await insert('claims.enhancement', ['id', 'claim_id', 'number_of_days', 'doctor_name', 'raised_at', 'responded_at', 'notes', 'discharge_summary', 'settlement_summary', 'status'],
       (await q(src, 'select * from "Enhancement" order by "raisedAt"')).map((e) => ({ id: e.id, claim_id: e.insuranceRequestId, number_of_days: e.numberOfDays, doctor_name: e.doctorName, raised_at: e.raisedAt, responded_at: e.respondedAt, notes: e.notes, discharge_summary: e.dischargeSummary, settlement_summary: e.settlementSummary, status: e.status })));
     await insert('claims.query', ['id', 'claim_id', 'enhancement_id', 'notes', 'resolved_remarks', 'is_resolved', 'raised_at'],

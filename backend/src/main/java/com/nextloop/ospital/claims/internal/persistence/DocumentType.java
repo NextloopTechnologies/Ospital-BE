@@ -1,0 +1,17 @@
+package com.nextloop.ospital.claims.internal.persistence;
+
+public enum DocumentType {
+  ICP,
+  CLINIC_PAPER,
+  PAST_INVESTIGATION,
+  CURRENT_INVESTIGATION,
+  DIAGNOSTIC,
+  ENHANCEMENT_ESTIMATE,
+  DISCHARGE_SUMMARY,
+  DISCHARGE_OTHER,
+  SETTLEMENT_LETTER,
+  SETTLEMENT_OTHER,
+  EXCEL_REPORT,
+  OTHER,
+  PRE_AUTH
+}

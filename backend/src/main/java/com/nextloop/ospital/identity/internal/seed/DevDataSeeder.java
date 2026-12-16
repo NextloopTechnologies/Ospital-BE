@@ -56,8 +56,8 @@ class DevDataSeeder implements ApplicationRunner {
     if (usable("hospital", seed.hospitalEmail(), seed.hospitalPassword())) {
       UUID hospitalId = UUID.randomUUID();
       String name = isBlank(seed.hospitalName()) ? "Test Hospital" : seed.hospitalName();
-      jdbc.sql("insert into hospitals.hospital (id, name) values (?, ?)")
-          .params(hospitalId, name)
+      jdbc.sql("insert into hospitals.hospital (id, name, hospital_name) values (?, ?, ?)")
+          .params(hospitalId, name, name)
           .update();
       // the hospital login shares the hospital id and points at it (V7): hospital row first
       insertUser(
