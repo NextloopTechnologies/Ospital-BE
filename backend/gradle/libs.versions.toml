@@ -7,12 +7,17 @@ archunit = "1.5.1"
 spotless = "8.12.0"
 jib = "3.5.4"
 google-java-format = "1.32.0"
+aws-sdk = "2.60.4"
+webp-imageio = "0.11.0"
 
 [libraries]
 modulith-bom = { module = "org.springframework.modulith:spring-modulith-bom", version.ref = "modulith" }
 mapstruct = { module = "org.mapstruct:mapstruct", version.ref = "mapstruct" }
 mapstruct-processor = { module = "org.mapstruct:mapstruct-processor", version.ref = "mapstruct" }
 archunit = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+
+aws-bom = { module = "software.amazon.awssdk:bom", version.ref = "aws-sdk" }
+webp-imageio = { module = "com.github.usefulness:webp-imageio", version.ref = "webp-imageio" }
 
 springdoc-webmvc-ui = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
 

@@ -15,8 +15,10 @@ java {
 repositories { mavenCentral() }
 
 dependencies {
+    implementation("org.springframework.security:spring-security-oauth2-jose")
     implementation(platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES))
     implementation(platform(libs.modulith.bom))
+    implementation(platform(libs.aws.bom))
 
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
     implementation("org.springframework.boot:spring-boot-starter-validation")
@@ -29,6 +31,8 @@ dependencies {
 
     implementation("org.springframework.modulith:spring-modulith-starter-core")
     implementation(libs.springdoc.webmvc.ui)
+    implementation("software.amazon.awssdk:s3")
+    implementation(libs.webp.imageio)
     implementation(libs.mapstruct)
     annotationProcessor(libs.mapstruct.processor)
 
@@ -39,14 +43,18 @@ dependencies {
     testImplementation("org.testcontainers:testcontainers-junit-jupiter")
     testImplementation("org.springframework.modulith:spring-modulith-starter-test")
     testImplementation(libs.archunit)
-    testImplementation("com.github.usefulness:webp-imageio:0.11.0")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
-tasks.withType<Test> { useJUnitPlatform() }
+tasks.withType<Test> {
+    useJUnitPlatform()
+    // tests never read a developer's backend/.env
+    systemProperty("HMS_ENV_FILE", "./no-env-file-in-tests")
+}
 
 tasks.withType<JavaCompile> {
     options.compilerArgs.add("-parameters")
+    options.encoding = "UTF-8"
 }
 
 spotless {
@@ -75,4 +83,8 @@ val dbUp = tasks.register<Exec>("dbUp") {
     onlyIf { !project.hasProperty("skipDb") }
 }
 
-tasks.named("bootRun") { dependsOn(dbUp) }
+tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
+    dependsOn(dbUp)
+    // local runs use the "local" profile (test-user seeder); SPRING_PROFILES_ACTIVE overrides it
+    systemProperty("spring.profiles.active", providers.environmentVariable("SPRING_PROFILES_ACTIVE").orElse("local").get())
+}

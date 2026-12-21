@@ -1,9 +1,9 @@
 package com.nextloop.ospital.platform.error;
 
+import com.nextloop.ospital.platform.security.BearerTokenFilter;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.AccessDeniedException;
@@ -26,11 +26,8 @@ public class SecurityErrorHandlers implements AuthenticationEntryPoint, AccessDe
   public void commence(
       HttpServletRequest request, HttpServletResponse response, AuthenticationException e)
       throws IOException {
-    boolean hasToken = request.getHeader(HttpHeaders.AUTHORIZATION) != null;
-    write(
-        response,
-        HttpStatus.UNAUTHORIZED,
-        hasToken ? "Token is not recognized or has expired" : "No auth token");
+    Object reason = request.getAttribute(BearerTokenFilter.REJECTION);
+    write(response, HttpStatus.UNAUTHORIZED, reason == null ? "No auth token" : reason.toString());
   }
 
   @Override

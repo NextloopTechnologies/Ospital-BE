@@ -1,0 +1,21 @@
+package com.nextloop.ospital.claims.internal.web;
+
+/** Validation texts shared by the claim requests (same wording as the PoC). */
+final class ClaimMessages {
+  static final String STATUS_VALUES =
+      "PENDING, SENT_TO_TPA, DRAFT, QUERIED, APPROVED, DENIED, ENHANCEMENT, DISCHARGED, SETTLED";
+  static final String STATUS_REGEX =
+      "PENDING|SENT_TO_TPA|DRAFT|QUERIED|APPROVED|DENIED|ENHANCEMENT|DISCHARGED|SETTLED";
+  static final String STATUS_MESSAGE =
+      "status must be one of the following values: " + STATUS_VALUES;
+
+  static final String DOCUMENT_TYPE_VALUES =
+      "ICP, CLINIC_PAPER, PAST_INVESTIGATION, CURRENT_INVESTIGATION, DIAGNOSTIC, ENHANCEMENT_ESTIMATE,"
+          + " DISCHARGE_SUMMARY, DISCHARGE_OTHER, SETTLEMENT_LETTER, SETTLEMENT_OTHER, EXCEL_REPORT,"
+          + " OTHER, PRE_AUTH";
+  static final String DOCUMENT_TYPE_REGEX =
+      "ICP|CLINIC_PAPER|PAST_INVESTIGATION|CURRENT_INVESTIGATION|DIAGNOSTIC|ENHANCEMENT_ESTIMATE"
+          + "|DISCHARGE_SUMMARY|DISCHARGE_OTHER|SETTLEMENT_LETTER|SETTLEMENT_OTHER|EXCEL_REPORT|OTHER|PRE_AUTH";
+
+  private ClaimMessages() {}
+}

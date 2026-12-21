@@ -37,7 +37,7 @@ node tools/data-import/import.mjs
 ## 3. What happens to each table
 | PoC (Prisma) | Java | Notes |
 |---|---|---|
-| `User` role HOSPITAL | `hospitals.hospital` and `identity.app_user` | same id, and the login's `hospital_id` is set to that id (V7); `hospitalName` (or `name`) becomes the hospital name; rate list moves to the hospital |
+| `User` role HOSPITAL | `hospitals.hospital` and `identity.app_user` | same id, and the login's `hospital_id` is set to that id (V7); `name` becomes the hospital `name` (shown on claims and patients) and `hospitalName` becomes `hospital_name` (V10, shown by the user routes); rate list moves to the hospital |
 | `User` (all) | `identity.app_user` | email lower-cased and reported; bcrypt hash copied; `tokens[]` dropped; a manager whose hospital does not exist loses the link (reported) |
 | `Patient` | `hospitals.patient` | `hospitalUserId` becomes `hospital_id` |
 | `InsuranceRequest` | `claims.claim` | `hospital_id` filled from the patient; 7 money fields become `numeric(14,2)` |
